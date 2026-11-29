@@ -1,12 +1,12 @@
 (() => {
   const messages = {
   "home.metaTitle": {
-    "ja": "POCKET PATROL 境界の向こうへ | 無料の弾幕シューティング",
-    "en": "POCKET PATROL | Free Portrait Bullet-Hell Shooter"
+    "ja": "ポケットパトロール Pocket Patrol | 公式サイト",
+    "en": "Pocket Patrol: Beyond Boundary | Official Site"
   },
   "home.metaDescription": {
-    "ja": "フルボイスの物語と弾幕バトルを楽しむiOS・Android向け縦画面シューティング『POCKET PATROL 境界の向こうへ』。シンプル操作でハイスコアに挑戦。完全無料・アプリ内課金なし。App Store・Google Playで配信中。",
-    "en": "Play POCKET PATROL, a free portrait bullet-hell shooter for iOS and Android with full voice acting, simple controls and leaderboards. No in-app purchases."
+    "ja": "『ポケットパトロール Pocket Patrol』の公式サイト。フルボイスの物語と弾幕バトルを楽しむ無料の縦画面シューティング。App Store・Google Playで配信中。",
+    "en": "The official site for Pocket Patrol: Beyond Boundary, a free portrait bullet-hell shooter with full voice acting. Available on the App Store and Google Play."
   },
   "download.iosLabel": {
     "ja": "App StoreでPOCKET PATROLをダウンロード（新しいタブで開きます）",
