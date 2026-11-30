@@ -15,11 +15,11 @@
 .analytics-settings:focus-visible,.analytics-consent button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Show each full panel from the original stacked illustration. */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(24px,4vw,72px);width:min(1392px,calc(100% - 96px));margin:auto;padding-block:44px 52px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(24px,4vw,72px);width:min(1392px,calc(100% - clamp(32px,8vw,96px)));margin:auto;padding-block:44px 52px}
 .hero-copy{min-width:0}
 .hero-copy .eyebrow{margin-bottom:16px}
 .hero-copy h1{font-size:clamp(28px,3.6vw,54px);margin-bottom:16px;text-wrap:balance}
-.hero-copy h1 span{display:inline-block}
+.hero-copy h1 span{display:inline-block;max-width:100%}
 .hero-copy .lede{margin:0 0 20px}
 
 .hero-art{position:absolute;inset:0 auto auto 0;width:100%;height:auto}
@@ -30,9 +30,11 @@
 /* The English Google artwork includes transparent padding around the badge. */
 .store-links .google-play-en img{height:65.5px}
 .hero-copy .release{margin:8px 0 0}
-@media(max-width:900px){.hero{width:calc(100% - 48px)}}
+@media(max-width:840px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:30px 36px}
+}
 @media(max-width:640px){
-  .hero{grid-template-columns:1fr;gap:20px;padding-block:22px 28px}
+  .hero{gap:20px;padding-block:22px 28px}
   .hero-copy .eyebrow{font-size:9px;margin-bottom:10px}
   .hero-copy .game-logo{width:205px;max-height:75px;margin-bottom:12px}
   .hero-copy h1{font-size:27px;margin-bottom:8px}
@@ -47,21 +49,16 @@
 .bike-scene + .bike-scene img{top:auto;bottom:0}
 @media(max-width:760px){.bike-feature{grid-template-columns:1fr;gap:18px}}
 
-.hero-visual{min-width:0;width:min(100%,clamp(375px,100svh - 175px,680px));justify-self:center}
-.cover-frame{position:relative;aspect-ratio:941 / 835;overflow:hidden;border-radius:14px;background:var(--sky);box-shadow:0 15px 35px #3a5e7524}
+.hero-visual{min-width:0;width:min(100%,680px);justify-self:center}
+@media(max-width:840px){.hero-visual{width:min(100%,560px)}}
+.cover-frame{position:relative;aspect-ratio:941 / 836;overflow:hidden;border-radius:14px;background:var(--sky);box-shadow:0 15px 35px #3a5e7524}
 .cover-slide{position:absolute;inset:0;overflow:hidden}
 .cover-slide:not([hidden]){animation:cover-appear .42s ease-out}
-.cover-slide[hidden],.cover-controls[hidden]{display:none}
+.cover-slide[hidden]{display:none}
 .cover-slide:nth-child(2) img{top:auto;bottom:0}
-.cover-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:14px 0 0}
-.cover-controls button{border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--paper);font:inherit;font-size:13px;font-weight:700;min-height:44px;padding:7px 13px;cursor:pointer}
-.cover-controls button[aria-pressed=true]{background:var(--sky);border-color:var(--cyan);color:var(--cyan)}
-.cover-controls button:hover{border-color:var(--accent);color:var(--accent)}
-.cover-controls button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.cover-controls [data-cover-toggle]{margin-inline-start:auto}
 @keyframes cover-appear{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.cover-slide:not([hidden]){animation:none}}
-@media(max-width:640px){.hero-visual{width:100%}.cover-controls{margin-top:10px}.cover-controls [data-cover-toggle]{margin-inline-start:0}}
+
 
 .back-to-top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:6;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 3px 14px #31546d26;color:var(--cyan);font-size:13px;font-weight:750;text-decoration:none}
 .back-to-top span{font-size:18px;line-height:1}

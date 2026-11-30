@@ -1,7 +1,7 @@
 
-.chapters.world-chapters{gap:24px 32px;margin-bottom:25px}
+.chapters.world-chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-bottom:25px}
 .world-chapters article{border:1px solid var(--line);background:var(--surface);padding:0;overflow:hidden;border-radius:4px}
-.chapter-image{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:var(--sky)}
+.world-chapters article>img{width:100%;height:auto;aspect-ratio:auto 764/508}
 .chapter-content{padding:20px 22px 24px}
 .chapter-content h2{margin:7px 0 8px}
 .chapter-content p{margin:0}
@@ -76,8 +76,8 @@
   .guide-main{padding-top:24px}
   .atlas-overview .atlas-map{height:290px}
 }
+@media(max-width:680px){.chapters.world-chapters{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
-  .world-chapters{grid-template-columns:1fr}
   .lesson,.lesson.with-art{padding:14px;grid-template-columns:1fr;gap:12px}
   .tech-grid,.tech-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .atlas-panel{padding:6px}
