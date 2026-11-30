@@ -55,6 +55,11 @@
     return plot;
   }
 
+  function marker(spot, radius) {
+    const [longitude, latitude] = spot.point;
+    return shape('circle', {cx:longitude * .812, cy:-latitude, r:radius, class:'atlas-marker', 'vector-effect':'non-scaling-stroke'});
+  }
+
   function locationLink(spot) {
     const href = new URL('https://www.google.com/maps/search/');
     href.searchParams.set('api', '1');
@@ -76,6 +81,13 @@
       (id === '47' ? inset : overview).append(link);
       mapLinks.set(id,link);
     });
+    const mainlandPins = shape('g', {'aria-hidden':'true', class:'overview-pins'});
+    const islandPins = shape('g', {'aria-hidden':'true', class:'overview-pins'});
+    entries.forEach(([id,item]) => item.spots.forEach(spot => {
+      (id === '47' ? islandPins : mainlandPins).append(marker(spot,.047));
+    }));
+    overview.append(mainlandPins);
+    inset.append(islandPins);
     overview.append(inset);
     const insetLabel = shape('text',{x:105.6,y:-38.3,class:'atlas-inset-label'});
     insetLabel.textContent = t('沖縄（別枠）','Okinawa inset');
@@ -92,15 +104,22 @@
       });
       const [x,y,x2,y2] = item.extent;
       const edge = Math.max(.12,Math.max(x2-x,y2-y)*.08);
-      const map = createMap([x-edge,y-edge,x2-x+edge*2,y2-y+edge*2].join(' '),t(item.jp+'の概形',item.en+' prefecture outline'));
+      const map = createMap([x-edge,y-edge,x2-x+edge*2,y2-y+edge*2].join(' '),t(item.jp+'の桜名所',item.en+' cherry blossom sites'));
+      map.setAttribute('role','group');
       map.append(shape('path',{d:item.shape,'vector-effect':'non-scaling-stroke'}));
       const counts = new Map();
       const values = [0,0,0,0,0];
-      const cards = item.spots.map(spot => {
+      const cards = item.spots.map((spot, index) => {
+        const spotId = 'pref-' + id + '-spot-' + (index+1);
+        const pin = shape('a',{href:'#' + spotId, 'aria-label':spot.name});
+        const pinTitle = shape('title',{});
+        pinTitle.textContent = spot.name;
+        pin.append(pinTitle,marker(spot,Math.max(x2-x,y2-y)*.018));
+        map.append(pin);
         const type = data.types[spot.type];
         counts.set(spot.type,(counts.get(spot.type) || 0) + 1);
         type[4].forEach((n,i) => { values[i] += n; });
-        return element('li',{class:'sakura-card'},[
+        return element('li',{class:'sakura-card',id:spotId},[
           element('p',{class:'eyebrow'},[t(type[0],type[1])]),
           element('h3',{lang:'ja'},[spot.name]),
           element('p',{class:'spot-reading',lang:'ja'},[spot.reading + ' · ' + spot.city]),
@@ -116,7 +135,7 @@
         element('h2',{id:'pref-' + id},[name(item)]),
         element('p',{class:'atlas-summary'},[item.spots.length + t('件の名所 · ',' featured sites · ') + summary]),
         element('div',{class:'atlas-details-grid'},[
-          element('figure',{class:'atlas-panel'},[map,element('figcaption',{},[t('都道府県の概形。各名所の位置は下の地図リンクへ。','Prefecture outline. Use a location link below for each site.')])]),
+          element('figure',{class:'atlas-panel'},[map,element('figcaption',{},[t('ピンクの点は名所の代表地点。押すと詳細へ。','Pink dots mark representative locations. Select one for details.')])]),
           element('figure',{class:'atlas-panel'},[radar(scores),element('figcaption',{},[t('景観タイプ別の編集目安（5段階）。「量」は掲載件数。','Editorial landscape profile out of 5. Locations reflects the number of featured sites.')])])
         ]),
         element('ul',{class:'sakura-list'},cards));
@@ -161,8 +180,9 @@
           return element('li',{},[button,locationLink(spot)]);
         })));
     });
-    const requested = location.hash.match(/^#pref-(\d{2})$/)?.[1];
+    const requested = location.hash.match(/^#pref-(\d{2})(?:-spot-\d+)?$/)?.[1];
     renderPrefecture(data.prefectures[requested] ? requested : '01');
+    if (requested && location.hash.includes('-spot-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     chooser.disabled = false;
     query.disabled = false;
   }

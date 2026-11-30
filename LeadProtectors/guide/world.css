@@ -92,3 +92,9 @@
 
 
 .spot-links{display:flex;gap:8px 16px;flex-wrap:wrap}
+
+.overview-pins{pointer-events:none}
+.atlas-map .atlas-marker{fill:#ff9eb3;stroke:#332529;stroke-width:.65}
+.atlas-panel .atlas-map path{fill:#405d5e;stroke:#a4bbb7}
+.atlas-map a:focus-visible .atlas-marker,.atlas-map a:hover .atlas-marker{fill:#fff2b6;stroke:#fbdce2;stroke-width:2}
+.sakura-card:target{border-color:#e6a1ae}
