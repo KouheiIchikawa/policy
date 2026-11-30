@@ -1,0 +1,33 @@
+.mechanics-demo{margin:24px 0 28px;border:1px solid #88a7af;border-radius:8px;overflow:hidden;background:#f2faff}
+.mechanics-demo h3{margin:0;padding:11px 16px;border-bottom:1px solid var(--line);background:#e2f1f7;color:var(--paper)}
+.mechanics-demo-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.mechanics-model{width:100%;height:auto;display:block;background:linear-gradient(#94b9cc38 1px,transparent 1px),linear-gradient(90deg,#94b9cc38 1px,transparent 1px),#eaf5fa;background-size:24px 24px}
+.mechanics-controls{min-width:0;padding:14px 16px;border-left:1px solid var(--line);display:grid;align-content:center;gap:10px}
+.mechanics-controls p{margin:0;font-size:.9rem;color:var(--muted)}
+.mechanics-buttons{display:flex;flex-wrap:wrap;gap:6px}
+.mechanics-buttons button{border:1px solid #88a7af;border-radius:4px;color:var(--paper);background:var(--surface);font:inherit;font-size:.84rem;padding:4px 8px;min-height:42px;cursor:pointer}
+.mechanics-buttons button[aria-pressed=true]{background:var(--cyan);color:#fff}
+.mechanics-demo :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mechanics-controls label{font-size:.86rem;font-weight:700;display:grid;gap:2px}
+.mechanics-controls input{accent-color:var(--cyan);width:100%;margin:0;min-height:24px}
+.mechanics-controls output{font-size:1rem;font-weight:750;color:var(--cyan)}
+.mechanics-table{overflow-x:auto;margin:20px 0 26px}
+.mechanics-table table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.55;background:var(--surface)}
+.mechanics-table caption{font-size:1rem;font-weight:800;color:var(--paper);text-align:start;padding:0 0 8px}
+.mechanics-table th,.mechanics-table td{border:1px solid var(--line);text-align:start;vertical-align:top;padding:8px 12px}
+.mechanics-table thead th{background:#dceef6}
+.mechanics-table tbody th{background:#edf6f7}
+.mechanics-path{padding:0;margin:12px 0 20px;display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;list-style:none}
+.mechanics-path li{display:flex;align-items:stretch;gap:8px;min-width:0}
+.mechanics-path li span:last-child{display:grid;align-content:center;border:1px solid #a8c7d2;border-radius:4px;background:#edf7fb;padding:6px 10px;font-size:.9rem;color:var(--paper)}
+.mechanics-path li span[aria-hidden]{align-self:center;font-size:1.15rem;color:var(--accent)}
+.mechanics-path strong{color:var(--cyan)}
+.mechanics-stall-chart{margin-bottom:20px}
+@media(max-width:760px){
+  .mechanics-demo-layout{grid-template-columns:minmax(0,1fr)}
+  .mechanics-controls{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:500px){
+  .mechanics-table th,.mechanics-table td{padding:6px;font-size:.8rem}
+  .mechanics-path li span:last-child{padding:5px 7px;font-size:.82rem}
+}
