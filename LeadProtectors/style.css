@@ -2,3 +2,14 @@
 @media(max-width:900px){.site-header{gap:20px}.site-header nav{gap:16px;font-size:11px}.wrap{width:calc(100% - 48px)}.hero-copy{margin-left:24px;width:68%}.hero-shade{background:linear-gradient(90deg,#101719f5,#101719c0 45%,#10171944),linear-gradient(0deg,#101719,transparent 45%)}.hero-stamp{display:none}.chapters{gap:32px}.bike-feature{gap:32px}}
 @media(max-width:600px){.site-header{padding:16px 22px;flex-wrap:wrap;gap:15px;min-height:118px}.wordmark{font-size:11px}.wordmark img{width:32px;height:32px}.site-header nav{order:3;margin:0;width:100%;justify-content:space-between;gap:9px;font-size:10px}.language{margin-left:auto;font-size:11px}.hero{min-height:745px;align-items:flex-end}.hero-copy{width:calc(100% - 48px);padding:165px 0 60px}.hero-art{object-position:58% 29%}.hero-shade{background:linear-gradient(0deg,#101719 0%,#101719e8 25%,#10171985 65%,#10171910 100%)}.hero .eyebrow{font-size:9px;margin-bottom:22px}.game-logo{width:270px;max-height:120px}.hero h1{font-size:31px;max-width:340px}.lede{font-size:14px}.intro{padding-top:60px}.chapters{grid-template-columns:1fr;gap:0}.chapters article{padding-bottom:26px}.chapters h2{font-size:21px}.bike-feature{grid-template-columns:1fr;margin-block:35px 55px}.bike-feature img{order:-1}.facts{grid-template-columns:1fr;gap:20px}.facts>div{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.facts h3{font-size:17px}.ready{padding-block:60px 45px}.ready h2{font-size:28px}.document{padding-block:45px 60px}.document h1{font-size:31px}.document section p{font-size:14px}.site-footer div{gap:15px}.site-footer{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.analytics-settings{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.analytics-settings:hover{color:var(--accent)}
+.analytics-consent{position:fixed;z-index:20;inset:auto 16px 16px auto;width:min(420px,calc(100% - 32px));padding:20px;border:1px solid var(--line);background:var(--bg);box-shadow:0 6px 24px #0008}
+.analytics-consent[hidden],.analytics-consent button[hidden]{display:none}
+.analytics-consent h2{margin:0;font-size:18px}
+.analytics-consent p{margin:8px 0;font-size:14px}
+.analytics-consent div{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.analytics-consent button{padding:8px 12px;border:1px solid var(--muted);background:transparent;color:var(--paper);font:inherit;font-size:13px;cursor:pointer}
+.analytics-consent button:hover{border-color:var(--accent);color:var(--accent)}
+.analytics-settings:focus-visible,.analytics-consent button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

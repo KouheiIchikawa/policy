@@ -45,7 +45,7 @@
     "ready": "また、次の日曜日に。",
     "readytext": "COMING SOON",
     "footer": "お問い合わせ",
-    "updated": "最終更新：2026年11月15日",
+    "updated": "最終更新：2026年11月30日",
     "privacy": [
       [
         "対象と運営者",
@@ -69,7 +69,7 @@
       ],
       [
         "公式サイト",
-        "本サイトはGitHub Pages上の静的ページです。アクセス解析タグ、広告、追跡Cookie、問い合わせフォームはありません。言語は日本語・英語のURLを切り替えて表示します。GitHubがサービス保護等のため通信情報を処理する場合があります。外部リンク先にはそれぞれのポリシーが適用されます。"
+        "本サイトはGitHub Pagesで公開しています。アクセス解析を許可すると、Google Analytics 4がCookieを使用し、閲覧したページや参照元、ブラウザ・端末に関する情報を処理します。サイトの利用状況の把握に使用し、広告目的でのパーソナライズは無効です。選択内容と解析用Cookieの有効期間は設定から最長180日です。ページ下部の「Cookie設定」からいつでも許可を取り消せます。GitHubがサービスの運用や保護のため通信情報を処理する場合があります。外部リンク先にはそれぞれのポリシーが適用されます。"
       ],
       [
         "お問い合わせ・保持期間",
@@ -193,7 +193,7 @@
     "ready": "See you next Sunday.",
     "readytext": "COMING SOON",
     "footer": "Contact",
-    "updated": "Last updated: November 15, 2026",
+    "updated": "Last updated: November 30, 2026",
     "privacy": [
       [
         "Scope and operator",
@@ -217,7 +217,7 @@
       ],
       [
         "This website",
-        "This is a static website hosted on GitHub Pages. It has no analytics tags, advertising, tracking cookies or contact forms. Language selection navigates between Japanese and English URLs. GitHub may process connection information to operate and protect its services. External websites have their own policies."
+        "This website is hosted on GitHub Pages. If you allow analytics, Google Analytics 4 uses cookies and processes information about page visits, referrers, browsers, and devices. We use this data to understand how the site is used. Ad personalization is disabled. Your choice and the analytics cookies expire up to 180 days after they are set. You can withdraw permission at any time through Cookie settings at the bottom of the page. GitHub may process connection information to operate and protect its services. External websites have their own policies."
       ],
       [
         "Support and retention",
