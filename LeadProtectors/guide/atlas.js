@@ -69,7 +69,7 @@
     title.textContent = spot.name;
     const center = {cx:longitude * .812, cy:-latitude};
     link.append(title,
-      shape('circle',{...center,r:radius*1.5,class:'pin-hit'}),
+      shape('circle',{...center,r:radius,class:'pin-hit','vector-effect':'non-scaling-stroke'}),
       shape('circle',{...center,r:radius,class:'atlas-marker','vector-effect':'non-scaling-stroke'}));
     return link;
   }
@@ -77,26 +77,27 @@
   function initialize(data) {
     const entries = Object.entries(data.prefectures).sort(([a],[b]) => a.localeCompare(b));
     const name = item => t(item.jp,item.en);
-    const overview = createMap('104 -46 16 16.8',t('日本の都道府県と桜名所','Map of Japan and cherry blossom locations'));
+    const overview = createMap('104 -46 16 16.8',t('日本の都道府県','Prefectures of Japan'));
     const inset = shape('g',{transform:'translate(5 -11.5)'});
-    const mainlandPins = shape('g');
-    const islandPins = shape('g');
     const mapLinks = new Map();
 
     entries.forEach(([id,item]) => {
       chooser.append(element('option',{value:id},[name(item)]));
-      const link = shape('a',{href:'#pref-' + id,'aria-label':name(item)});
-      link.append(shape('path',{d:item.overview,'vector-effect':'non-scaling-stroke'}));
-      (id === '47' ? inset : overview).append(link);
+      const link = shape('a',{href:'#pref-' + id,class:'atlas-region','aria-label':name(item)});
+      const title = shape('title');
+      title.textContent = name(item);
+      link.append(title,shape('path',{d:item.overview,'vector-effect':'non-scaling-stroke'}));
+      if (id === '47') {
+        const label = shape('text',{x:100.6,y:-26.8,class:'atlas-inset-label','aria-hidden':'true'});
+        label.textContent = t('沖縄（別枠）','Okinawa inset');
+        link.append(label);
+        inset.append(link);
+      } else {
+        overview.append(link);
+      }
       mapLinks.set(id,link);
-      item.spots.forEach((spot,index) => {
-        (id === '47' ? islandPins : mainlandPins).append(spotPin(id,spot,index,.07));
-      });
     });
-    inset.append(islandPins);
-    const insetLabel = shape('text',{x:105.6,y:-38.3,class:'atlas-inset-label'});
-    insetLabel.textContent = t('沖縄（別枠）','Okinawa inset');
-    overview.append(mainlandPins,inset,insetLabel);
+    overview.append(inset);
     atlas.append(overview);
 
     function renderPrefecture(id) {
@@ -115,7 +116,6 @@
       output.replaceChildren(
         element('header',{class:'prefecture-heading'},[
           element('div',{class:'prefecture-heading-copy'},[
-            element('p',{class:'eyebrow'},[t('桜旅のコスプレ','Cherry blossom tour costumes')]),
             element('h2',{id:'pref-' + id},[name(item)]),
             element('p',{class:'atlas-summary'},[item.spots.length + t('件の名所',' featured sites')])
           ]),
@@ -161,17 +161,35 @@
       }
     }
 
-    function handleMapClick(event) {
-      const link = event.target.closest('a');
-      const target = link?.getAttribute('href')?.match(/^#pref-(\d{2})(?:-spot-(\d+))?$/);
-      if (!target) return;
+    overview.addEventListener('click',event => {
+      const link = event.target.closest('.atlas-region');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (target[2]) showSpot(target[1],Number(target[2]));
-      else choose(target[1],true);
-    }
+      choose(link.getAttribute('href').slice(6),event.detail === 0 || event.pointerType === 'touch');
+    });
 
-    overview.addEventListener('click',handleMapClick);
-    output.addEventListener('click',handleMapClick);
+    output.addEventListener('click',event => {
+      let pin = event.target.closest('.atlas-pin');
+      if (!pin || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (event.target.classList.contains('pin-hit')) {
+        let nearest = Infinity;
+        const hits = document.elementsFromPoint(event.clientX,event.clientY);
+        for (const hit of hits) {
+          const candidate = hit.closest('.atlas-pin');
+          if (!candidate || !output.contains(candidate)) continue;
+          const rect = candidate.querySelector('.atlas-marker').getBoundingClientRect();
+          const distance = (rect.left + rect.width / 2 - event.clientX) ** 2 +
+            (rect.top + rect.height / 2 - event.clientY) ** 2;
+          if (distance < nearest) {
+            nearest = distance;
+            pin = candidate;
+          }
+        }
+      }
+      const [,id,index] = pin.getAttribute('href').match(/^#pref-(\d{2})-spot-(\d+)$/);
+      showSpot(id,Number(index));
+    });
     chooser.addEventListener('change',() => choose(chooser.value));
     dialog.addEventListener('close',() => {
       mapFrame.removeAttribute('src');

@@ -57,9 +57,11 @@
 .atlas-sidebar{min-width:0}
 .atlas-overview,.atlas-panel{border:1px solid var(--line);background:#f3faff;border-radius:4px;padding:12px;min-width:0}
 .atlas-map{display:block;width:100%;height:250px}
-.atlas-overview .atlas-map{height:340px}
+.atlas-overview .atlas-map{height:auto;aspect-ratio:16 / 16.8;max-height:440px}
 .atlas-map path{fill:#9bc4b3;stroke:#426c62;stroke-width:.6}
-.atlas-map a:hover path,.atlas-map a:focus-visible path,.atlas-map a[aria-current=true] path,.atlas-panel .atlas-map path{fill:#df91a1;stroke:#98364e;stroke-width:1}
+.atlas-map .atlas-region{cursor:pointer}
+.atlas-map .atlas-region[aria-current=true] path{fill:#48a9a4;stroke:#176865;stroke-width:1.5}
+.atlas-map .atlas-region:hover path,.atlas-map .atlas-region:focus-visible path{fill:#ffd298;stroke:#824a25;stroke-width:1.5}
 .atlas-inset-label{fill:var(--paper);font-size:.39px}
 .atlas-filters{display:grid;gap:10px;margin:14px 0}
 .atlas-filters label{display:grid;gap:4px}
@@ -74,7 +76,7 @@
 @media(max-width:760px){
   .guide-banner,.atlas-layout{grid-template-columns:1fr;gap:20px}
   .guide-main{padding-top:24px}
-  .atlas-overview .atlas-map{height:290px}
+  .atlas-overview .atlas-map{max-height:330px}
 }
 @media(max-width:680px){.chapters.world-chapters{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
@@ -86,14 +88,10 @@
 
 
 
-.atlas-map .atlas-marker{fill:#b72a53;stroke:#fff5ec;stroke-width:.65}
-.atlas-panel .atlas-map path{fill:#9bc4b3;stroke:#426c62}
-.atlas-map a:focus-visible .atlas-marker,.atlas-map a:hover .atlas-marker{fill:#b2511d;stroke:#98364e;stroke-width:2}
 
 .world-chapters article:nth-child(even){background:var(--warm)}
 
 .prefecture-heading{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr);gap:18px;align-items:center;margin:0 0 16px;padding:14px 14px 14px 20px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(125deg,var(--warm),var(--surface) 64%);min-width:0}
-.prefecture-heading .eyebrow{margin:0 0 8px}
 .prefecture-heading h2{margin-bottom:8px}
 .prefecture-heading .atlas-summary{margin:0;font-size:14px}
 .prefecture-costume{width:100%;height:auto;aspect-ratio:1;border-radius:7px;background:#f5e8df}
@@ -101,7 +99,8 @@
   .prefecture-heading{grid-template-columns:1fr;gap:12px;padding:14px}
 }
 .prefecture-map .atlas-map{height:310px}
-.atlas-pin .pin-hit{fill:transparent;pointer-events:all}
+.atlas-pin{cursor:pointer}
+.atlas-pin .pin-hit{fill:transparent;stroke:transparent;stroke-width:32px;pointer-events:all}
 .atlas-pin .atlas-marker{fill:#cd303b;stroke:#fff4ed;stroke-width:1}
 .atlas-pin:hover .atlas-marker,.atlas-pin:focus-visible .atlas-marker{fill:#e42d3b;stroke:#742331;stroke-width:2}
 .atlas-status[data-ready]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
