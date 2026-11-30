@@ -43,13 +43,12 @@
     "facts": [],
     "notice": "ゲーム内の車両・人物・物語はフィクションです。",
     "ready": "また、次の日曜日に。",
-    "readytext": "COMING SOON",
     "footer": "お問い合わせ",
     "updated": "最終更新：2026年11月30日",
     "privacy": [
       [
         "対象と運営者",
-        "このポリシーは、Kohei Elimi Labが提供する「リードプロテクターズ」と本公式サイトに適用されます。お問い合わせ：repa.le.das@gmail.com。"
+        "このポリシーは、Kohei Elimi Labが提供する「リードプロテクターズ」と本公式サイトに適用されます。お問い合わせ：X @sio_sio_bull。"
       ],
       [
         "端末内に保存する情報",
@@ -109,7 +108,7 @@
     "support": [
       [
         "お問い合わせ",
-        "不具合・操作・ご購入に関する相談は repa.le.das@gmail.com へお送りください。アプリのバージョン、端末の機種名、OS、発生した場面、再現手順を分かる範囲で記載すると確認しやすくなります。パスワードや決済カード情報は送らないでください。"
+        "不具合・操作・ご購入に関する相談は X @sio_sio_bull へお送りください。アプリのバージョン、端末の機種名、OS、発生した場面、再現手順を分かる範囲で記載すると確認しやすくなります。パスワードや決済カード情報は送らないでください。"
       ],
       [
         "機種変更したらセーブを移せる？",
@@ -145,7 +144,13 @@
         "地図・地形",
         "一部のツーリングコースは © OpenStreetMap contributors（ODbL）と国土地理院の標高データを元に制作しています。車線幅、建物、信号、標識、高低差等はゲーム向けの再構成です。教習所と配達の街並みは創作コースです。実在の道路を案内するナビゲーションではありません。"
       ]
-    ]
+    ],
+    "storeLinks": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors",
+      "appStore": "https://apps.apple.com/jp/app/id6835078137"
+    },
+    "storeStatus": "一般配信前です。公開後に各ストアからダウンロードできます。",
+    "contactUrl": "https://x.com/sio_sio_bull"
   },
   "en": {
     "name": "LEAD PROTECTORS",
@@ -191,13 +196,12 @@
     "facts": [],
     "notice": "Vehicles, characters and stories in this game are fictional.",
     "ready": "See you next Sunday.",
-    "readytext": "COMING SOON",
     "footer": "Contact",
     "updated": "Last updated: November 30, 2026",
     "privacy": [
       [
         "Scope and operator",
-        "This policy applies to LEAD PROTECTORS (リードプロテクターズ) and this official website, provided by Kohei Elimi Lab. Contact: repa.le.das@gmail.com."
+        "This policy applies to LEAD PROTECTORS (リードプロテクターズ) and this official website, provided by Kohei Elimi Lab. Contact: X @sio_sio_bull."
       ],
       [
         "Information stored on your device",
@@ -257,7 +261,7 @@
     "support": [
       [
         "Contact support",
-        "Email repa.le.das@gmail.com about bugs, controls or purchases. If possible, include the app version, device model, OS, what happened and steps to reproduce it. Never send passwords or payment-card details."
+        "Contact us on X @sio_sio_bull about bugs, controls or purchases. If possible, include the app version, device model, OS, what happened and steps to reproduce it. Never send passwords or payment-card details."
       ],
       [
         "Can I transfer my save?",
@@ -293,6 +297,12 @@
         "Maps and terrain",
         "Some touring courses use © OpenStreetMap contributors data (ODbL) and Geospatial Information Authority of Japan elevation data. Lane widths, buildings, signals, signs and terrain are adapted for the game. Riding school and delivery neighbourhoods are authored fictional courses. This app is not real-world navigation."
       ]
-    ]
+    ],
+    "storeLinks": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors",
+      "appStore": "https://apps.apple.com/app/id6835078137"
+    },
+    "storeStatus": "Public download links will work once the game is released on each store.",
+    "contactUrl": "https://x.com/sio_sio_bull"
   }
 }
