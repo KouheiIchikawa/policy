@@ -18,7 +18,8 @@
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(24px,4vw,72px);width:min(1392px,calc(100% - 96px));margin:auto;padding-block:44px 52px}
 .hero-copy{min-width:0}
 .hero-copy .eyebrow{margin-bottom:16px}
-.hero-copy h1{font-size:clamp(28px,3.6vw,54px);margin-bottom:16px}
+.hero-copy h1{font-size:clamp(28px,3.6vw,54px);margin-bottom:16px;text-wrap:balance}
+.hero-copy h1 span{display:inline-block}
 .hero-copy .lede{margin:0 0 20px}
 
 .hero-art{position:absolute;inset:0 auto auto 0;width:100%;height:auto}
@@ -46,7 +47,7 @@
 .bike-scene + .bike-scene img{top:auto;bottom:0}
 @media(max-width:760px){.bike-feature{grid-template-columns:1fr;gap:18px}}
 
-.hero-visual{min-width:0}
+.hero-visual{min-width:0;width:min(100%,clamp(375px,100svh - 175px,680px));justify-self:center}
 .cover-frame{position:relative;aspect-ratio:941 / 835;overflow:hidden;border-radius:14px;background:var(--sky);box-shadow:0 15px 35px #3a5e7524}
 .cover-slide{position:absolute;inset:0;overflow:hidden}
 .cover-slide:not([hidden]){animation:cover-appear .42s ease-out}
@@ -60,4 +61,4 @@
 .cover-controls [data-cover-toggle]{margin-inline-start:auto}
 @keyframes cover-appear{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.cover-slide:not([hidden]){animation:none}}
-@media(max-width:640px){.cover-controls{margin-top:10px}.cover-controls [data-cover-toggle]{margin-inline-start:0}}
+@media(max-width:640px){.hero-visual{width:100%}.cover-controls{margin-top:10px}.cover-controls [data-cover-toggle]{margin-inline-start:0}}
