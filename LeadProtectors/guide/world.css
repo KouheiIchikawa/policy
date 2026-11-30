@@ -25,6 +25,11 @@
 .lesson-list{padding:0;list-style:none;margin:0;display:grid;gap:18px}
 .lesson{background:var(--surface);border:1px solid var(--line);padding:20px 26px;border-radius:4px}
 .lesson.with-art{display:grid;grid-template-columns:minmax(160px,.75fr) minmax(0,1.25fr);align-items:start;gap:24px}
+@media(min-width:601px){
+  .lesson.with-art:nth-child(even){grid-template-columns:minmax(0,1.25fr) minmax(160px,.75fr)}
+  .lesson.with-art:nth-child(even)>img{grid-area:1/2}
+  .lesson.with-art:nth-child(even)>div{grid-area:1/1}
+}
 .lesson img{width:100%;height:auto;border-radius:3px;align-self:start}
 .lesson h2{font-size:clamp(20px,2.5vw,28px)}
 .lesson-index{color:var(--accent);font-variant-numeric:tabular-nums;padding-right:.45em}
