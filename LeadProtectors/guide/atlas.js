@@ -132,8 +132,19 @@
       scores.push(+(5 * item.spots.length / Math.max(...entries.map(([,p]) => p.spots.length))).toFixed(1));
       const summary = [...counts].map(([key,count]) => t(data.types[key][0],data.types[key][1]) + ' × ' + count).join(t('、',', '));
       output.replaceChildren(
-        element('h2',{id:'pref-' + id},[name(item)]),
-        element('p',{class:'atlas-summary'},[item.spots.length + t('件の名所 · ',' featured sites · ') + summary]),
+        element('header',{class:'prefecture-heading'},[
+          element('div',{class:'prefecture-heading-copy'},[
+            element('p',{class:'eyebrow'},[t('桜旅のコスプレ','Cherry blossom tour costumes')]),
+            element('h2',{id:'pref-' + id},[name(item)]),
+            element('p',{class:'atlas-summary'},[item.spots.length + t('件の名所 · ',' featured sites · ') + summary])
+          ]),
+          element('img',{
+            class:'prefecture-costume',
+            src:atlas.dataset.costumes + id + '.webp',
+            width:'508', height:'508', loading:'lazy', decoding:'async',
+            alt:t(item.jp + 'をイメージしたコスプレの男女ライダー', 'Two riders in costumes inspired by ' + item.en)
+          })
+        ]),
         element('div',{class:'atlas-details-grid'},[
           element('figure',{class:'atlas-panel'},[map,element('figcaption',{},[t('ピンクの点は名所の代表地点。押すと詳細へ。','Pink dots mark representative locations. Select one for details.')])]),
           element('figure',{class:'atlas-panel'},[radar(scores),element('figcaption',{},[t('景観タイプ別の編集目安（5段階）。「量」は掲載件数。','Editorial landscape profile out of 5. Locations reflects the number of featured sites.')])])

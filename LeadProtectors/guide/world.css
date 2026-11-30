@@ -101,3 +101,12 @@
 
 .world-chapters article:nth-child(even){background:var(--warm)}
 .sakura-card:nth-child(even){background:var(--warm)}
+
+.prefecture-heading{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1fr);gap:18px;align-items:center;margin:0 0 16px;padding:14px 14px 14px 20px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(125deg,var(--warm),var(--surface) 64%);min-width:0}
+.prefecture-heading .eyebrow{margin:0 0 8px}
+.prefecture-heading h2{margin-bottom:8px}
+.prefecture-heading .atlas-summary{margin:0;font-size:14px}
+.prefecture-costume{width:100%;height:auto;aspect-ratio:1;border-radius:7px;background:#f5e8df}
+@media(max-width:520px){
+  .prefecture-heading{grid-template-columns:1fr;gap:12px;padding:14px}
+}
