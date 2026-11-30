@@ -4,14 +4,12 @@
     "tag": "ハンドルの先に、自分だけの毎日を。",
     "desc": "日曜日、キーを回した。まだ知らない道がある。",
     "nav": [
-      "ゲームについて",
       "プライバシー",
       "利用規約",
       "サポート",
       "クレジット"
     ],
     "status": "iOS / Android",
-    "model": "¥300 / 買い切り",
     "cta": "日曜日へ",
     "eyebrow": "A MOTORCYCLE LIFE, IN YOUR HANDS",
     "intro": "日曜日、キーを回した。",
@@ -85,7 +83,7 @@
       ],
       [
         "購入と支払い",
-        "日本向けの販売価格は300円（税込）の買い切りです。対応機種や他の地域の価格は各ストアの購入画面をご確認ください。広告、サブスクリプション、実際の金銭によるアプリ内課金はありません。ゲーム内通貨やアイテムは換金できません。"
+        "価格と対応機種は各ストアの購入画面をご確認ください。広告、サブスクリプション、実際の金銭によるアプリ内課金はありません。ゲーム内通貨やアイテムは換金できません。"
       ],
       [
         "ストアの条件と返金",
@@ -161,14 +159,12 @@
     "tag": "A little freedom, every Sunday.",
     "desc": "Sunday. Turn the key. There is a road you have not taken yet.",
     "nav": [
-      "The game",
       "Privacy",
       "Terms",
       "Support",
       "Credits"
     ],
     "status": "iOS / Android",
-    "model": "¥300 / One-time purchase",
     "cta": "Step into Sunday",
     "eyebrow": "A MOTORCYCLE LIFE, IN YOUR HANDS",
     "intro": "Sunday. Turn the key.",
@@ -212,7 +208,7 @@
       ],
       [
         "Device sensors",
-        "Accelerometer, gravity and gyroscope readings control riding, and haptics provide feedback. Readings are processed in the game and are not sent to developer servers. The game does not collect or use GPS location, contacts, the camera or the microphone. Ride replays record game motion, not camera footage or microphone audio."
+        "Accelerometer, gravity and gyroscope readings control riding, and haptics provide feedback. Readings are processed in the game and are not sent to developer servers. The app does not collect or use GPS location, contacts, the camera or the microphone. Ride replays record game motion, not camera footage or microphone audio."
       ],
       [
         "Additional course downloads",
@@ -242,7 +238,7 @@
       ],
       [
         "Purchases",
-        "The app is a one-time purchase priced at ¥300 including tax in Japan. Check your store’s purchase screen for other regional prices and supported devices. There are no ads, subscriptions or real-money in-app purchases. In-game currency and items cannot be redeemed for money."
+        "Check your store’s purchase screen for the price and supported devices. There are no ads, subscriptions or real-money in-app purchases. In-game currency and items cannot be redeemed for money."
       ],
       [
         "Store terms and refunds",
