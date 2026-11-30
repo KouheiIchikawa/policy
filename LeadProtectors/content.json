@@ -20,29 +20,28 @@
       [
         "DRIVING SCHOOL",
         "教習所",
-        "「今日は、どれを練習していく？」"
+        "装備・点検から、最後の後方確認と発進まで。"
       ],
       [
         "DREAM PLAZA",
         "ドリームプラザ",
-        "「いらっしゃい。今日はなんだい？」"
+        "気筒数、半クラ、エンスト、エンジンブレーキを図で見る。"
       ],
       [
         "DELIVERY DESK",
         "バイト先",
-        "「おう、おつかれ。今日の依頼はこれだ。」"
+        "荷物を預かり、待っている人へ。街の道を覚えていく配達の仕事。"
       ],
       [
         "ON THE ROAD",
         "ツーリング",
-        "次のカーブの向こうまで。"
+        "全国47都道府県の桜名所100選を、地図と景観チャートで巡る。"
       ]
     ],
     "bikehead": "どれに乗って、どこへ行こう。",
     "biketext": "相棒と、少し遠くまで。",
     "facts": [],
     "notice": "ゲーム内の車両・人物・物語はフィクションです。",
-    "ready": "また、次の日曜日に。",
     "footer": "お問い合わせ",
     "updated": "最終更新：2026年11月30日",
     "privacy": [
@@ -150,7 +149,12 @@
       "appStore": "https://apps.apple.com/jp/app/id6835078137"
     },
     "storeStatus": "一般配信前です。公開後に各ストアからダウンロードできます。",
-    "contactUrl": "https://x.com/sio_sio_bull"
+    "contactUrl": "https://x.com/sio_sio_bull",
+    "guideLinks": {
+      "school": "school.html",
+      "dream-plaza": "dream-plaza.html",
+      "touring": "touring.html"
+    }
   },
   "en": {
     "name": "LEAD PROTECTORS",
@@ -173,29 +177,28 @@
       [
         "DRIVING SCHOOL",
         "Riding school",
-        "“What shall we practise today?”"
+        "From gear and pre-ride checks to the final shoulder check and a smooth start."
       ],
       [
         "DREAM PLAZA",
         "Dream Plaza",
-        "“Welcome. What brings you in?”"
+        "See cylinders, clutch slip, stalling and engine braking explained with diagrams."
       ],
       [
         "DELIVERY DESK",
         "The delivery shop",
-        "“Hey. Here are today’s jobs.”"
+        "Pick up a parcel and bring it to the person waiting for it. Learn the town a delivery at a time."
       ],
       [
         "ON THE ROAD",
         "Out for a ride",
-        "Just beyond the next bend."
+        "Explore all 100 selected cherry blossom sites across Japan’s 47 prefectures."
       ]
     ],
     "bikehead": "Which bike? Which road?",
     "biketext": "A little farther, together.",
     "facts": [],
     "notice": "Vehicles, characters and stories in this game are fictional.",
-    "ready": "See you next Sunday.",
     "footer": "Contact",
     "updated": "Last updated: November 30, 2026",
     "privacy": [
@@ -303,6 +306,11 @@
       "appStore": "https://apps.apple.com/app/id6835078137"
     },
     "storeStatus": "Public download links will work once the game is released on each store.",
-    "contactUrl": "https://x.com/sio_sio_bull"
+    "contactUrl": "https://x.com/sio_sio_bull",
+    "guideLinks": {
+      "school": "school.html",
+      "dream-plaza": "dream-plaza.html",
+      "touring": "touring.html"
+    }
   }
 }

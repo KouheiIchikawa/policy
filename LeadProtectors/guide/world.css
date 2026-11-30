@@ -1,0 +1,94 @@
+
+.chapters.world-chapters{gap:24px 32px;margin-bottom:25px}
+.world-chapters article{border:1px solid var(--line);background:#162124;padding:0;overflow:hidden;border-radius:4px}
+.chapter-image{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#0f181a}
+.chapter-content{padding:20px 22px 24px}
+.chapter-content h2{margin:7px 0 8px}
+.chapter-content p{margin:0}
+.chapter-content .text-link{margin-top:12px}
+.chapter-content .text-link:focus-visible,.guide-controls button:focus-visible,.atlas-filters :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.guide-main{padding-block:42px 72px}
+.guide-banner{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;margin-bottom:42px}
+.guide-banner img{width:100%;height:auto;border-radius:4px}
+.guide-banner .eyebrow{margin-bottom:10px}
+.guide-banner h1{font-size:clamp(30px,4vw,54px);margin-bottom:12px}
+.guide-banner p:not(.eyebrow),.guide-main .muted{color:var(--muted)}
+.guide-jump{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0;border-block:1px solid var(--line);margin-bottom:32px}
+.guide-jump a{color:var(--cyan)}
+.guide-main h2{font-size:clamp(23px,3vw,32px);margin:0 0 12px;line-height:1.4}
+.guide-main h3{line-height:1.4}
+.guide-note{border-left:3px solid var(--accent);padding:2px 14px;margin-block:20px 25px;color:var(--muted)}
+.guide-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
+.guide-controls button,.atlas-filters input,.atlas-filters select,.atlas-results button{font:inherit;background:#1b2a2d;color:var(--paper);border:1px solid #5b6c6c;border-radius:3px;padding:8px 12px}
+.guide-controls button,.atlas-results button{cursor:pointer}
+.guide-controls progress{max-width:180px;accent-color:var(--accent)}
+.lesson-list{padding:0;list-style:none;margin:0;display:grid;gap:18px}
+.lesson{background:#162124;border:1px solid var(--line);padding:20px 26px;border-radius:4px}
+.lesson.with-art{display:grid;grid-template-columns:minmax(160px,.75fr) minmax(0,1.25fr);align-items:start;gap:24px}
+.lesson img{width:100%;height:auto;border-radius:3px;align-self:start}
+.lesson h2{font-size:clamp(20px,2.5vw,28px)}
+.lesson-index{color:var(--accent);font-variant-numeric:tabular-nums;padding-right:.45em}
+.checks{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.checks label{display:grid;grid-template-columns:1.2em 1fr;align-items:start;gap:9px;cursor:pointer}
+.checks input{margin:6px 0 0;width:1.1em;height:1.1em;accent-color:var(--accent)}
+.guide-section{border-top:1px solid var(--line);padding-block:28px}
+.guide-section p{max-width:82ch;margin:10px 0;color:#d3dcda}
+.guide-section figure{margin:20px 0 0}
+.guide-section figcaption,.atlas-panel figcaption{font-size:13px;color:var(--muted);margin-top:9px}
+.mechanism{padding:12px 18px;background:#18282b;border:1px solid var(--line);border-radius:4px;color:var(--cyan);font-weight:700;line-height:1.75}
+.mechanism + .mechanism{margin-top:10px}
+.tech-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tech-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tech-grid div{border:1px solid var(--line);background:#18282b;padding:14px}
+.tech-grid strong{display:block;color:var(--accent)}
+.tech-plot{display:block;width:min(100%,680px);height:auto;background:#162124;border:1px solid var(--line);border-radius:4px}
+.tech-plot text{fill:var(--paper);font-family:inherit;font-size:14px}
+.tech-plot .axis{stroke:#84918f;stroke-width:1;fill:none}
+.tech-plot .accent{fill:var(--accent);stroke:var(--accent)}
+.tech-plot .cyan{fill:var(--cyan);stroke:var(--cyan)}
+.tech-plot .line{fill:none;stroke-width:3}
+.tech-plot .visually-dashed{stroke-dasharray:5 5}
+.guide-sources{color:var(--muted);font-size:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.guide-sources a{overflow-wrap:anywhere}
+.atlas-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:24px;align-items:start}
+.atlas-sidebar{min-width:0}
+.atlas-overview,.atlas-panel{border:1px solid var(--line);background:#152225;border-radius:4px;padding:12px;min-width:0}
+.atlas-map{display:block;width:100%;height:250px}
+.atlas-overview .atlas-map{height:340px}
+.atlas-map path{fill:#405d5e;stroke:#a4bbb7;stroke-width:.6}
+.atlas-map a:hover path,.atlas-map a:focus-visible path,.atlas-map a[aria-current=true] path,.atlas-panel .atlas-map path{fill:#e6a1ae;stroke:#fbdce2;stroke-width:1}
+.atlas-inset-label{fill:var(--paper);font-size:.39px}
+.atlas-filters{display:grid;gap:10px;margin:14px 0}
+.atlas-filters label{display:grid;gap:4px}
+.atlas-filters input,.atlas-filters select{width:100%;min-width:0}
+.atlas-summary{color:var(--muted);margin-bottom:16px}
+.atlas-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.atlas-panel{margin:0}
+.atlas-panel .atlas-map,.atlas-radar{height:210px;width:100%;display:block}
+.atlas-radar .atlas-ring{fill:none;stroke:#637878;stroke-width:1}
+.atlas-radar .atlas-profile{fill:#e6a1ae;fill-opacity:.42;stroke:#f4b0bd;stroke-width:2}
+.atlas-radar text{fill:var(--paper);font-size:12px}
+.sakura-list{padding:0;list-style:none;display:grid;gap:12px}
+.sakura-card{border:1px solid var(--line);padding:16px 18px;background:#18282b;border-radius:4px}
+.sakura-card h3,.sakura-card p{margin:0 0 6px;overflow-wrap:anywhere}
+.sakura-card a,.atlas-results a{color:var(--cyan)}
+.spot-reading,.spot-address,.atlas-status{color:var(--muted);font-size:13px}
+.atlas-results ul{padding-left:0;list-style:none;display:grid;gap:8px}
+.atlas-results li{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-results button{text-align:left}
+@media(max-width:760px){
+  .guide-banner,.atlas-layout{grid-template-columns:1fr;gap:20px}
+  .guide-main{padding-top:24px}
+  .atlas-overview .atlas-map{height:290px}
+}
+@media(max-width:600px){
+  .world-chapters{grid-template-columns:1fr}
+  .lesson,.lesson.with-art{padding:14px;grid-template-columns:1fr;gap:12px}
+  .tech-grid,.tech-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atlas-details-grid{gap:6px}
+  .atlas-panel{padding:6px}
+  .atlas-panel .atlas-map,.atlas-radar{height:143px}
+}
+
+
+.spot-links{display:flex;gap:8px 16px;flex-wrap:wrap}
