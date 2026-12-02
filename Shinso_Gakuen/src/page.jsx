@@ -125,8 +125,8 @@ const bookVolumes = [
 const comicPages = [
   {
     id: '013',
-    ja: './assets/comic/comic013_ja.webp?v=3',
-    en: './assets/comic/comic013_en.webp?v=3',
+    ja: './assets/comic/comic013_ja.webp?v=4',
+    en: './assets/comic/comic013_en.webp?v=4',
   },
   {
     id: '012',
