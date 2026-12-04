@@ -40,7 +40,7 @@ section[id],.dev-episode,.dev-index,#main{scroll-margin-top:88px}
 .home-page .hero-copy .kicker{font-size:.73rem;margin-bottom:clamp(9px,1.4vw,20px);letter-spacing:.24em}
 .home-page .hero-title{width:min(100%,470px)}
 .home-page .hero-title img:first-child{width:73%;margin:0 0 .2rem}
-.home-page .hero-tagline{font-size:clamp(1.14rem,2vw,1.72rem);line-height:1.55;letter-spacing:.02em;margin:1.35rem 0 .55rem;text-wrap:balance}
+.home-page .hero-tagline{font-size:clamp(1.65rem,4vw,3.6rem);line-height:1.18;letter-spacing:.045em;margin:1.25rem 0 1.05rem;text-wrap:balance}
 .home-page .hero-summary{margin-bottom:1.3rem;font-size:.91rem;color:var(--sub)}
 .home-page .hero-art{border:0;box-shadow:none;background:#eedce6;min-height:inherit;mask-image:linear-gradient(90deg,transparent,#000 10%)}
 .home-page .hero-art img{height:100%;min-height:inherit;max-height:none;object-position:33% center}
@@ -119,7 +119,6 @@ footer{background:#f7eff1;color:#524551}
   .home-page .book-cover,.home-page .series-art{width:100%}
 }
 
-.hero-emphasis{white-space:nowrap}
 
 /* Trailer and introduction */
 .home-page #movie{background:#fffaf6}
