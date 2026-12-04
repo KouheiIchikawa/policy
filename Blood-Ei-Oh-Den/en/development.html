@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAFF BLOSSOM! ― Another Tale from Blood Blossom | BLOOD BLOSSOM</title>
+<meta name="description" content="At Sakura Town Game Studio, four staff take turns leading the story: direction, art, device testing, and production. Twenty-three episodes of dead ends, discoveries, and the fixes that finally stuck.">
+<meta name="theme-color" content="#fffcf7">
+<meta property="og:title" content="STAFF BLOSSOM! ― Another Tale from Blood Blossom">
+<meta property="og:image" content="https://kouheiichikawa.github.io/policy/Blood-Ei-Oh-Den/assets/dev-notes/staff.webp">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://kouheiichikawa.github.io/policy/Blood-Ei-Oh-Den/en/development.html">
+<link rel="alternate" hreflang="ja" href="https://kouheiichikawa.github.io/policy/Blood-Ei-Oh-Den/development.html">
+<link rel="alternate" hreflang="en" href="https://kouheiichikawa.github.io/policy/Blood-Ei-Oh-Den/en/development.html">
+<link rel="alternate" hreflang="x-default" href="https://kouheiichikawa.github.io/policy/Blood-Ei-Oh-Den/development.html">
+<script defer src="../language.js"></script>
+<script defer src="../development.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html">影桜伝 <small>BLOOD BLOSSOM</small></a>
+<nav aria-label="Main navigation">
+<a href="index.html#introduction">Introduction</a>
+<a href="index.html#story">Story</a>
+<a href="index.html#characters">Characters</a>
+<a href="index.html#movie">Movie</a>
+<a href="index.html#book">Book</a>
+<a href="index.html#goods">Goods</a>
+<a href="development.html" aria-current="page">Dev Stories</a>
+<a class="language" href="../development.html" lang="ja" hreflang="ja">日本語</a>
+<a class="x-link" href="https://x.com/sio_sio_bull" aria-label="Official X">𝕏</a>
+</nav></div></header>
+<main id="main">
+<div class="dev-hero"><div class="wrap dev-hero-grid">
+<div><p class="kicker">DEVELOPMENT OMNIBUS</p><h1>STAFF BLOSSOM!</h1><p class="dev-tagline">Another Tale from Blood Blossom</p><p>At Sakura Town Game Studio, four staff take turns leading the story: direction, art, device testing, and production. Twenty-three episodes of dead ends, discoveries, and the fixes that finally stuck.</p><a class="paper-button" href="#episode-01">Read episode 1 →</a></div>
+<img class="dev-cover" src="../assets/dev-notes/staff.webp" width="1216" height="832" alt="From left: Sumi, Dohachi, Minori and Haruto, the four members of the game studio" fetchpriority="high">
+</div></div>
+<div class="wrap dev-content">
+<p class="dev-caption">The staff and their dialogue are fictional. The development notes that follow each scene are based on the actual project.</p>
+<section class="dev-crew"><h2>The Sakura Town crew</h2><ul role="list"><li class="crew-sumi"><small>Direction</small><strong>Sumi</strong><p>Keeps the story straight and catches an entrance that comes too early.</p></li><li class="crew-dohachi"><small>Art & animation</small><strong>Dohachi</strong><p>Thinks in pictures, from a sword swing to a creature’s breathing.</p></li><li class="crew-minori"><small>Device testing</small><strong>Minori</strong><p>Won’t put the phone down until the tap actually does what it should.</p></li><li class="crew-haruto"><small>Production</small><strong>Haruto</strong><p>Tracks down stray assets and builds, then writes down where they belong.</p></li></ul></section>
+<div id="episode-index" class="dev-index"><h2>Choose an episode</h2>
+<nav class="dev-numbers" aria-label="Choose an episode">
+<a href="#episode-01" aria-label="Episode 01 The Hardest Button to Remove" title="The Hardest Button to Remove">01</a>
+<a href="#episode-02" aria-label="Episode 02 A Slash Starts Differently from a Thrust" title="A Slash Starts Differently from a Thrust">02</a>
+<a href="#episode-03" aria-label="Episode 03 How Soon Can You Swing Again?" title="How Soon Can You Swing Again?">03</a>
+<a href="#episode-04" aria-label="Episode 04 Let a Scarecrow Be a Scarecrow" title="Let a Scarecrow Be a Scarecrow">04</a>
+<a href="#episode-05" aria-label="Episode 05 Give Enemies Habits Before Blinks" title="Give Enemies Habits Before Blinks">05</a>
+<a href="#episode-06" aria-label="Episode 06 A Longer Sword Doesn&#x27;t Make You Taller" title="A Longer Sword Doesn&#x27;t Make You Taller">06</a>
+<a href="#episode-07" aria-label="Episode 07 Who Is That Line For?" title="Who Is That Line For?">07</a>
+<a href="#episode-08" aria-label="Episode 08 Save the Entrance for After the Comic" title="Save the Entrance for After the Comic">08</a>
+<a href="#episode-09" aria-label="Episode 09 Where Do the Weapons Come From?" title="Where Do the Weapons Come From?">09</a>
+<a href="#episode-10" aria-label="Episode 10 Tap the Rice Ball to Eat" title="Tap the Rice Ball to Eat">10</a>
+<a href="#episode-11" aria-label="Episode 11 It Broke. Did You Pick Anything Up?" title="It Broke. Did You Pick Anything Up?">11</a>
+<a href="#episode-12" aria-label="Episode 12 Take the Meika Track into the Fight" title="Take the Meika Track into the Fight">12</a>
+<a href="#episode-13" aria-label="Episode 13 The Same Picture Under Another Name" title="The Same Picture Under Another Name">13</a>
+<a href="#episode-14" aria-label="Episode 14 It’s in JSON. Does It Reach the Screen?" title="It’s in JSON. Does It Reach the Screen?">14</a>
+<a href="#episode-15" aria-label="Episode 15 Can the Font Go and the Words Stay?" title="Can the Font Go and the Words Stay?">15</a>
+<a href="#episode-16" aria-label="Episode 16 The Game Called for the Picture We Removed" title="The Game Called for the Picture We Removed">16</a>
+<a href="#episode-17" aria-label="Episode 17 First, Eighty Images" title="First, Eighty Images">17</a>
+<a href="#episode-18" aria-label="Episode 18 Checking Everything Doesn&#x27;t Mean One Setting for All" title="Checking Everything Doesn&#x27;t Mean One Setting for All">18</a>
+<a href="#episode-19" aria-label="Episode 19 Does It Really Need 2,048 Pixels?" title="Does It Really Need 2,048 Pixels?">19</a>
+<a href="#episode-20" aria-label="Episode 20 720p Was Only the Starting Point" title="720p Was Only the Starting Point">20</a>
+<a href="#episode-21" aria-label="Episode 21 It Started. Did It Finish?" title="It Started. Did It Finish?">21</a>
+<a href="#episode-22" aria-label="Episode 22 Under 2 GB, and Still Going" title="Under 2 GB, and Still Going">22</a>
+<a href="#episode-23" aria-label="Episode 23 One More Run, With the Save Intact" title="One More Run, With the Save Intact">23</a>
+</nav>
+<details class="dev-titles"><summary>All episode titles</summary><ol>
+<li><a href="#episode-01">The Hardest Button to Remove</a></li>
+<li><a href="#episode-02">A Slash Starts Differently from a Thrust</a></li>
+<li><a href="#episode-03">How Soon Can You Swing Again?</a></li>
+<li><a href="#episode-04">Let a Scarecrow Be a Scarecrow</a></li>
+<li><a href="#episode-05">Give Enemies Habits Before Blinks</a></li>
+<li><a href="#episode-06">A Longer Sword Doesn&#x27;t Make You Taller</a></li>
+<li><a href="#episode-07">Who Is That Line For?</a></li>
+<li><a href="#episode-08">Save the Entrance for After the Comic</a></li>
+<li><a href="#episode-09">Where Do the Weapons Come From?</a></li>
+<li><a href="#episode-10">Tap the Rice Ball to Eat</a></li>
+<li><a href="#episode-11">It Broke. Did You Pick Anything Up?</a></li>
+<li><a href="#episode-12">Take the Meika Track into the Fight</a></li>
+<li><a href="#episode-13">The Same Picture Under Another Name</a></li>
+<li><a href="#episode-14">It’s in JSON. Does It Reach the Screen?</a></li>
+<li><a href="#episode-15">Can the Font Go and the Words Stay?</a></li>
+<li><a href="#episode-16">The Game Called for the Picture We Removed</a></li>
+<li><a href="#episode-17">First, Eighty Images</a></li>
+<li><a href="#episode-18">Checking Everything Doesn&#x27;t Mean One Setting for All</a></li>
+<li><a href="#episode-19">Does It Really Need 2,048 Pixels?</a></li>
+<li><a href="#episode-20">720p Was Only the Starting Point</a></li>
+<li><a href="#episode-21">It Started. Did It Finish?</a></li>
+<li><a href="#episode-22">Under 2 GB, and Still Going</a></li>
+<li><a href="#episode-23">One More Run, With the Save Intact</a></li>
+</ol></details>
+</div>
+<article class="dev-episode" id="episode-01" aria-labelledby="episode-01-title">
+<p class="eyebrow">Episode 01</p>
+<h2 id="episode-01-title" tabindex="-1">The Hardest Button to Remove</h2>
+<p class="dev-lead crew-sumi">Center stage · Sumi</p>
+<div class="dev-art top-left" style="background-image:url('../assets/dev-notes/motion.webp')" aria-hidden="true"></div>
+<p class="dev-scene">“One more button?” asked Haruto. Sumi put the phone down on the desk. “Which thumb is supposed to press it?”</p>
+<div class="dev-text"><h3>From the development record</h3><p>The late-October control revisions considered giving techniques their own buttons. On a phone, though, every new button puts another thumb on top of the fight. The design moved toward distinct roles for the sword and tools, with timing and input sequences doing the rest.</p><p>For Codex, the hard part was preserving what the removed buttons used to do. Input windows and state transitions still had to feel immediate under a player&#x27;s thumb.</p></div>
+<nav class="dev-navigation" aria-label="Episode 01"><a href="#episode-index">Episode list</a><a href="#episode-02">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-02" aria-labelledby="episode-02-title">
+<p class="eyebrow">Episode 02</p>
+<h2 id="episode-02-title" tabindex="-1">A Slash Starts Differently from a Thrust</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art top-right" style="background-image:url('../assets/dev-notes/motion.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi laid two drawings on the desk. Both featured a perfectly fine sword. “Which one is the thrust?” someone asked. He started over with the feet.</p>
+<div class="dev-text"><h3>From the development record</h3><p>Changing a move&#x27;s name and damage would have been fast. Instead, the work started before the hit. A blade sweeping across the body and one thrust straight ahead need different foot placement and recovery.</p><p>An early sprite draft spread the art across seven atlases. A shared atlas cut the decoded RGBA footprint by 63 MiB against that draft.</p></div>
+<nav class="dev-navigation" aria-label="Episode 02"><a href="#episode-01">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-03">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-03" aria-labelledby="episode-03-title">
+<p class="eyebrow">Episode 03</p>
+<h2 id="episode-03-title" tabindex="-1">How Soon Can You Swing Again?</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art bottom-left" style="background-image:url('../assets/dev-notes/motion.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Minori hit Attack right after a boost. Too late. She tried again, a fraction earlier. Stopwatches began multiplying on her desk.</p>
+<div class="dev-text"><h3>From the development record</h3><p>A label can&#x27;t fix a move that cancels at the wrong time. The team distinguished recovery that a boost can cancel from recovery that a jump cannot, while keeping normal attacks responsive without waiting for a button mash.</p><p>For Codex, the meaningful evidence was the exact action and instant of the press. The same input can have a different answer a moment later.</p></div>
+<nav class="dev-navigation" aria-label="Episode 03"><a href="#episode-02">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-04">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-04" aria-labelledby="episode-04-title">
+<p class="eyebrow">Episode 04</p>
+<h2 id="episode-04-title" tabindex="-1">Let a Scarecrow Be a Scarecrow</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art bottom-right" style="background-image:url('../assets/dev-notes/motion.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi lined up four wooden models and made them all bow in unison. Sumi watched for a moment. “It isn&#x27;t a group photo from work experience.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>Sharing one blink and one idle stance across the roster would have filled out a checklist quickly. Flying creatures, armed humans, and scarecrows that arrive in groups don&#x27;t move as if they share one set of lungs.</p><p>Stillness can be a trait. An idle animation that the AI never plays is a different matter. The review had to check whether the idle actually appeared and yielded promptly to interaction.</p></div>
+<nav class="dev-navigation" aria-label="Episode 04"><a href="#episode-03">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-05">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-05" aria-labelledby="episode-05-title">
+<p class="eyebrow">Episode 05</p>
+<h2 id="episode-05-title" tabindex="-1">Give Enemies Habits Before Blinks</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art top-left" style="background-image:url('../assets/dev-notes/acting.webp')" aria-hidden="true"></div>
+<p class="dev-scene">“Everyone gets a blink.” “Everyone? Even the ones without heads?” Dohachi quietly revised his checklist.</p>
+<div class="dev-text"><h3>From the development record</h3><p>A generic eyelid line could have made everyone blink quickly. The priority shifted to habits you can actually read in combat: an enemy that flares its wings, a fighter who adjusts a spear grip, and one who leaves a deliberate pause between strikes.</p><p>The trick was to keep an idle habit distinct from an attack tell. More animation earns its place only if the player can still read the fight.</p></div>
+<nav class="dev-navigation" aria-label="Episode 05"><a href="#episode-04">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-06">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-06" aria-labelledby="episode-06-title">
+<p class="eyebrow">Episode 06</p>
+<h2 id="episode-06-title" tabindex="-1">A Longer Sword Doesn&#x27;t Make You Taller</h2>
+<p class="dev-lead crew-sumi">Center stage · Sumi</p>
+<div class="dev-art top-right" style="background-image:url('../assets/dev-notes/acting.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi had drawn a longer sword. Sumi toggled between the frames. “We were talking about the blade. Why did the whole person get taller?”</p>
+<div class="dev-text"><h3>From the development record</h3><p>A sprite&#x27;s bounding box includes its blade or wings. Using that box alone can make a fighter seem to grow mid-swing. The review shifted to the head and body, treating equipment as separate from stature.</p><p>The opposite mistake would be freezing an intentional change in posture. The work still had to preserve a real crouch and the deformation of a soft-bodied creature.</p></div>
+<nav class="dev-navigation" aria-label="Episode 06"><a href="#episode-05">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-07">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-07" aria-labelledby="episode-07-title">
+<p class="eyebrow">Episode 07</p>
+<h2 id="episode-07-title" tabindex="-1">Who Is That Line For?</h2>
+<p class="dev-lead crew-sumi">Center stage · Sumi</p>
+<div class="dev-art bottom-left" style="background-image:url('../assets/dev-notes/acting.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Sumi marked two positions for a rehearsal and handed Haruto a card reading “Look right.” Then she added, “The person you&#x27;re talking to is on the left.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>A beautiful shot can still send an answer to the wrong person. The review laid out where each speaker stood and followed the gaze, face, and shoulders through the dialogue.</p><p>Mirroring an entire image would reverse sword hands, costume details, and the geography of the room. Just as importantly, a dialogue edit didn&#x27;t call for re-rendering the whole movie.</p></div>
+<nav class="dev-navigation" aria-label="Episode 07"><a href="#episode-06">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-08">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-08" aria-labelledby="episode-08-title">
+<p class="eyebrow">Episode 08</p>
+<h2 id="episode-08-title" tabindex="-1">Save the Entrance for After the Comic</h2>
+<p class="dev-lead crew-haruto">Center stage · Haruto</p>
+<div class="dev-art bottom-right" style="background-image:url('../assets/dev-notes/acting.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Haruto peeked through the curtain. “Not yet,” Sumi whispered. He ducked back, but the sign beside the stage had already given him away.</p>
+<div class="dev-text"><h3>From the development record</h3><p>A boss illustration or an objective naming the enemy can give away an entrance before the comic earns it. The sequence was reviewed so the story leads into the reveal and the fight.</p><p>For Codex, moving a single illustration was the easy fix. The harder review followed the same information into objectives and pre-battle UI.</p></div>
+<nav class="dev-navigation" aria-label="Episode 08"><a href="#episode-07">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-09">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-09" aria-labelledby="episode-09-title">
+<p class="eyebrow">Episode 09</p>
+<h2 id="episode-09-title" tabindex="-1">Where Do the Weapons Come From?</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art top-left" style="background-image:url('../assets/dev-notes/shops.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi had filled the imaginary shelves. Minori&#x27;s screen showed an empty shop. Between the two was a blueprint nobody had brought home yet.</p>
+<div class="dev-text"><h3>From the development record</h3><p>The forge didn&#x27;t have to start with a complete catalog. Early errands gradually expand the tools available, while one main sword stays with the player.</p><p>A name in the shop isn&#x27;t proof that you can make the item. The R10 check took an early quest reward through crafting, equipping, capacity upgrading, and a real use in combat.</p></div>
+<nav class="dev-navigation" aria-label="Episode 09"><a href="#episode-08">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-10">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-10" aria-labelledby="episode-10-title">
+<p class="eyebrow">Episode 10</p>
+<h2 id="episode-10-title" tabindex="-1">Tap the Rice Ball to Eat</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art top-right" style="background-image:url('../assets/dev-notes/shops.webp')" aria-hidden="true"></div>
+<p class="dev-scene">“I tapped the rice ball. Where am I supposed to tap now?” Minori handed the phone back and took a decisive bite out of her real lunch.</p>
+<div class="dev-text"><h3>From the development record</h3><p>Players wanted to tap the rice ball itself instead of looking for a Use button at the bottom. The selected item now leads to a Use prompt, and confirming closes the windows so the eating animation can start.</p><p>One implementation returned to idle a frame after starting the action, so the heal never happened. The confirmation prompt could look perfect while the rice ball still did nothing.</p></div>
+<nav class="dev-navigation" aria-label="Episode 10"><a href="#episode-09">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-11">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-11" aria-labelledby="episode-11-title">
+<p class="eyebrow">Episode 11</p>
+<h2 id="episode-11-title" tabindex="-1">It Broke. Did You Pick Anything Up?</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art bottom-left" style="background-image:url('../assets/dev-notes/shops.webp')" aria-hidden="true"></div>
+<p class="dev-scene">The barrel broke. Something fell to the floor. Minori stopped. “From here on is the pickup test. The breaking test is over.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>A barrel can drop something without the player ever collecting it. The check follows the whole chain: a hit, a drop on the ground, a pickup, and inventory after the mission.</p><p>The limit is 99 of each item. If a pickup fails below that limit, the player has no good explanation. Breaking the object and obtaining the item needed separate checks.</p></div>
+<nav class="dev-navigation" aria-label="Episode 11"><a href="#episode-10">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-12">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-12" aria-labelledby="episode-12-title">
+<p class="eyebrow">Episode 12</p>
+<h2 id="episode-12-title" tabindex="-1">Take the Meika Track into the Fight</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art bottom-right" style="background-image:url('../assets/dev-notes/shops.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi struck a drum and Haruto applauded on reflex. “Wrong test. We&#x27;re checking which room the sound came from.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>Meika became a local stage editor. The editor keeps its own theme, while the track chosen for a stage plays during the combat trial.</p><p>The R10 test went past the track name. It recorded audio in the editor and in the trial and matched each recording against the intended source.</p></div>
+<nav class="dev-navigation" aria-label="Episode 12"><a href="#episode-11">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-13">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-13" aria-labelledby="episode-13-title">
+<p class="eyebrow">Episode 13</p>
+<h2 id="episode-13-title" tabindex="-1">The Same Picture Under Another Name</h2>
+<p class="dev-lead crew-haruto">Center stage · Haruto</p>
+<div class="dev-art top-left" style="background-image:url('../assets/dev-notes/archive.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Late in the cleanup, Haruto pulled two identical-looking scrolls from a shelf. “That&#x27;s the third time today I&#x27;ve found these.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>A picture can exist as original artwork, import settings, and a converted texture. The cleanup looked for identical content and moved active references to the copy that would stay, instead of grouping files by similar names.</p><p>Some savings apply only to the work folder. The size players receive had to be measured separately from the actual release bundle.</p></div>
+<nav class="dev-navigation" aria-label="Episode 13"><a href="#episode-12">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-14">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-14" aria-labelledby="episode-14-title">
+<p class="eyebrow">Episode 14</p>
+<h2 id="episode-14-title" tabindex="-1">It’s in JSON. Does It Reach the Screen?</h2>
+<p class="dev-lead crew-sumi">Center stage · Sumi</p>
+<div class="dev-art top-right" style="background-image:url('../assets/dev-notes/archive.webp')" aria-hidden="true"></div>
+<p class="dev-scene">“It&#x27;s still in use. I found it in the old ledger.” Sumi shut the book. “Who actually opens it today?”</p>
+<div class="dev-text"><h3>From the development record</h3><p>A file can be named in an old data file and never be selected. Following from the live data through the actual loader to the display proved more useful than counting text matches.</p><p>The creator pushed back: a name left in an old JSON file doesn’t tell you whether the asset is used. Codex had to return to the point where the game or production tooling actually opens the file.</p><p>Conversely, a file absent from the bundle may still be an input to comic rendering. Keeping those two roles separate was the important judgment call.</p></div>
+<nav class="dev-navigation" aria-label="Episode 14"><a href="#episode-13">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-15">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-15" aria-labelledby="episode-15-title">
+<p class="eyebrow">Episode 15</p>
+<h2 id="episode-15-title" tabindex="-1">Can the Font Go and the Words Stay?</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art bottom-left" style="background-image:url('../assets/dev-notes/archive.webp')" aria-hidden="true"></div>
+<p class="dev-scene">As Dohachi packed the type away, Sumi put one character back. “Do we need it on the English screen?” “It&#x27;s on line three in Japanese.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>Retiring old character fonts required checking what the current comics and dialogue actually open. One Japanese glyph falling back to another font can still change a line&#x27;s fit.</p><p>Dialogue and movie text moved to a shared face. Older font copies were reviewed against real references before cleanup.</p></div>
+<nav class="dev-navigation" aria-label="Episode 15"><a href="#episode-14">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-16">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-16" aria-labelledby="episode-16-title">
+<p class="eyebrow">Episode 16</p>
+<h2 id="episode-16-title" tabindex="-1">The Game Called for the Picture We Removed</h2>
+<p class="dev-lead crew-haruto">Center stage · Haruto</p>
+<div class="dev-art bottom-right" style="background-image:url('../assets/dev-notes/archive.webp')" aria-hidden="true"></div>
+<p class="dev-scene">“Cleanup done!” Before Haruto could finish smiling, Minori opened an empty drawer. “These four are on this morning&#x27;s list.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>One cleanup missed hero action images because the game assembled their file names at runtime. A normal startup check caught the problem, and four pictures for moves such as jumps and aerial slashes were restored to their live locations.</p><p>The loader gained explicit references, and the normal-startup check began reading the actual texture dimensions. Keeping the failure in the record makes it harder to repeat.</p></div>
+<nav class="dev-navigation" aria-label="Episode 16"><a href="#episode-15">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-17">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-17" aria-labelledby="episode-17-title">
+<p class="eyebrow">Episode 17</p>
+<h2 id="episode-17-title" tabindex="-1">First, Eighty Images</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art top-left" style="background-image:url('../assets/dev-notes/image.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi stepped back from two sizes of the same painting. The instruction this time was to look at the game from there, not just at the painting.</p>
+<div class="dev-text"><h3>From the development record</h3><p>The first large review covered backgrounds and opening illustrations. The team compared the color images as it compressed them and also excluded retired editor-only inputs from the distribution build.</p><p>Both mobile release files were around 152 MB smaller than the preceding build. The full-resolution original artwork didn&#x27;t have to be overwritten.</p></div>
+<nav class="dev-navigation" aria-label="Episode 17"><a href="#episode-16">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-18">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-18" aria-labelledby="episode-18-title">
+<p class="eyebrow">Episode 18</p>
+<h2 id="episode-18-title" tabindex="-1">Checking Everything Doesn&#x27;t Mean One Setting for All</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art top-right" style="background-image:url('../assets/dev-notes/image.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Red circles spread across the sample wall. Minori left one tiny flag unmarked. “Its size is exactly why this one matters.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>The audit classified all 2,279 shipped textures and compressed another 437 color images. Data textures, small lettering, and images used as distinct outlines needed different treatment, even if they looked similar at first glance.</p><p>The additional pass cut about 179 MB from each distribution file. The goal of smaller downloads had to work alongside the specific job of each texture.</p></div>
+<nav class="dev-navigation" aria-label="Episode 18"><a href="#episode-17">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-19">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-19" aria-labelledby="episode-19-title">
+<p class="eyebrow">Episode 19</p>
+<h2 id="episode-19-title" tabindex="-1">Does It Really Need 2,048 Pixels?</h2>
+<p class="dev-lead crew-dohachi">Center stage · Dohachi</p>
+<div class="dev-art bottom-left" style="background-image:url('../assets/dev-notes/image.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Dohachi hung a giant panorama. Haruto brought over a frame the size of the actual view. Inside it, all they could see was one branch.</p>
+<div class="dev-text"><h3>From the development record</h3><p>An image barely glimpsed at the edge of the screen seldom needs a huge export. A picture used in a zoom or crop may be different, even if the file name never changes.</p><p>The work began by finding where and at what size the image appears. A smaller number on disk cannot prove the result looks right.</p></div>
+<nav class="dev-navigation" aria-label="Episode 19"><a href="#episode-18">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-20">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-20" aria-labelledby="episode-20-title">
+<p class="eyebrow">Episode 20</p>
+<h2 id="episode-20-title" tabindex="-1">720p Was Only the Starting Point</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art bottom-right" style="background-image:url('../assets/dev-notes/image.webp')" aria-hidden="true"></div>
+<p class="dev-scene">“It&#x27;s on screen!” Haruto started for the door. Minori called him back. “Sit down. Now we compare it in motion.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>Putting movies at 720p doesn&#x27;t settle size or playback cost. Motion, dark scenes, the original frame rate, and the device&#x27;s decoder limits all play a part.</p><p>One promising trial asked more of the decoder than the previous release. A good-looking comparison frame wasn&#x27;t enough to adopt it; the phone had to play it.</p></div>
+<nav class="dev-navigation" aria-label="Episode 20"><a href="#episode-19">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-21">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-21" aria-labelledby="episode-21-title">
+<p class="eyebrow">Episode 21</p>
+<h2 id="episode-21-title" tabindex="-1">It Started. Did It Finish?</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art top-left" style="background-image:url('../assets/dev-notes/final.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Ten minutes into the screening, Haruto&#x27;s replies grew suspiciously slow. Minori ticked off each of the fourteen films as it reached its end.</p>
+<div class="dev-text"><h3>From the development record</h3><p>A startup and first frame cannot certify a movie. All fourteen changed clips were played without skipping on the same R10 build, under a separate test user, with their endings and next transitions checked.</p><p>The creator asked for more than a playable first frame: check stutter, sync, and the transition after each clip. The initial report stopped short of that, so the on-device pass continued.</p><p>Screen and internal audio recordings can be compared. Separating capture delay from what a person hears at the speaker requires another measurement, so the record keeps those claims separate.</p></div>
+<nav class="dev-navigation" aria-label="Episode 21"><a href="#episode-20">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-22">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-22" aria-labelledby="episode-22-title">
+<p class="eyebrow">Episode 22</p>
+<h2 id="episode-22-title" tabindex="-1">Under 2 GB, and Still Going</h2>
+<p class="dev-lead crew-haruto">Center stage · Haruto</p>
+<div class="dev-art top-right" style="background-image:url('../assets/dev-notes/final.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Haruto shut the chest. “It&#x27;s smaller.” Sumi had one immediate question. “The workbench, or the box we&#x27;re actually shipping?”</p>
+<div class="dev-text"><h3>From the development record</h3><p>The signed Android bundle went from about 1.977 GB in build 159 to 1.854 GB in build 160. It shed around 123 MB and landed about 46 MB below the 1.9 GB target.</p><p>An earlier report made local cleanup and release size too easy to confuse. The creator asked for the actual AAB size, so the answer went back to the finished distribution file.</p><p>Those figures come from the Android AAB itself. Local test-file cleanup, a player&#x27;s actual download, and the iOS package are separate measurements.</p></div>
+<nav class="dev-navigation" aria-label="Episode 22"><a href="#episode-21">← Previous</a><a href="#episode-index">Episode list</a><a href="#episode-23">Next →</a></nav>
+</article>
+<article class="dev-episode" id="episode-23" aria-labelledby="episode-23-title">
+<p class="eyebrow">Episode 23</p>
+<h2 id="episode-23-title" tabindex="-1">One More Run, With the Save Intact</h2>
+<p class="dev-lead crew-minori">Center stage · Minori</p>
+<div class="dev-art bottom-left" style="background-image:url('../assets/dev-notes/final.webp')" aria-hidden="true"></div>
+<p class="dev-scene">Minori checked the test label one last time before launching the build. She left the real diary next to her, still sealed. “That&#x27;s today&#x27;s most important thing.”</p>
+<div class="dev-text"><h3>From the development record</h3><p>A build number means little if a player can&#x27;t pick up where they left off. The R10 build was installed as a same-signature update and checked at startup, in the shops and settings, and after restarting.</p><p>Extended playback testing ran in a separate environment. The lasting difficulty for Codex was keeping every safeguard for the real save in place, especially when the next result was urgent.</p></div>
+<nav class="dev-navigation" aria-label="Episode 23"><a href="#episode-22">← Previous</a><a href="#episode-index">Episode list</a></nav>
+</article>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Kohei Elimi Lab</span><div class="footer-links"><a href="privacy-policy.html">Privacy</a><a href="support.html">Support</a><a href="https://x.com/sio_sio_bull">𝕏 @sio_sio_bull</a></div></div></footer>
+</body>
+</html>
