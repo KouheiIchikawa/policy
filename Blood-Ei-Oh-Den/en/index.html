@@ -16,11 +16,14 @@
 <link rel="alternate" hreflang="x-default" href="https://kouheiichikawa.github.io/policy/Blood-Ei-Oh-Den/index.html">
 <script defer src="../language.js"></script>
 <script defer src="../opening.js"></script>
+<link rel="stylesheet" href="../layout.css">
+<script defer src="../site-menu.js"></script>
 </head>
 <body class="home-page">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="brand" href="index.html">影桜伝 <small>BLOOD BLOSSOM</small></a>
-<nav aria-label="Main navigation">
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">影桜伝 <small>BLOOD BLOSSOM</small></a>
+<nav class="site-nav" id="site-navigation" aria-label="Main navigation">
 <a href="#introduction">Introduction</a>
 <a href="#story">Story</a>
 <a href="#characters">Characters</a>
@@ -28,31 +31,35 @@
 <a href="#book">Book</a>
 <a href="#series">Series</a>
 <a href="#goods">Goods</a>
-<a class="language" href="../index.html" lang="ja" hreflang="ja">日本語</a>
-<a class="x-link" href="https://x.com/sio_sio_bull" aria-label="Official X">𝕏</a>
-</nav></div></header>
+</nav>
+<div class="header-actions"><a class="language" href="../index.html" lang="ja" hreflang="ja">日本語</a><a class="x-link" href="https://x.com/sio_sio_bull" aria-label="Official X">𝕏</a><button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-navigation" aria-expanded="false" hidden><span class="menu-bars" aria-hidden="true"></span></button></div>
+</div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><p class="kicker">A NEW EI-OH-DEN GAME</p>
 <h1 class="hero-title" aria-label="BLOOD BLOSSOM"><img src="../assets/title.webp" alt=""><img src="../assets/subtitle.webp" alt=""></h1>
 <p class="hero-tagline">Ei-Oh-DeN is back, with a new way to fight.</p><p class="hero-summary">Step into the fight in a new side-scrolling action game.</p>
-<a class="teaser" href="#movie"><img src="../assets/pv-poster.webp" alt=""><span>Gameplay trailer<small>Watch the trailer</small></span><b aria-hidden="true">▶</b></a>
+<div class="hero-actions"><a class="teaser" href="#movie"><span class="trailer-play" aria-hidden="true">▶</span>Gameplay trailer</a><a class="hero-more" href="#introduction">About the game →</a></div>
 </div>
-<figure class="hero-art"><img src="../assets/hero.webp" fetchpriority="high" alt="Michitaka Yokoyama"><figcaption>Michitaka Yokoyama</figcaption></figure>
+<figure class="hero-art"><img src="../assets/hero.webp" fetchpriority="high" alt="Michitaka Yokoyama"></figure>
 </div></section>
-<div class="wrap promo-wrap"><a class="promo" href="https://www.amazon.co.jp/dp/B0GT46TYHJ"><img src="../assets/moon-gate.webp" alt="" loading="lazy"><span class="promo-text"><small>KINDLE NOVEL</small><strong>Read Ei-Oh-DeN on Kindle</strong><span aria-hidden="true">↗</span></span></a></div>
+<section class="section movie-section" id="movie"><div class="wrap">
+<div class="section-heading"><h2>Movie</h2></div>
+<figure class="movie-frame"><video controls playsinline preload="none" poster="../assets/pv-poster.webp" aria-label="Gameplay trailer"><source src="../assets/gameplay-pv.mp4" type="video/mp4"><a href="../assets/gameplay-pv.mp4">Open MP4</a></video></figure>
+<div class="movie-copy"><div><h3>Gameplay trailer</h3><p>Swordplay, ninjutsu and the smithy, shown in real BLOOD BLOSSOM gameplay.</p></div><a class="text-link" href="../assets/gameplay-pv.mp4">Open MP4 ↗</a></div>
+</div></section>
 <section class="section " id="introduction"><div class="wrap">
-<div class="section-heading"><p>INTRODUCTION</p><h2>Introduction</h2></div>
+<div class="section-heading"><h2>Introduction</h2></div>
 <div class="split"><img class="scene" src="../assets/battle.webp" alt="Gameplay trailer" loading="lazy"><div class="body-copy"><p>The earlier Ei-Oh-DeN was a vertical-scrolling shooter. BLOOD BLOSSOM is a side-scrolling action game that puts you in direct control of Michitaka Yokoyama.</p></div></div>
 </div></section>
 <section class="section story" id="story"><div class="wrap">
-<div class="section-heading"><p>STORY</p><h2>Story</h2></div>
+<div class="section-heading"><h2>Story</h2></div>
 <div class="split"><div class="body-copy"><h3>At fifteen, Michitaka takes up the blade.</h3><p>Michitaka Yokoyama is fifteen. He follows his older brother Retsuma into the Ei-Oh Clan, ready for his first day of training.</p>
 <p>When the shadow of the Ganboku falls across their quiet town and Retsuma rushes to the princess, Michitaka faces the enemy alone.</p></div><img class="scene" src="../assets/town.webp" alt="The town at night" loading="lazy"></div>
 </div></section>
 <section class="section " id="characters"><div class="wrap">
-<div class="section-heading"><p>CHARACTERS</p><h2>Characters</h2></div>
-<div class="cast-grid"><article class="tile"><img class="portrait" src="../assets/michitaka.webp" alt="Michitaka Yokoyama" loading="lazy"><div class="tile-body"><h3>Michitaka Yokoyama</h3><p>A fifteen-year-old recruit following his brother into his first mission.</p></div></article>
+<div class="section-heading"><h2>Characters</h2></div>
+<div class="cast-grid" role="region" aria-label="Characters" tabindex="0"><article class="tile"><img class="portrait" src="../assets/michitaka.webp" alt="Michitaka Yokoyama" loading="lazy"><div class="tile-body"><h3>Michitaka Yokoyama</h3><p>A fifteen-year-old recruit following his brother into his first mission.</p></div></article>
 <article class="tile"><img class="portrait" src="../assets/retsuma.webp" alt="Retsuma Yokoyama" loading="lazy"><div class="tile-body"><h3>Retsuma Yokoyama</h3><p>Michitaka’s older brother and a swordsman of the Ei-Oh Clan.</p></div></article>
 <article class="tile"><img class="portrait" src="../assets/misha.webp" alt="Misha Sakuramata" loading="lazy"><div class="tile-body"><h3>Misha Sakuramata</h3><p>A gentle princess who still believes peace will come, even with battle drawing near.</p></div></article></div>
 <div class="shop-feature">
@@ -63,21 +70,17 @@
   </div>
 </div>
 </div></section>
-<section class="section movie-section" id="movie"><div class="wrap">
-<div class="section-heading"><p>MOVIE</p><h2>Movie</h2></div>
-<figure class="movie-frame"><video controls playsinline preload="none" poster="../assets/pv-poster.webp" aria-label="Gameplay trailer"><source src="../assets/gameplay-pv.mp4" type="video/mp4"><a href="../assets/gameplay-pv.mp4">Open MP4</a></video></figure>
-<div class="movie-copy"><div><h3>Gameplay trailer</h3><p>Swordplay, ninjutsu and the smithy, shown in real BLOOD BLOSSOM gameplay.</p></div><a class="text-link" href="../assets/gameplay-pv.mp4">Open MP4 ↗</a></div>
-</div></section>
+
 <section class="section " id="book"><div class="wrap">
-<div class="section-heading"><p>BOOK</p><h2>Book</h2></div>
+<div class="section-heading"><h2>Book</h2></div>
 <div class="book-listing"><a class="book-cover" href="https://www.amazon.co.jp/dp/B0GT46TYHJ"><img src="../assets/kindle-eiouden.webp" alt="Cover of the Ei-Oh-DeN novel" width="326" height="522" loading="lazy"></a><div><p class="kicker">KINDLE NOVEL</p><h3>Ei-Oh-DeN</h3><p>Explore the world of Ei-Oh-DeN in the illustrated novel. The book is in Japanese.</p><a class="paper-button" href="https://www.amazon.co.jp/dp/B0GT46TYHJ">View on Amazon Kindle ↗</a></div></div>
 </div></section>
 <section class="section series-section" id="series"><div class="wrap">
-<div class="section-heading"><p>SERIES</p><h2>Series</h2></div>
+<div class="section-heading"><h2>Series</h2></div>
 <article class="series-listing"><a class="series-art" href="https://kouheiichikawa.github.io/policy/Ei-Oh-Den/"><img src="../assets/series-eiouden.webp" alt="Ei-Oh-DeN" width="480" height="480" loading="lazy"></a><div><p class="kicker">EARLIER GAME</p><h3>Ei-Oh-DeN</h3><p>Follow Michitaka onto a battlefield in bloom. Aim, fire, and tap to guard in the earlier vertical-scrolling shooter RPG.</p><a class="paper-button" href="https://kouheiichikawa.github.io/policy/Ei-Oh-Den/">Visit the game’s official site ↗</a><div class="series-links"><a class="text-link" href="https://apps.apple.com/jp/app/ei-oh-den/id6760655882">App Store ↗</a><a class="text-link" href="https://play.google.com/store/apps/details?id=com.koheielimi.eiohden">Google Play ↗</a></div></div></article>
 </div></section>
 <section class="section story" id="goods"><div class="wrap">
-<div class="section-heading"><p>GOODS</p><h2>Provisions Shop Goods</h2></div>
+<div class="section-heading"><h2>Provisions Shop Goods</h2></div>
 <p class="goods-note">Pick up a parcel at the counter and the shopkeeper sends you off with a smile.</p>
 <div class="goods-grid">
 <article class="tile"><img class="goods-art" src="../assets/goods-onigiri.webp" alt="In-game art for Rice Ball" width="256" height="256" loading="lazy"><div class="tile-body"><h3>Rice Ball Cushion</h3><p>Made for a moment’s rest. In the game, rice balls restore HP.</p></div></article>
@@ -85,10 +88,10 @@
 <article class="tile"><img class="goods-art" src="../assets/goods-ninja-sake.webp" alt="In-game art for Ninja Sake" width="256" height="256" loading="lazy"><div class="tile-body"><h3>Miniature Ninja Sake Bottle</h3><p>A pocket-sized display piece from the shop. In the game, it restores energy for ninja arts.</p></div></article>
 </div>
 </div></section>
-<section class="section extras" id="extras"><div class="wrap"><div class="section-heading"><h2>Gallery</h2></div><div class="extras-grid"><a class="extra-tile" href="theater.html">Theater <small>Curtain up at the training yard →</small></a>
-<a class="extra-tile" href="blu-ray.html">Blu-ray <small>Open the blossom-crested box →</small></a>
-<a class="extra-tile" href="music.html">Music <small>Three pieces that begin beneath the night blossoms →</small></a>
-<a class="extra-tile" href="staff-cast.html">Staff & Cast <small>Karakuri Warrior calls the shots →</small></a></div></div></section>
+<section class="section extras" id="extras"><div class="wrap"><div class="section-heading"><h2>Gallery</h2></div><div class="extras-grid"><a class="extra-tile" href="theater.html"><img src="../assets/theater-training.webp" alt="" loading="lazy">Theater <small>Curtain up at the training yard →</small></a>
+<a class="extra-tile" href="blu-ray.html"><img src="../assets/hero.webp" alt="" loading="lazy">Blu-ray <small>Open the blossom-crested box →</small></a>
+<a class="extra-tile" href="music.html"><img src="../assets/town.webp" alt="" loading="lazy">Music <small>Three pieces that begin beneath the night blossoms →</small></a>
+<a class="extra-tile" href="staff-cast.html"><img src="../assets/cast-karakuri.webp" alt="" loading="lazy">Staff & Cast <small>Karakuri Warrior calls the shots →</small></a></div></div></section>
 <section class="section"><div class="wrap release-grid"><div><h2>Release information</h2><p>Follow the official Kohei Elimi Lab account on X for release updates.</p><a class="paper-button" href="https://x.com/sio_sio_bull">𝕏　Official X ↗</a></div><div class="platforms"><figure><img src="../../common/Google_Play_Badge_EN.png" alt="Google Play"><figcaption>Android</figcaption></figure><figure><img src="../../common/appstore_badge.svg" alt="App Store"><figcaption>iOS</figcaption></figure></div></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Kohei Elimi Lab</span><div class="footer-links"><a href="#extras">Gallery</a><a href="privacy-policy.html">Privacy</a><a href="support.html">Support</a><a href="development.html">Development Diary</a><a href="https://x.com/sio_sio_bull">𝕏 @sio_sio_bull</a></div></div></footer>
