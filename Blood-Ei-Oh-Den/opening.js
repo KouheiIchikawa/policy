@@ -1,6 +1,6 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-if (!reducedMotion.matches && "IntersectionObserver" in window && !window.location.hash) {
+if (!reducedMotion.matches && "IntersectionObserver" in window && typeof Element.prototype.animate === "function" && !window.location.hash) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

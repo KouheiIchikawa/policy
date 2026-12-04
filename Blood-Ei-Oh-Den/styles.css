@@ -259,7 +259,8 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
   .home-page .hero-copy .hero-title{--arrival:.4s}
   .home-page .hero-copy .hero-summary{--arrival:.68s}
   .home-page .hero-copy .teaser{--arrival:.76s}
-  .home-page:focus-within::before,.home-page .hero-copy:focus-within>*{animation:none}
+  .home-page:focus-within::before{animation:none;visibility:hidden}
+  .home-page .hero-copy:focus-within>*{animation:none}
   @keyframes opening-veil{from{opacity:1}to{opacity:0;visibility:hidden}}
   @keyframes opening-image{from{opacity:.15;transform:translateY(16px)}to{opacity:1;transform:none}}
   @keyframes opening-focus{from{transform:scale(1.035)}to{transform:none}}
