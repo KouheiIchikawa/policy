@@ -75,9 +75,6 @@ video{width:100%;aspect-ratio:16/9;background:#242036}
 .movie-copy{display:grid;grid-template-columns:1fr auto;align-items:start;gap:1em;margin:1.8rem 0 0}
 .movie-copy h3{font:700 1.5rem/1.4 var(--serif);margin-bottom:.25rem}
 .movie-copy p{margin:0;color:var(--sub)}
-.book-callout{background:var(--warm);padding:clamp(26px,5vw,70px);border:1px solid var(--line)}
-.book-callout .label{color:var(--deep);font-size:.74rem;font-weight:700;letter-spacing:.12em}
-.book-callout h3{font:700 clamp(1.55rem,3vw,2.5rem)/1.4 var(--serif)}
 .paper-button{display:inline-flex;align-items:center;justify-content:center;gap:1.2rem;background:var(--deep);color:white;border:1px solid var(--deep);padding:.68rem 1rem;font-size:.86rem;font-weight:750;text-decoration:none;margin-top:.65rem}
 .paper-button:hover{background:white;color:var(--deep)}
 .extras{background:#f6efe9;border-block:1px solid var(--line)}
@@ -231,3 +228,16 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
 
 .dev-promo-wrap .dev-banner{margin-top:clamp(18px,4vw,36px)}
 .dev-banner strong{font-family:var(--serif);letter-spacing:.035em;white-space:nowrap;font-size:clamp(1.1rem,3.3vw,2.2rem)}
+
+.book-listing,.series-listing{display:grid;grid-template-columns:minmax(128px,205px) minmax(0,1fr);align-items:center;gap:clamp(18px,5vw,64px);padding:clamp(18px,5vw,62px);background:var(--warm);border:1px solid var(--line)}
+.book-cover img,.series-art img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.book-cover img{box-shadow:6px 6px #dbc6be}
+.series-art img{border-radius:16px}
+.book-listing h3,.series-listing h3{font:700 clamp(1.35rem,3vw,2.25rem)/1.4 var(--serif)}
+.series-section{background:#f5efea}
+.series-links{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:.85rem}
+@media(max-width:560px){
+  .book-listing,.series-listing{grid-template-columns:1fr}
+  .book-cover{width:min(55%,180px)}
+  .series-art{width:min(42%,140px)}
+}
