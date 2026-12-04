@@ -68,7 +68,6 @@ section[id]{scroll-margin-top:30px}
 .tile h3{font:700 1.26rem/1.28 var(--serif);margin-bottom:.36rem}
 .tile p{font-size:.9rem;color:var(--sub);margin-bottom:.65rem}
 .goods-note{margin:0 0 1.4rem;color:var(--sub)}
-.goods-note .fiction-label{margin-inline-end:.6rem}
 .goods-grid .goods-art{aspect-ratio:1.4;object-fit:contain;padding:clamp(12px,2.5vw,35px);background:#f0e3df}
 .movie-section{background:#f0e9f2;border-block:1px solid #e5d9e5}
 .movie-frame{margin:0;background:#26233a;padding:clamp(3px,1vw,11px);box-shadow:8px 8px #c0acbf}
@@ -86,7 +85,6 @@ video{width:100%;aspect-ratio:16/9;background:#242036}
 .extra-tile{min-height:113px;border:1px solid var(--line);padding:1rem;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-weight:800;background:#fffaf4}
 .extra-tile small{font:.85rem/1.5 var(--serif);font-weight:700;color:#554757}
 .extra-tile:hover{border-color:var(--red)}
-.fiction-label{display:inline-block;border:1px solid #a35263;color:#732139;background:#fde9e9;padding:.28em .7em;font-size:.77rem;font-weight:800}
 .section-intro{color:var(--sub);margin:-.65rem 0 1.2rem}
 .release-grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem}
 .platforms{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem}
