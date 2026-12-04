@@ -216,8 +216,7 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
 }
 
 .dev-hero{background:linear-gradient(115deg,#fdf4eb,#f3e1e5 60%,#e9e7f2)}
-.dev-hero h1{color:#283553}
-.dev-hero h1 span{display:inline-block;white-space:nowrap}
+.dev-hero h1{color:#283553;letter-spacing:.035em}
 .dev-crew{padding-bottom:1.55rem}
 .dev-crew h2{font:700 clamp(1.35rem,3vw,1.9rem)/1.3 var(--serif)}
 .dev-crew ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:1rem 0;list-style:none}
@@ -235,4 +234,4 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
 @media(max-width:700px){.dev-crew ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .dev-promo-wrap .dev-banner{margin-top:clamp(18px,4vw,36px)}
-.dev-banner strong bdi{display:inline-block;white-space:nowrap}
+.dev-banner strong{font-family:var(--serif);letter-spacing:.035em;white-space:nowrap;font-size:clamp(1.1rem,3.3vw,2.2rem)}
