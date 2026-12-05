@@ -67,7 +67,6 @@ section[id]{scroll-margin-top:30px}
 .tile .tile-body{padding:1.2rem 1.4rem 1.45rem}
 .tile h3{font:700 1.26rem/1.28 var(--serif);margin-bottom:.36rem}
 .tile p{font-size:.9rem;color:var(--sub);margin-bottom:.65rem}
-.goods-note{margin:0 0 1.4rem;color:var(--sub)}
 .goods-grid .goods-art{aspect-ratio:1.4;object-fit:contain;padding:clamp(12px,2.5vw,35px);background:#f0e3df}
 .movie-section{background:#f0e9f2;border-block:1px solid #e5d9e5}
 .movie-frame{margin:0;background:#26233a;padding:clamp(3px,1vw,11px);box-shadow:8px 8px #c0acbf}
