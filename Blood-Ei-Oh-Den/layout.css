@@ -212,3 +212,13 @@ footer{background:#f7eff1;color:#524551}
 .trailer-cover span{display:grid;place-items:center;width:clamp(52px,7vw,83px);aspect-ratio:1;border-radius:50%;border:2px solid #fff;color:#fff;background:#352231dd;box-shadow:0 5px 22px #160e19a8;font-size:1.35rem}
 .trailer-cover:hover span,.trailer-cover:focus-visible span{background:var(--deep)}
 .trailer-cover:focus-visible{outline:3px solid #f3a9c2;outline-offset:-4px}
+
+/* Store links use the supplied badge artwork at its original proportions. */
+.series-links{align-items:center;gap:10px 12px}
+.store-badge{display:inline-flex;align-items:center;flex:none;min-height:44px;max-width:100%;text-decoration:none;vertical-align:middle}
+.store-badge:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+.store-badge img{display:block;width:auto;height:44px;max-width:100%;object-fit:contain}
+.play-badge-en img{height:65.48px;max-width:none;margin:-10.74px -10.74px}
+.kindle-badge{flex-wrap:wrap;gap:4px 12px;box-sizing:border-box;padding:8px 13px;border:1px solid #dac8cb;border-radius:5px;background:#fff;color:#29212a;font:750 .82rem/1.3 var(--sans)}
+.kindle-badge img{width:79px;height:20px}
+.kindle-badge:hover{border-color:var(--deep);color:var(--deep)}
