@@ -162,7 +162,6 @@ footer{background:#f7eff1;color:#524551}
 .home-page #series .book-listing,.home-page #series .series-listing{border:0;border-radius:0;padding:0;background:transparent;gap:clamp(14px,2.2vw,32px);align-items:start;grid-template-columns:var(--series-art-height) minmax(0,1fr)}
 .home-page #series .book-cover,.home-page #series .series-art{width:100%}
 .home-page #series .book-cover img,.home-page #series .series-art img{display:block;margin-inline:auto;border:0;height:var(--series-art-height);width:auto;max-width:100%;object-fit:contain;box-shadow:0 12px 22px #30253126;border-radius:3px}
-.home-page #series .series-listing .paper-button{border-radius:2px}
 
 /* Image-led gallery, with a larger first feature */
 .home-page .extras{background:#faf3f2}
