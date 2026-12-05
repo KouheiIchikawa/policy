@@ -96,8 +96,6 @@ section[id],.dev-episode,.dev-index,#main{scroll-margin-top:88px}
 .home-page .extra-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2b1525e8,transparent 85%);z-index:-1}
 .home-page .extra-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:-2}
 .home-page .extra-tile small{color:#faeef1;font-size:clamp(.7rem,1.2vw,.9rem);margin-top:.25rem;line-height:1.26}
-.home-page #book .book-listing,.home-page #series .series-listing{border:0;border-radius:22px;background:linear-gradient(120deg,#f2e5eb,#faf4f0);padding:clamp(19px,5vw,62px)}
-.home-page #book .book-cover img{border:0;box-shadow:0 12px 28px #25172c26}
 .home-page .series-section{background:#fff9f7}
 .home-page .paper-button{border-radius:999px;padding:.6rem 1.05rem}
 footer{background:#f7eff1;color:#524551}
@@ -159,12 +157,11 @@ footer{background:#f7eff1;color:#524551}
 .home-page #goods .goods-grid .tile-body{padding:0}
 
 /* Book and game covers share one shelf, with their own navigation targets */
-.home-page .reading-room{width:min(1220px,calc(100% - clamp(36px,8vw,116px)));margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,5vw,68px);padding:clamp(40px,7vw,96px) 0}
-.home-page .reading-room .section{padding:0;background:transparent;border:0}
-.home-page .reading-room .wrap{width:100%}
-.home-page #book .book-listing,.home-page #series .series-listing{border-radius:0;padding:0;background:transparent;gap:clamp(18px,2.8vw,40px);grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
-.home-page #book .book-cover img,.home-page #series .series-art img{height:auto;width:100%;object-fit:contain;box-shadow:0 12px 22px #30253126;border-radius:3px}
-.home-page #book .book-listing .paper-button,.home-page #series .series-listing .paper-button{border-radius:2px}
+.home-page .reading-room{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,5vw,68px)}
+.home-page #series #book{scroll-margin-top:90px}
+.home-page #series .book-listing,.home-page #series .series-listing{border:0;border-radius:0;padding:0;background:transparent;gap:clamp(18px,2.8vw,40px);grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.home-page #series .book-cover img,.home-page #series .series-art img{border:0;height:auto;width:100%;object-fit:contain;box-shadow:0 12px 22px #30253126;border-radius:3px}
+.home-page #series .series-listing .paper-button{border-radius:2px}
 
 /* Image-led gallery, with a larger first feature */
 .home-page .extras{background:#faf3f2}
@@ -181,7 +178,7 @@ footer{background:#f7eff1;color:#524551}
   .cinema-copy h3{display:inline;margin:0 12px 0 0}
   .cinema-copy .section-heading{margin-bottom:.55rem}
   .home-page .reading-room{grid-template-columns:1fr;gap:36px}
-  .home-page #book .book-listing,.home-page #series .series-listing{grid-template-columns:minmax(0,155px) minmax(0,1fr)}
+  .home-page #series .book-listing,.home-page #series .series-listing{grid-template-columns:minmax(0,155px) minmax(0,1fr)}
 }
 @media(max-width:600px){
   .home-page #movie>.wrap{width:100%}
