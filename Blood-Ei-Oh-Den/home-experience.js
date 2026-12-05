@@ -52,20 +52,3 @@ if (gallery) {
   gallery.classList.add("character-gallery");
   selectCharacter(0, false);
 }
-
-const trailer = document.querySelector(".trailer-cover");
-
-trailer?.addEventListener("click", (event) => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-  event.preventDefault();
-  const video = new URL(trailer.href).searchParams.get("v");
-  const player = document.createElement("iframe");
-  player.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video) + "?autoplay=1";
-  player.title = trailer.dataset.trailerTitle;
-  player.referrerPolicy = "strict-origin-when-cross-origin";
-  player.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
-  player.allowFullscreen = true;
-  trailer.replaceWith(player);
-  player.focus();
-});
