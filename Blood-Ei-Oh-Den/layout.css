@@ -72,8 +72,6 @@ section[id],.dev-episode,.dev-index,#main{scroll-margin-top:88px}
 .home-page .movie-copy{margin-top:1.1rem}
 .home-page .movie-copy h3{font:800 clamp(1.03rem,2vw,1.3rem)/1.4 var(--sans)}
 .home-page .movie-copy .text-link{margin-top:.1rem}
-.home-page #introduction .split{grid-template-columns:1.18fr .82fr;gap:clamp(15px,5vw,76px)}
-.home-page #introduction .body-copy p{font-size:clamp(1rem,1.8vw,1.28rem);color:var(--ink);font-weight:650}
 .home-page .scene{border:0;border-radius:clamp(12px,2.1vw,24px);box-shadow:none}
 .home-page #story{background:#f5eef3;border:0}
 .home-page #story .scene{aspect-ratio:1.24}
@@ -105,7 +103,6 @@ section[id],.dev-episode,.dev-index,#main{scroll-margin-top:88px}
 footer{background:#f7eff1;color:#524551}
 .feature-content>.scene,.document .dev-art,.venue-list .tile{border-radius:14px;overflow:hidden}
 @media(max-width:700px){
-  .home-page #introduction .split{grid-template-columns:1fr}
   .home-page #story .scene{aspect-ratio:16/10}
   .home-page .cast-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
   .home-page .cast-grid .tile{scroll-snap-align:start}
@@ -119,7 +116,7 @@ footer{background:#f7eff1;color:#524551}
 }
 
 
-/* Trailer and introduction */
+/* Trailer */
 .home-page #movie{background:#fffaf6}
 .cinema{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.8fr);align-items:center;gap:clamp(22px,5vw,80px);padding:clamp(22px,4.3vw,64px);background:#302531;color:#fff9f5;border-radius:4px}
 .cinema .section-heading::after{background:#b588a48c}
@@ -127,10 +124,6 @@ footer{background:#f7eff1;color:#524551}
 .cinema-copy .text-link{color:#ffd8e5;text-underline-offset:.3em}
 .home-page .cinema .movie-frame{border-radius:0;box-shadow:0 16px 34px #1a121b80;background:#211825}
 .cinema iframe{display:block;border:0;width:100%;height:auto;aspect-ratio:16/9;min-height:200px}
-.home-page .intro-note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(14px,4vw,64px);align-items:start;margin-top:clamp(40px,7vw,104px);padding-top:clamp(22px,4vw,54px);border-top:1px solid var(--line);scroll-margin-top:95px}
-.home-page .intro-note .section-heading{margin:0}
-.home-page .intro-note .section-heading::after{display:none}
-.home-page #introduction .body-copy p{font:650 clamp(1rem,1.7vw,1.2rem)/1.95 var(--serif);margin:0}
 
 /* Story opens into a full-width scene, with a paper inset */
 .home-page #story{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(530px,48vw,720px);padding:clamp(24px,5vw,76px) 0}
@@ -138,6 +131,7 @@ footer{background:#f7eff1;color:#524551}
 .home-page #story .story-art .scene{display:block;width:100%;height:100%;aspect-ratio:auto;object-position:62% center;border-radius:0;box-shadow:none}
 .home-page #story .story-copy{display:block;max-width:650px}
 .home-page #story .section-heading{margin-bottom:1.4rem}
+.home-page #story h2{scroll-margin-top:90px}
 .home-page #story .wrap{padding:clamp(18px,3.5vw,50px);max-width:min(480px,calc(100% - 36px));margin-left:max(18px,(100% - 1220px)/2);margin-right:auto;background:#fff8f2f5;box-shadow:0 12px 38px #1f162f35;border-left:3px solid var(--deep)}
 .home-page #story h3{font-size:clamp(1.38rem,2.4vw,2.2rem);line-height:1.4}
 .home-page #story p:last-child{margin-bottom:0}
@@ -192,7 +186,6 @@ footer{background:#f7eff1;color:#524551}
 @media(max-width:600px){
   .home-page #movie>.wrap{width:100%}
   .home-page .cinema{padding:22px 18px;gap:14px;border-radius:0}
-  .home-page .intro-note{margin-inline:18px;grid-template-columns:1fr;gap:10px}
   .home-page #story{display:block;min-height:0;padding:0 0 24px;background:#f3e5e8}
   .story-art{position:relative;height:auto;aspect-ratio:1.35}
   .home-page #story .wrap{position:relative;margin:-25px 18px 0;width:auto;max-width:none}
