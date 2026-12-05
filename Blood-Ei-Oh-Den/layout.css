@@ -213,3 +213,19 @@ footer{background:#f7eff1;color:#524551}
 .kindle-badge{flex-wrap:wrap;gap:4px 12px;box-sizing:border-box;padding:8px 13px;border:1px solid #dac8cb;border-radius:5px;background:#fff;color:#29212a;font:750 .82rem/1.3 var(--sans)}
 .kindle-badge img{width:78px;height:49px}
 .kindle-badge:hover{border-color:var(--deep);color:var(--deep)}
+
+/* Download availability */
+.release-strip{background:#f6e9ed;border-block:1px solid #e8d7dd}
+.release-download{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(24px,5vw,70px);padding:clamp(21px,4vw,47px) 0}
+.download-copy h2{font:770 clamp(1.45rem,3vw,2.5rem)/1.24 var(--sans);margin:0 0 .45rem}
+.download-status{font:850 clamp(.82rem,1.15vw,1.02rem)/1.4 var(--sans);letter-spacing:.17em;color:var(--deep);margin:0 0 .55rem}
+.download-copy .text-link{display:inline-block;font-size:.82rem;text-underline-offset:.23em}
+.download-platforms{display:flex;flex-wrap:wrap;align-items:center;gap:13px 19px}
+.download-platforms figure{margin:0;text-align:center;max-width:100%}
+.download-platforms figcaption{margin-top:4px;font:.75rem/1.35 var(--sans);color:var(--sub)}
+@media(max-width:615px){
+  .release-download{grid-template-columns:minmax(0,1fr);gap:14px}
+  .download-platforms{gap:10px 12px}
+  .download-platforms .store-badge img{height:40px}
+  .download-platforms .play-badge-en img{height:59.52px;margin:-9.76px -9.76px}
+}
