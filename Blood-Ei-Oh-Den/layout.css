@@ -157,10 +157,11 @@ footer{background:#f7eff1;color:#524551}
 .home-page #goods .goods-grid .tile-body{padding:0}
 
 /* Book and game covers share one shelf, with their own navigation targets */
-.home-page .reading-room{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,5vw,68px)}
+.home-page .reading-room{--series-art-height:clamp(130px,15vw,224px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,5vw,68px)}
 .home-page #series #book{scroll-margin-top:90px}
-.home-page #series .book-listing,.home-page #series .series-listing{border:0;border-radius:0;padding:0;background:transparent;gap:clamp(18px,2.8vw,40px);grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
-.home-page #series .book-cover img,.home-page #series .series-art img{border:0;height:auto;width:100%;object-fit:contain;box-shadow:0 12px 22px #30253126;border-radius:3px}
+.home-page #series .book-listing,.home-page #series .series-listing{border:0;border-radius:0;padding:0;background:transparent;gap:clamp(14px,2.2vw,32px);align-items:start;grid-template-columns:var(--series-art-height) minmax(0,1fr)}
+.home-page #series .book-cover,.home-page #series .series-art{width:100%}
+.home-page #series .book-cover img,.home-page #series .series-art img{display:block;margin-inline:auto;border:0;height:var(--series-art-height);width:auto;max-width:100%;object-fit:contain;box-shadow:0 12px 22px #30253126;border-radius:3px}
 .home-page #series .series-listing .paper-button{border-radius:2px}
 
 /* Image-led gallery, with a larger first feature */
@@ -177,8 +178,7 @@ footer{background:#f7eff1;color:#524551}
   .home-page .cinema{grid-template-columns:1fr}
   .cinema-copy h3{display:inline;margin:0 12px 0 0}
   .cinema-copy .section-heading{margin-bottom:.55rem}
-  .home-page .reading-room{grid-template-columns:1fr;gap:36px}
-  .home-page #series .book-listing,.home-page #series .series-listing{grid-template-columns:minmax(0,155px) minmax(0,1fr)}
+  .home-page .reading-room{--series-art-height:clamp(96px,31vw,155px);grid-template-columns:1fr;gap:36px}
 }
 @media(max-width:600px){
   .home-page #movie>.wrap{width:100%}
@@ -203,6 +203,7 @@ footer{background:#f7eff1;color:#524551}
 .store-badge{display:inline-flex;align-items:center;flex:none;min-height:44px;max-width:100%;text-decoration:none;vertical-align:middle}
 .store-badge:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
 .store-badge img{display:block;width:auto;height:44px;max-width:100%;object-fit:contain}
+.series-links .store-badge{height:44px}
 .play-badge-en img{height:65.48px;max-width:none;margin:-10.74px -10.74px}
 .kindle-badge{flex-wrap:wrap;gap:4px 12px;box-sizing:border-box;padding:8px 13px;border:1px solid #dac8cb;border-radius:5px;background:#fff;color:#29212a;font:750 .82rem/1.3 var(--sans)}
 .kindle-badge img{width:79px;height:20px}
