@@ -215,8 +215,6 @@ footer{background:#f7eff1;color:#524551}
 .kindle-badge:hover{border-color:var(--deep);color:var(--deep)}
 
 /* Download availability */
-.release-strip{background:#f6e9ed;border-block:1px solid #e8d7dd}
-.release-download{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(24px,5vw,70px);padding:clamp(21px,4vw,47px) 0}
 .download-copy h2{font:770 clamp(1.45rem,3vw,2.5rem)/1.24 var(--sans);margin:0 0 .45rem}
 .download-status{font:850 clamp(.82rem,1.15vw,1.02rem)/1.4 var(--sans);letter-spacing:.17em;color:var(--deep);margin:0 0 .55rem}
 .download-copy .text-link{display:inline-block;font-size:.82rem;text-underline-offset:.23em}
@@ -224,8 +222,47 @@ footer{background:#f7eff1;color:#524551}
 .download-platforms figure{margin:0;text-align:center;max-width:100%}
 .download-platforms figcaption{margin-top:4px;font:.75rem/1.35 var(--sans);color:var(--sub)}
 @media(max-width:615px){
-  .release-download{grid-template-columns:minmax(0,1fr);gap:14px}
   .download-platforms{gap:10px 12px}
   .download-platforms .store-badge img{height:40px}
   .download-platforms .play-badge-en img{height:59.52px;margin:-9.76px -9.76px}
+}
+
+/* The game's chibi art accompanies the release announcement. */
+.release-strip{overflow:hidden;background:linear-gradient(120deg,#fff6ef,#f3d9e3);border-block:1px solid #e5ccd7}
+.release-download{display:grid;position:relative;isolation:isolate;grid-template-columns:minmax(290px,.85fr) minmax(0,1.15fr);grid-template-areas:"copy art" "platforms art";align-content:center;gap:14px 28px;padding:clamp(27px,4vw,58px) 0}
+.download-copy{grid-area:copy;align-self:end}
+.download-copy .text-link{color:var(--deep);font-weight:800}
+.download-platforms{grid-area:platforms;align-self:start}
+.promo-scene{grid-area:art;position:relative;isolation:isolate;align-self:stretch;min-height:clamp(195px,22vw,300px);overflow:hidden;border-radius:16px}
+.promo-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#bb696a70,#ffe7ef15 68%),url("assets/theater-market.webp") center 55%/cover}
+.promo-sprite{position:absolute;display:block;height:auto;user-select:none;pointer-events:none;filter:drop-shadow(0 7px 5px #4d253b50)}
+.promo-michitaka{width:29%;left:7%;bottom:11%;z-index:2;--lift:-10px;--delay:.62s;--lean:-9deg}
+.promo-gama{width:31%;left:34.5%;bottom:5%;z-index:3;--lift:-22px;--delay:.16s;--lean:6deg}
+.promo-misha{width:25%;left:65%;bottom:12%;z-index:2;--lift:-9px;--delay:.92s;--lean:8deg}
+.promo-butterfly-one{width:13%;top:11%;left:52%;z-index:4;--rest:17deg;--shift:-39px;--flutter-lift:-19px;--flutter-delay:.14s;transform:rotate(var(--rest))}
+.promo-butterfly-two{width:9%;top:24%;left:19%;z-index:4;--rest:-22deg;--shift:26px;--flutter-lift:-29px;--flutter-delay:.55s;transform:rotate(var(--rest))}
+@media(prefers-reduced-motion:no-preference){
+  .promo-arrived :is(.promo-michitaka,.promo-misha,.promo-gama){animation:promo-hop 2.65s var(--delay) both}
+  .promo-arrived :is(.promo-butterfly-one,.promo-butterfly-two){animation:promo-flutter 3.35s var(--flutter-delay) both}
+  @keyframes promo-hop{
+    0%,100%{transform:none}
+    16%{transform:translateY(2px) scale(1.035,.95)}
+    37%{transform:translateY(var(--lift)) rotate(var(--lean)) scale(.97,1.04)}
+    52%{transform:translateY(2px) scale(1.04,.96)}
+    66%{transform:translateY(-5px) rotate(calc(var(--lean) * -.5))}
+    82%{transform:none}
+  }
+  @keyframes promo-flutter{
+    0%,100%{transform:rotate(var(--rest))}
+    18%{transform:translate(calc(var(--shift) * .48),var(--flutter-lift)) rotate(-30deg) scaleX(.45)}
+    32%{transform:translate(var(--shift),-6px) rotate(-15deg)}
+    47%{transform:translate(calc(var(--shift) * .57),calc(var(--flutter-lift) * 1.32)) rotate(19deg) scaleX(.55)}
+    68%{transform:translate(calc(var(--shift) * -.25),calc(var(--flutter-lift) * .52)) rotate(28deg)}
+    83%{transform:translate(6px,-8px) rotate(31deg) scaleX(.7)}
+  }
+}
+@media(max-width:740px){
+  .release-download{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "platforms" "art";gap:14px}
+  .promo-scene{min-height:0;aspect-ratio:1.96}
+  .promo-michitaka,.promo-misha,.promo-gama{max-height:85%;object-fit:contain;object-position:center bottom}
 }

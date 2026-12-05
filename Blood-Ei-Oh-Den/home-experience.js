@@ -52,3 +52,15 @@ if (gallery) {
   gallery.classList.add("character-gallery");
   selectCharacter(0, false);
 }
+
+const promoScene = document.querySelector(".promo-scene");
+
+if (promoScene && "IntersectionObserver" in window) {
+  const entrance = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    promoScene.classList.add("promo-arrived");
+    observer.disconnect();
+  }, { threshold: 0.3 });
+
+  entrance.observe(promoScene);
+}
