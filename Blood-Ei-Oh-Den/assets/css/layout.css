@@ -234,7 +234,7 @@ footer{background:#f7eff1;color:#524551}
 .download-copy .text-link{color:var(--deep);font-weight:800}
 .download-platforms{grid-area:platforms;align-self:start}
 .promo-scene{grid-area:art;position:relative;isolation:isolate;align-self:stretch;min-height:clamp(195px,22vw,300px);overflow:hidden;border-radius:16px}
-.promo-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#bb696a70,#ffe7ef15 68%),url("assets/theater-market.webp") center 55%/cover}
+.promo-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#bb696a70,#ffe7ef15 68%),url("../theater-market.webp") center 55%/cover}
 .promo-sprite{position:absolute;display:block;height:auto;user-select:none;pointer-events:none;filter:drop-shadow(0 7px 5px #4d253b50)}
 .promo-michitaka{width:29%;left:7%;bottom:11%;z-index:2;--lift:-10px;--delay:.62s;--lean:-9deg}
 .promo-gama{width:31%;left:34.5%;bottom:5%;z-index:3;--lift:-22px;--delay:.16s;--lean:6deg}
