@@ -1,4 +1,4 @@
-@font-face{font-family:PatrolCinzel;src:url('assets/hero/Cinzel.ttf') format('truetype');font-display:swap;font-weight:400 900}
+@font-face{font-family:PatrolCinzel;src:url('../hero/Cinzel.ttf') format('truetype');font-display:swap;font-weight:400 900}
 .keyvisual{padding:0;max-width:none;margin:0;border-radius:0;isolation:isolate;background:#080f1c;overflow:hidden}
 .kv-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#080f1c}
 .kv-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.35s ease,visibility 1.35s;pointer-events:none}
