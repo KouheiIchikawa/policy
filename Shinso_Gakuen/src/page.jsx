@@ -124,6 +124,11 @@ const bookVolumes = [
 
 const comicPages = [
   {
+    id: '015',
+    ja: './assets/comic/comic015_ja.webp',
+    en: './assets/comic/comic015_en.webp',
+  },
+  {
     id: '014',
     ja: './assets/comic/comic014_ja.webp',
     en: './assets/comic/comic014_en.webp',
@@ -862,6 +867,11 @@ function ContentPage() {
                 : `Shinso Gakuen Comic ${currentComicPage.id}`
             }
           />
+          {currentComicPage.id === '015' ? (
+            <p><a href={`https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors&hl=${language}&gl=JP`} target="_blank" rel="noopener noreferrer">
+              {language === 'ja' ? 'リードプロテクターズをGoogle Playで見る' : 'Find Lead Protectors on Google Play (Japan)'}
+            </a></p>
+          ) : null}
         </section>
       ) : null}
 
