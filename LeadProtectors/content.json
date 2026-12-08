@@ -143,10 +143,10 @@
       ]
     ],
     "storeLinks": {
-      "googlePlay": "https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors",
+      "googlePlay": "https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors&hl=ja",
       "appStore": "https://apps.apple.com/jp/app/id6835078137"
     },
-    "storeStatus": "一般配信前です。公開後に各ストアからダウンロードできます。",
+    "storeStatus": "App Store・Google Playで配信中です。",
     "contactUrl": "https://x.com/sio_sio_bull",
     "guideLinks": {
       "school": "school.html",
@@ -298,10 +298,10 @@
       ]
     ],
     "storeLinks": {
-      "googlePlay": "https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors",
+      "googlePlay": "https://play.google.com/store/apps/details?id=jp.koheelimilab.leadprotectors&hl=en",
       "appStore": "https://apps.apple.com/app/id6835078137"
     },
-    "storeStatus": "Public download links will work once the game is released on each store.",
+    "storeStatus": "Available on the App Store and Google Play.",
     "contactUrl": "https://x.com/sio_sio_bull",
     "guideLinks": {
       "school": "school.html",
