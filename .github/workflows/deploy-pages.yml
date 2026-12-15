@@ -27,6 +27,7 @@ jobs:
           mkdir _site
           cp -R common Blood-Ei-Oh-Den LeadProtectors Ei-Oh-Den gin_no_tsubasa GiniroNoTsubasa Shinso_Gakuen TurfOfAngel TurfOfAngel2 pocketPatrol _site/
           cp privacy-policy.html _site/
+          install -D -m 0644 Musou/privacy-policy.html _site/Musou/privacy-policy.html
           cp .nojekyll _site/
 
       - name: Upload Pages artifact
