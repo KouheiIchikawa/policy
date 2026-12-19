@@ -308,3 +308,14 @@ footer{background:#f7eff1;color:#524551}
 .document .folio-end{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);margin:clamp(28px,5vw,58px) 0 0}
 .document .folio-end::before,.document .folio-end::after{content:"";flex:1 1 0;max-width:9rem;height:1px;background:#cba392}
 .document .folio-close{min-width:8.25rem}
+
+/* Opening: the painted key visual arrives just before the calligraphy. */
+@media(prefers-reduced-motion:no-preference){
+  .home-page:not(:has(:target)) .hero-art{animation-duration:1.23s;animation-delay:.02s}
+  .home-page:not(:has(:target)) .hero-art img{animation-duration:1.42s;animation-delay:.02s}
+  .home-page:not(:has(:target)) .hero-copy>.kicker{--arrival:.47s}
+  .home-page:not(:has(:target)) .hero-copy>.hero-title{--arrival:.53s}
+  .home-page:not(:has(:target)) .hero-copy>.hero-tagline{--arrival:.70s}
+  .home-page:not(:has(:target)) .hero-copy>.hero-summary{--arrival:.80s}
+  .home-page:not(:has(:target)) .hero-copy>.hero-actions{--arrival:.88s}
+}
