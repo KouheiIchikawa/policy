@@ -12,11 +12,11 @@
   ];
   const shop=[
     [
-      {key:"smith-work",label:local("\u5546\u3044","At work"),alt:local("\u936c\u6cbb\u5c4b\u306e\u89aa\u65b9\u304c\u4fee\u7406\u3057\u305f\u936c\u3092\u8fb2\u5bb6\u306b\u6e21\u3059","The blacksmith hands a repaired hoe to a farmer"),pos:"61% 31%"},
-      {key:"smith-off",label:local("\u3072\u3068\u4f11\u307f","Off duty"),alt:local("\u79c1\u670d\u306e\u89aa\u65b9\u304c\u5ddd\u8fba\u3067\u53cb\u4eba\u3068\u304a\u8336\u3092\u98f2\u3080","The blacksmith and a friend taking tea by the river"),pos:"54% 34%"}
+      {key:"smith-work",alt:local("\u936c\u6cbb\u5c4b\u306e\u89aa\u65b9\u304c\u4fee\u7406\u3057\u305f\u936c\u3092\u8fb2\u5bb6\u306b\u6e21\u3059","The blacksmith hands a repaired hoe to a farmer"),pos:"61% 31%"},
+      {key:"smith-off",alt:local("\u79c1\u670d\u306e\u89aa\u65b9\u304c\u5ddd\u8fba\u3067\u53cb\u4eba\u3068\u304a\u8336\u3092\u98f2\u3080","The blacksmith and a friend taking tea by the river"),pos:"54% 34%"}
     ],[
-      {key:"shop-work",label:local("\u304a\u5e97","At the shop"),alt:local("\u4e07\u4e8b\u5c4b\u306e\u770b\u677f\u5a18\u304c\u5ba2\u306b\u304a\u306b\u304e\u308a\u3092\u6e21\u3059","The shopkeeper wraps and serves rice balls"),pos:"43% 31%"},
-      {key:"shop-off",label:local("\u4f11\u307f\u306e\u65e5","Day off"),alt:local("\u79c1\u670d\u306e\u770b\u677f\u5a18\u304c\u53cb\u4eba\u3068\u7fd2\u5b57\u3092\u3059\u308b","The shopkeeper practices calligraphy with a friend"),pos:"53% 36%"}
+      {key:"shop-work",alt:local("\u4e07\u4e8b\u5c4b\u306e\u770b\u677f\u5a18\u304c\u5ba2\u306b\u304a\u306b\u304e\u308a\u3092\u6e21\u3059","The shopkeeper wraps and serves rice balls"),pos:"43% 31%"},
+      {key:"shop-off",alt:local("\u79c1\u670d\u306e\u770b\u677f\u5a18\u304c\u53cb\u4eba\u3068\u7fd2\u5b57\u3092\u3059\u308b","The shopkeeper practices calligraphy with a friend"),pos:"53% 36%"}
     ]
   ];
   const load=new Map();
@@ -39,7 +39,7 @@
     } catch {}
     return first;
   }
-  function mount(frame, original, items, group, on){
+  function mount(frame, original, items, group){
     if(!frame||!original)return null;
     let current=-1, serial=0, live=original;
     async function show(index){
@@ -58,10 +58,9 @@
           frame.append(next);
           setTimeout(()=>{if(old!==live)old.remove();},780);
         }
-        on?.(index);
       }catch{}
     }
-    return {start:()=>show(choice("blood-vignette-"+group,items)),show};
+    return {start:()=>show(choice("blood-vignette-"+group,items))};
   }
   const hero=doc.querySelector(".hero-art");
   if(hero){
@@ -76,21 +75,11 @@
     }
   },{threshold:.18}):null;
   for(const [i,card] of [...doc.querySelectorAll(".shop-grid .tile")].entries()){
-    const deck=shop[i], original=card.querySelector("img"),body=card.querySelector(".tile-body");
-    if(!deck||!original||!body)continue;
+    const deck=shop[i], original=card.querySelector("img");
+    if(!deck||!original)continue;
     const frame=doc.createElement("div");frame.className="ken-frame vignette-frame";
     original.before(frame);frame.append(original);
-    const nav=doc.createElement("div");nav.className="vignette-switch";
-    nav.setAttribute("role","group");nav.setAttribute("aria-label",card.querySelector("h3")?.textContent||local("\u5834\u9762","Scenes"));
-    let run;
-    const buttons=deck.map((item,k)=>{
-      const b=doc.createElement("button");b.type="button";b.textContent=item.label;
-      b.setAttribute("aria-pressed","false");
-      b.addEventListener("click",()=>run.show(k));
-      nav.append(b);return b;
-    });
-    body.append(nav);
-    run=mount(frame,original,deck,"shop-"+i,k=>buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===k))));
+    const run=mount(frame,original,deck,"shop-"+i);
     frame.addEventListener("vignette-enter",()=>run.start(),{once:true});
     if(observer)observer.observe(frame);else run.start();
   }
