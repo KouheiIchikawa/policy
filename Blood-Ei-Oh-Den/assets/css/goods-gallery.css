@@ -1,19 +1,19 @@
 /* Sticker showcases */
-.home-page .sticker-section{padding:clamp(24px,4vw,46px) 0;background:#3e2632;border-color:#74505b;color:#fff4e6}
+.home-page .sticker-section{padding:clamp(24px,4vw,46px) 0;background:linear-gradient(118deg,#462b39,#34232e);border-color:#6f4e58;color:#fff4e6}
 .home-page .sticker-showcase{display:grid;gap:16px}
-.sticker-showcase-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:8px 22px}
-.sticker-showcase-head h2{margin:.18em 0 0;font:750 clamp(1.45rem,3vw,2.28rem)/1.15 var(--serif);text-wrap:balance}
+.sticker-showcase-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:8px 22px;padding:0 1px 12px;border-bottom:1px solid #b98a7480;background:transparent}
+.sticker-showcase-head h2{margin:.18em 0 0;font:750 clamp(1.45rem,3vw,2.28rem)/1.15 var(--serif);text-wrap:balance;color:#fff7e9}
 .sticker-showcase-head p,.sticker-showcase-head .kicker{margin:0;color:#edccab}
 .sticker-packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sticker-pack{min-width:0;color:#432330;background:#fff5e8;border:1px solid #a8796c;display:grid;grid-template-columns:1fr;gap:8px;padding:10px 12px 12px;box-shadow:inset 0 0 0 3px #ecd6c2;text-decoration:none}
+.sticker-pack{min-width:0;color:#432330;background:#fff5e8;border:1px solid #a8796c;display:grid;grid-template-columns:1fr;gap:8px;padding:8px 10px 9px;box-shadow:inset 0 0 0 2px #ecd6c2;text-decoration:none}
 .sticker-pack:hover{color:#432330;background:#fffbea;text-decoration:none}
 .sticker-pack:focus-visible,.goods-trigger:focus-visible,.goods-close:focus-visible,.goods-stage canvas:focus-visible{outline:2px solid #c48056;outline-offset:3px}
 .sticker-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:radial-gradient(ellipse at center,#fffaf1,#eedccd);border-radius:2px}
 .sticker-samples img{height:clamp(64px,11vw,115px);width:100%;object-fit:contain}
 .sticker-pack-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55em 1em}
 .sticker-pack-caption strong{font:800 1.08rem/1.3 var(--serif)}
-.sticker-cta{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:42px;padding:.5em .85em;background:#075638;border:1px solid #075638;color:#fff;font:750 .79rem/1.25 var(--sans);letter-spacing:.035em}
-.sticker-pack:hover .sticker-cta{background:#003e2b}
+.sticker-store-logo{display:block;width:96px;height:48px;object-fit:contain;flex:none;border-radius:3px}
+.sticker-pack:hover .sticker-store-logo{outline:1px solid #7a9f86;outline-offset:3px}
 .home-page .reading-room{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-page #series .sticker-preview{box-shadow:0 12px 22px #30253126;background:#faeee6;border:1px solid #d9baab}
 .home-page #series .sticker-listing .store-badge img{width:120px;height:60px}
