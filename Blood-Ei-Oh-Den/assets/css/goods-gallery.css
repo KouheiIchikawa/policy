@@ -1,0 +1,45 @@
+/* Sticker showcases */
+.home-page .sticker-section{padding:clamp(24px,4vw,46px) 0;background:#3e2632;border-color:#74505b;color:#fff4e6}
+.home-page .sticker-showcase{display:grid;gap:16px}
+.sticker-showcase-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:8px 22px}
+.sticker-showcase-head h2{margin:.18em 0 0;font:750 clamp(1.45rem,3vw,2.28rem)/1.15 var(--serif);text-wrap:balance}
+.sticker-showcase-head p,.sticker-showcase-head .kicker{margin:0;color:#edccab}
+.sticker-packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sticker-pack{min-width:0;color:#432330;background:#fff5e8;border:1px solid #a8796c;display:grid;grid-template-columns:1fr;gap:8px;padding:10px 12px 12px;box-shadow:inset 0 0 0 3px #ecd6c2;text-decoration:none}
+.sticker-pack:hover{color:#432330;background:#fffbea;text-decoration:none}
+.sticker-pack:focus-visible,.goods-trigger:focus-visible,.goods-close:focus-visible,.goods-stage canvas:focus-visible{outline:2px solid #c48056;outline-offset:3px}
+.sticker-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:radial-gradient(ellipse at center,#fffaf1,#eedccd);border-radius:2px}
+.sticker-samples img{height:clamp(64px,11vw,115px);width:100%;object-fit:contain}
+.sticker-pack-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55em 1em}
+.sticker-pack-caption strong{font:800 1.08rem/1.3 var(--serif)}
+.sticker-cta{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:42px;padding:.5em .85em;background:#075638;border:1px solid #075638;color:#fff;font:750 .79rem/1.25 var(--sans);letter-spacing:.035em}
+.sticker-pack:hover .sticker-cta{background:#003e2b}
+.home-page .reading-room{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-page #series .sticker-preview{box-shadow:0 12px 22px #30253126;background:#faeee6;border:1px solid #d9baab}
+.home-page #series .sticker-listing .store-badge img{width:120px;height:60px}
+@media(max-width:900px){.home-page .reading-room{grid-template-columns:1fr}}
+@media(max-width:620px){.sticker-packs{grid-template-columns:1fr}.sticker-samples img{height:clamp(65px,21vw,105px)}}
+@media(max-width:420px){.home-page .reading-room>article{grid-template-columns:minmax(84px,.48fr) minmax(0,1fr)}.home-page #series .sticker-preview{width:100%;height:auto;aspect-ratio:1}}
+/* The provisions shop display case */
+.goods-grid .goods-interactive{cursor:pointer;min-width:0}
+.goods-grid .goods-interactive .goods-art{transition:transform .23s ease,box-shadow .23s ease}
+.goods-grid .goods-interactive:hover .goods-art{transform:translateY(-3px);box-shadow:0 9px 22px #59404d28}
+.goods-trigger,.goods-close{min-height:44px;padding:.51em .95em;border:1px solid #9e645e;border-radius:2px;background:#fff3e5;color:#642d3d;font:750 .86rem/1.35 var(--serif);cursor:pointer}
+.goods-trigger{margin-top:.5rem}
+.goods-trigger:hover{background:#e9d4c3}
+.goods-dialog{max-width:none;width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 24px);border:1px solid #a36e64;padding:4px;background:#fbefdf;color:#37252d;box-shadow:0 16px 78px #1b0c16a0}
+.goods-dialog::backdrop{background:#211520c7}
+.goods-dialog-paper{border:1px solid #cfac99;text-align:center;padding:clamp(13px,3vw,22px);background:linear-gradient(145deg,#fff6e9,#f3ded5)}
+.goods-dialog header span{font:780 .7rem/1 var(--sans);letter-spacing:.22em;color:#8b4a50}
+.goods-dialog h3{font:740 clamp(1.18rem,4vw,1.72rem)/1.32 var(--serif);margin:.35em 0 .45em;text-wrap:balance}
+.goods-stage{margin-inline:auto;width:min(100%,410px);height:clamp(185px,45vh,345px);position:relative;isolation:isolate;background:radial-gradient(ellipse at 49% 43%,#fff8e9 16%,#ecd7c3 77%,#e6c9b8);border:1px solid #d0ac98}
+.goods-stage::before{content:"";position:absolute;inset:76% 19% 5%;background:radial-gradient(ellipse,#9677675c,transparent 72%);z-index:-1;pointer-events:none}
+.goods-stage canvas,.goods-stage img{width:100%;height:100%;display:block;object-fit:contain}
+.goods-stage canvas{cursor:grab;touch-action:none;outline-offset:-4px}
+.goods-stage canvas:active{cursor:grabbing}
+.goods-stage [hidden]{display:none}
+.goods-gesture{margin:.55rem 0;color:#65505a;font:500 .78rem/1.4 var(--sans)}
+.goods-close{min-width:7rem;background:#702a3d;color:#fff4e6;border-color:#702a3d;box-shadow:inset 0 0 0 3px #702a3d,inset 0 0 0 4px #d9a97c91}
+.goods-close:hover{background:#4e2331}
+@media(prefers-reduced-motion:reduce){.goods-grid .goods-interactive .goods-art{transition:none}}
+@media(max-height:530px){.goods-stage{height:clamp(130px,39vh,210px)}}
