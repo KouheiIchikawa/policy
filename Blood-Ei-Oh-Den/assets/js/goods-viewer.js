@@ -61,18 +61,20 @@
         const i=Math.floor(q),d=q-i,a=u*TAU;
         const l=mix(profile[i][0],profile[i+1][0],d),r=mix(profile[i][1],profile[i+1][1],d);
         const x=mix(l,r,.5+.5*Math.sin(a)),y=(150.5-mix(63,237,t))/85;
-        const h=.50*Math.pow(Math.max(0,Math.sin(PI*t)),.44);
-        return [(x-145.5)/96,y,h*Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),.38)];
+        const h=.55*Math.pow(Math.max(0,Math.sin(PI*t)),.44);
+        return [(x-145.5)/96,y,h*Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),.29)];
       },96,84,()=>material(0xf3ddb4,8),null,true);
     } else if(kind==="peach-bun"){
       surface((u,t)=>{
-        const a=TAU*u, b=PI*t, y=.93*Math.cos(b)-.12;
-        const groove=Math.exp(-Math.pow(Math.sin(a/2)*8,2))*.16*Math.sin(b);
-        const r=.94*Math.pow(Math.sin(b),.81)*(1-.30*Math.cos(b))*(1-groove);
-        return [r*Math.sin(a), y+.13*Math.pow(Math.max(0,Math.cos(b)),5),r*.86*Math.cos(a)];
+        const a=TAU*u, b=PI*t,h=Math.cos(b), y=.94*h-.10;
+        const cut=a-(.23+.13*t);
+        const seam=Math.exp(-Math.pow(Math.sin(cut/2)*10,2));
+        const groove=seam*.195*Math.pow(Math.max(0,Math.sin(b)),.64);
+        const r=.94*Math.pow(Math.max(0,Math.sin(b)),.86)*(1-.34*h)*(1-groove);
+        return [r*Math.sin(a)+.075*Math.pow(Math.max(0,h),3),y+.17*Math.pow(Math.max(0,h),6),r*.89*Math.cos(a)];
       },56,42,(u,t)=>{
-        const p=Math.pow(Math.max(0,Math.cos(t*PI)),1.05);
-        return [mix(1,.94,p),mix(.83,.39,p),mix(.66,.42,p),3];
+        const p=Math.pow(Math.max(0,Math.cos(t*PI)+.16*Math.cos(u*TAU+.9)),.86);
+        return [mix(1,.95,p),mix(.86,.43,p),mix(.70,.48,p),3];
       },null,true);
       // A swept green leaf with a central raised vein.
       surface((u,t)=>{
@@ -80,8 +82,8 @@
         return [.21+.88*t+w*.5,-.84+.59*t+w,.44-.03*t+.30*Math.sin(t*PI)+.25*Math.abs(w)];
       },12,22,(u,t)=>[.23+.16*t,.33+.2*t,.08+.05*t,0],null,true);
       cord([[.22,-.83,.445],[.43,-.70,.658],[.65,-.55,.735],[.86,-.41,.651],[1.09,-.25,.42]],.014,material(0x8e9944));
-      torus(0,1.18,0,.14,.027,material(0xcda560,4),true);
-      torus(.09,1.46,0,.17,.027,material(0xbc8f4a,4),true);
+      torus(.06,1.14,0,.10,.023,material(0xd6aa62,4),true);
+      torus(.15,1.32,.02,.121,.023,material(0xb98a43,4),true);
     } else if(kind==="ninja-sake"){
       lathe([[-1.13,0],[-1.12,.39],[-1.04,.53],[-.77,.65],[-.39,.72],[-.06,.70],[.23,.60],[.44,.45],[.56,.29],[.68,.24],[.87,.24],[.94,.30],[1.01,.30],[1.04,.17],[1.05,0]],()=>material(0x4d3d33,5));
       lathe([[.88,0],[.90,.22],[.95,.28],[1.13,.23],[1.21,.30],[1.25,.35],[1.28,.31],[1.30,.19],[1.30,0]],()=>material(0xe2cfad,6),48,.10);
@@ -100,8 +102,8 @@
     } else throw Error("Unknown goods");
     return new Float32Array(out);
   }
-  const vertex = "attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform vec2 ang;uniform float aspect;varying vec3 P,N,W;varying vec4 C;vec3 spin(vec3 v){float s=sin(ang.x),d=cos(ang.x),a=sin(ang.y),b=cos(ang.y);vec3 q=vec3(v.x*d+v.z*s,v.y,v.z*d-v.x*s);return vec3(q.x,q.y*b-q.z*a,q.y*a+q.z*b);}void main(){N=spin(n);C=c;P=p;W=spin(p);float z=4.3-W.z;gl_Position=vec4(W.x*2.65/aspect,W.y*2.65,z-3.4,z);}";
-  const frag = "precision mediump float;uniform sampler2D riceArt;varying vec3 P,N,W;varying vec4 C;float h(vec3 p){return fract(sin(dot(p,vec3(41.32,67.61,17.98)))*238.732);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 n=normalize(N),L=normalize(vec3(-0.46,0.76,0.57)),V=normalize(vec3(0,0,4.3)-W);float k=max(dot(n,L),0.0),rim=pow(1.0-max(dot(n,V),0.0),2.0);float g=noise(P*87.0);vec3 c=C.rgb;float shin=28.0,amp=0.25;if(C.a>7.5){vec4 tex=texture2D(riceArt,vec2((P.x*96.0+145.5)/256.0,(150.5-P.y*85.0)/256.0));c=mix(c,tex.rgb,smoothstep(0.02,0.85,tex.a));amp=0.12;}else if(C.a>4.5&&C.a<5.5){float a=noise(P*10.0)+noise(P*26.0)*0.35;c=mix(c*0.60,vec3(0.60,0.34,0.19),smoothstep(0.44,0.78,a));shin=42.0;amp=0.56;}else if(C.a>1.5&&C.a<2.5){c=mix(c,vec3(0.18,0.19,0.06),noise(P*28.0));amp=0.54;}else if(C.a>3.5&&C.a<4.5){shin=36.0;amp=0.63;}else if(C.a>6.5){amp=0.12;c*=0.85+0.2*sin((P.x+P.y+P.z)*134.0);}c*=C.a>7.5?1.0:0.89+0.22*g;float s=pow(max(dot(n,normalize(V+L)),0.0),shin)*amp;gl_FragColor=vec4(c*(C.a>7.5?0.83+0.24*k:0.60+0.48*k)+vec3(1,0.82,0.60)*(0.10*rim+s),1.0);}";
+  const vertex = "attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform vec2 ang;uniform float aspect;varying vec3 P,N,W,O;varying vec4 C;vec3 spin(vec3 v){float s=sin(ang.x),d=cos(ang.x),a=sin(ang.y),b=cos(ang.y);vec3 q=vec3(v.x*d+v.z*s,v.y,v.z*d-v.x*s);return vec3(q.x,q.y*b-q.z*a,q.y*a+q.z*b);}void main(){N=spin(n);O=n;C=c;P=p;W=spin(p);float z=4.3-W.z;gl_Position=vec4(W.x*2.65/aspect,W.y*2.65,z-3.4,z);}";
+  const frag = "precision mediump float;uniform sampler2D riceArt;varying vec3 P,N,W,O;varying vec4 C;float h(vec3 p){return fract(sin(dot(p,vec3(41.32,67.61,17.98)))*238.732);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 n=normalize(N),L=normalize(vec3(-0.46,0.76,0.57)),V=normalize(vec3(0,0,4.3)-W);float k=max(dot(n,L),0.0),rim=pow(1.0-max(dot(n,V),0.0),2.0);float g=noise(P*87.0);vec3 c=C.rgb;float shin=28.0,amp=0.25;if(C.a>7.5){vec4 tex=texture2D(riceArt,vec2((P.x*96.0+145.5)/256.0,(150.5-P.y*85.0)/256.0));c=mix(c,tex.rgb,smoothstep(0.02,0.85,tex.a));vec3 o=normalize(O);float edge=smoothstep(0.70,0.97,abs(o.x));vec2 sideUV=vec2(122.0+8.0*sin(P.y*12.0+P.z*11.0),126.0+10.0*cos(P.y*13.0-P.z*9.0))/256.0;vec3 side=texture2D(riceArt,sideUV).rgb;c=mix(c,side,edge*0.70);float wrap=smoothstep(0.44,0.87,-o.y)*(1.0-smoothstep(0.27,0.37,abs(P.x)))*smoothstep(0.76,0.97,-P.y);vec3 sea=texture2D(riceArt,vec2(133.0+18.0*P.x,182.0+12.0*P.z)/256.0).rgb;c=mix(c,sea,wrap*0.95);amp=0.12;}else if(C.a>4.5&&C.a<5.5){float a=noise(P*10.0)+noise(P*26.0)*0.35;c=mix(c*0.60,vec3(0.60,0.34,0.19),smoothstep(0.44,0.78,a));shin=42.0;amp=0.56;}else if(C.a>1.5&&C.a<2.5){c=mix(c,vec3(0.18,0.19,0.06),noise(P*28.0));amp=0.54;}else if(C.a>2.5&&C.a<3.5){float blush=noise(P*9.0)*0.60+noise(P*25.0)*0.40;c=mix(c,vec3(1.0,0.88,0.75),0.28*smoothstep(0.35,0.83,blush));shin=21.0;amp=0.10;}else if(C.a>3.5&&C.a<4.5){shin=36.0;amp=0.63;}else if(C.a>6.5){amp=0.12;c*=0.85+0.2*sin((P.x+P.y+P.z)*134.0);}c*=C.a>7.5?1.0:0.89+0.22*g;float s=pow(max(dot(n,normalize(V+L)),0.0),shin)*amp;gl_FragColor=vec4(c*(C.a>7.5?0.83+0.24*k:0.60+0.48*k)+vec3(1,0.82,0.60)*(0.10*rim+s),1.0);}";
   function renderer(canvas){
     const gl=canvas.getContext("webgl",{alpha:true,antialias:true});
     if(!gl) throw Error("WebGL unavailable");
