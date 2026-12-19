@@ -6,6 +6,7 @@
   const local=(ja,en)=>[ja,en][lang];
   const asset=name=>new URL("vignette-"+name+".webp",base).href;
   const vision=[
+    {key:"night",alt:local("\u96e8\u4e0a\u304c\u308a\u306e\u57ce\u4e0b\u753a","The castle town after the rain"),pos:"56% 48%"},
     {key:"gate",alt:local("\u685c\u306e\u7a3d\u53e4\u5834\u3068\u6731\u306e\u9580","\u0053pring light at the training hall"),pos:"62% 50%"},
     {key:"smith-off",alt:local("\u5ddd\u8fba\u3067\u4f11\u3080\u936c\u6cbb\u5c4b\u3068\u53cb\u4eba","The blacksmith resting by the river"),pos:"55% 42%"}
   ];
