@@ -54,36 +54,16 @@
       },10,points.length*3,()=>mat,null,false);
     }
     if(kind==="onigiri"){
-      const boundary = a => {
-        const A=a*TAU;
-        const r=.88+.18*Math.cos(3*A)-.035*Math.cos(6*A);
-        return [1.11*r*Math.sin(A),1.23*r*Math.cos(A)-.09];
-      };
-      const shape = (u,t) => {
-        const b=PI*t, k=Math.pow(Math.sin(b),.64),p=boundary(u);
-        return [p[0]*k,p[1]*k+.06*(1-k),.54*Math.cos(b)];
-      };
-      surface(shape,48,32,()=>material(0xffe8bd,1),null,false);
-      // Rice grains hug both sides of the round triangular body.
-      for(let j=0;j<27;j++){
-        const t=.045+.91*j/26, pole=Math.sin(t*PI);
-        const count=Math.max(4,Math.round(32*Math.pow(pole,.74)));
-        for(let i=0;i<count;i++){
-          const u=(i+.52*(j%2)+random()*.35)/count, v=t+(random()-.5)*.018, p=shape(u,v);
-          if(Math.abs(p[0])<.37 && p[1]<-.12 && Math.abs(p[2])>.25) continue;
-          const g=.9+.24*random();
-          ellipsoid(...p,.088*g,.121*g,.076*g,material([0xffe6bc,0xffeccc,0xf6d5a2,0xfff1d4,0xecc897][Math.floor(random()*5)],1),7,5,(random()-.5)*2.9);
-        }
-      }
+      // Sweep the silhouette of the approved artwork into a rounded volume.
+      const profile=[[139,156],[134,162],[133,164],[125,175],[121,177],[119,178],[118,178],[115,183],[110,185],[109,185],[107,191],[105,192],[100,193],[98,194],[97,197],[96,198],[96,198],[91,202],[88,205],[87,206],[87,207],[86,207],[80,210],[79,213],[78,214],[75,215],[74,215],[73,215],[73,220],[73,222],[69,222],[66,222],[64,222],[62,226],[62,228],[61,229],[62,230],[58,230],[57,230],[56,233],[56,235],[56,236],[55,237],[51,237],[50,236],[50,238],[50,241],[49,241],[48,241],[48,241],[49,241],[49,242],[48,242],[49,241],[51,241],[54,240],[54,238],[56,236],[63,235],[65,234],[78,231],[83,220],[99,218],[116,214],[145,192]];
       surface((u,t)=>{
-        const x=(u-.5)*.72*(1-.07*Math.abs(t-.5)),a=-.32+4.0*t,y=-.92+.78*Math.max(0,-Math.sin(a))+.32*Math.abs(Math.cos(a));
-        return [x,y,.565*Math.cos(a)*(1-.15*Math.pow(x/.36,2))];
-      },14,30,()=>material(0x252516,2),null,true);
-      // The front face is deliberately broad, like the dark seaweed on the original.
-      for(const sign of [-1,1]) surface((u,t)=>{
-        const x=(u-.5)*.70, y=mix(-.77,-.10,t);
-        return [x,y,sign*(.53-.17*Math.pow(x/.52,2)-.12*Math.pow((y+.26)/.73,2)+.017*Math.cos(x*12+y*16))];
-      },22,24,()=>material(0x282718,2),(p)=>norm([p[0]*.55,0,sign]));
+        const q=Math.max(0,Math.min(profile.length-1.000001,t*(profile.length-1)));
+        const i=Math.floor(q),d=q-i,a=u*TAU;
+        const l=mix(profile[i][0],profile[i+1][0],d),r=mix(profile[i][1],profile[i+1][1],d);
+        const x=mix(l,r,.5+.5*Math.sin(a)),y=(150.5-mix(63,237,t))/85;
+        const h=.50*Math.pow(Math.max(0,Math.sin(PI*t)),.44);
+        return [(x-145.5)/96,y,h*Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),.38)];
+      },96,84,()=>material(0xf3ddb4,8),null,true);
     } else if(kind==="peach-bun"){
       surface((u,t)=>{
         const a=TAU*u, b=PI*t, y=.93*Math.cos(b)-.12;
@@ -121,7 +101,7 @@
     return new Float32Array(out);
   }
   const vertex = "attribute vec3 p;attribute vec3 n;attribute vec4 c;uniform vec2 ang;uniform float aspect;varying vec3 P,N,W;varying vec4 C;vec3 spin(vec3 v){float s=sin(ang.x),d=cos(ang.x),a=sin(ang.y),b=cos(ang.y);vec3 q=vec3(v.x*d+v.z*s,v.y,v.z*d-v.x*s);return vec3(q.x,q.y*b-q.z*a,q.y*a+q.z*b);}void main(){N=spin(n);C=c;P=p;W=spin(p);float z=4.3-W.z;gl_Position=vec4(W.x*2.65/aspect,W.y*2.65,z-3.4,z);}";
-  const frag = "precision mediump float;varying vec3 P,N,W;varying vec4 C;float h(vec3 p){return fract(sin(dot(p,vec3(41.32,67.61,17.98)))*238.732);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 n=normalize(N),L=normalize(vec3(-0.46,0.76,0.57)),V=normalize(vec3(0,0,4.3)-W);float k=max(dot(n,L),0.0),rim=pow(1.0-max(dot(n,V),0.0),2.0);float g=noise(P*87.0);vec3 c=C.rgb;float shin=28.0,amp=0.25;if(C.a>4.5&&C.a<5.5){float a=noise(P*10.0)+noise(P*26.0)*0.35;c=mix(c*0.60,vec3(0.60,0.34,0.19),smoothstep(0.44,0.78,a));shin=42.0;amp=0.56;}else if(C.a>1.5&&C.a<2.5){c=mix(c,vec3(0.18,0.19,0.06),noise(P*28.0));amp=0.54;}else if(C.a>3.5&&C.a<4.5){shin=36.0;amp=0.63;}else if(C.a>6.5){amp=0.12;c*=0.85+0.2*sin((P.x+P.y+P.z)*134.0);}c*=0.89+0.22*g;float s=pow(max(dot(n,normalize(V+L)),0.0),shin)*amp;gl_FragColor=vec4(c*(0.60+0.48*k)+vec3(1,0.82,0.60)*(0.10*rim+s),1.0);}";
+  const frag = "precision mediump float;uniform sampler2D riceArt;varying vec3 P,N,W;varying vec4 C;float h(vec3 p){return fract(sin(dot(p,vec3(41.32,67.61,17.98)))*238.732);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 n=normalize(N),L=normalize(vec3(-0.46,0.76,0.57)),V=normalize(vec3(0,0,4.3)-W);float k=max(dot(n,L),0.0),rim=pow(1.0-max(dot(n,V),0.0),2.0);float g=noise(P*87.0);vec3 c=C.rgb;float shin=28.0,amp=0.25;if(C.a>7.5){vec4 tex=texture2D(riceArt,vec2((P.x*96.0+145.5)/256.0,(150.5-P.y*85.0)/256.0));c=mix(c,tex.rgb,smoothstep(0.02,0.85,tex.a));amp=0.12;}else if(C.a>4.5&&C.a<5.5){float a=noise(P*10.0)+noise(P*26.0)*0.35;c=mix(c*0.60,vec3(0.60,0.34,0.19),smoothstep(0.44,0.78,a));shin=42.0;amp=0.56;}else if(C.a>1.5&&C.a<2.5){c=mix(c,vec3(0.18,0.19,0.06),noise(P*28.0));amp=0.54;}else if(C.a>3.5&&C.a<4.5){shin=36.0;amp=0.63;}else if(C.a>6.5){amp=0.12;c*=0.85+0.2*sin((P.x+P.y+P.z)*134.0);}c*=C.a>7.5?1.0:0.89+0.22*g;float s=pow(max(dot(n,normalize(V+L)),0.0),shin)*amp;gl_FragColor=vec4(c*(C.a>7.5?0.83+0.24*k:0.60+0.48*k)+vec3(1,0.82,0.60)*(0.10*rim+s),1.0);}";
   function renderer(canvas){
     const gl=canvas.getContext("webgl",{alpha:true,antialias:true});
     if(!gl) throw Error("WebGL unavailable");
@@ -135,9 +115,22 @@
       const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,n,gl.FLOAT,false,40,offset);
     }
     const angles=gl.getUniformLocation(program,"ang"),aspect=gl.getUniformLocation(program,"aspect");
+    const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([244,223,188,255]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(gl.getUniformLocation(program,"riceArt"),0);
+    let texSource=null;
     let count=0;gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
     return {
       set(data){count=data.length/10;gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);},
+      texture(img){
+        if(!img.naturalWidth||img===texSource)return;
+        gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);texSource=img;
+      },
       draw(yaw,pitch){
         const size=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);
         const w=Math.max(1,Math.round(size.width*d)),h=Math.max(1,Math.round(size.height*d));
@@ -163,46 +156,78 @@
   closeButton.textContent=close;
   canvas.setAttribute("aria-label",helpText);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  const cache=new Map();let view=null,disabled=false,frame=0,last=0,until=0,source=null,drag=null,yaw=.22,pitch=.13,hover=0,loaded=-1;
+const flyout=document.createElement("div");
+  flyout.className="goods-flyout";flyout.hidden=true;flyout.setAttribute("aria-hidden","true");
+  flyout.innerHTML='<p class="goods-flyout-title"></p><div class="goods-stage"></div>';
+  document.body.append(flyout);
+  const flyTitle=flyout.querySelector("p"), flyStage=flyout.querySelector(".goods-stage"), modalStage=dialog.querySelector(".goods-stage");
+  const cache=new Map();let view=null,disabled=false,frame=0,last=0,until=0,source=null,drag=null,yaw=.20,pitch=.10,hover=0,loaded=-1,active=null,serial=0;
   const tick=time=>{
-    if(!dialog.open||canvas.hidden||!view)return;
-    if(!drag&&!reduced.matches&&time>until&&last)yaw=(yaw+Math.min(45,time-last)*.00057)%TAU;
+    if(!active||canvas.hidden||!view)return;
+    if(!drag&&!reduced.matches&&time>until&&last)yaw=(yaw+Math.min(45,time-last)*.00058)%TAU;
     last=time;view.draw(yaw,pitch);
     if(!reduced.matches||drag)frame=requestAnimationFrame(tick);
   };
-  function redraw(){if(view&&!canvas.hidden)view.draw(yaw,pitch);}
-  function still(){canvas.hidden=true;fallback.hidden=false;help.textContent=ja?"\u5143\u306e\u30a4\u30e9\u30b9\u30c8\u3092\u8868\u793a\u4e2d":"Showing the original illustration";}
-  function open(card,button,i){
-    if(dialog.open)return;
-    clearTimeout(hover);source=button;last=0;until=0;drag=null;yaw=.22;pitch=.13;
-    const name=card.querySelector("h3").textContent;dialog.querySelector("h3").textContent=name;
-    const art=card.querySelector("img");fallback.src=art.currentSrc||art.src;fallback.alt=name;
-    canvas.hidden=false;fallback.hidden=true;help.textContent=helpText;
-    dialog.showModal();
+  function redraw(){if(active&&view&&!canvas.hidden)view.draw(yaw,pitch);}
+  function stop(){
+    ++serial;clearTimeout(hover);cancelAnimationFrame(frame);frame=0;drag=null;last=0;active=null;flyout.hidden=true;
+  }
+  function still(){
+    if(!dialog.open){stop();return;}
+    canvas.hidden=true;fallback.hidden=false;
+    help.textContent=ja?"\u5143\u306e\u30a4\u30e9\u30b9\u30c8\u3092\u8868\u793a\u4e2d":"Showing the original illustration";
+  }
+  function place(anchor){
+    const a=anchor.getBoundingClientRect(),w=flyout.offsetWidth,h=flyout.offsetHeight;
+    let y=a.top-h-10;
+    if(y<12)y=Math.min(innerHeight-h-12,a.bottom+10);
+    flyout.style.left=Math.max(12,Math.min(innerWidth-w-12,a.left+(a.width-w)/2))+"px";
+    flyout.style.top=Math.max(12,y)+"px";
+  }
+  async function begin(i,art){
+    const ticket=++serial;
     try{
       if(disabled)throw Error("3D context unavailable");
+      if(i===0&&!art.complete)await art.decode();
+      if(ticket!==serial||!active)return;
       view=view||renderer(canvas);
       if(!cache.has(i))cache.set(i,mesh(names[i]));
       if(loaded!==i){view.set(cache.get(i));loaded=i;}
-      frame=requestAnimationFrame(tick);
-    }catch(e){disabled=true;still();}
+      if(i===0)view.texture(art);
+      yaw=i===0?.12:.22;pitch=i===0?.075:.13;last=0;until=performance.now()+650;
+      cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);
+    }catch(e){if(ticket===serial)still();}
+  }
+  function popup(card,art,holder,i){
+    if(dialog.open||disabled||!holder.matches(":hover")||document.hidden)return;
+    stop();active="hover";canvas.hidden=false;canvas.tabIndex=-1;flyTitle.textContent=card.querySelector("h3").textContent;
+    flyStage.append(canvas);flyout.hidden=false;place(holder);begin(i,art);
+  }
+  function open(card,button,art,i){
+    if(dialog.open)return;
+    stop();active="modal";source=button;drag=null;
+    const name=card.querySelector("h3").textContent;dialog.querySelector("h3").textContent=name;
+    fallback.src=art.currentSrc||art.src;fallback.alt=name;
+    modalStage.prepend(canvas);canvas.hidden=false;canvas.tabIndex=0;fallback.hidden=true;help.textContent=helpText;
+    dialog.showModal();begin(i,art);
   }
   cards.forEach((card,i)=>{
+    const art=card.querySelector("img"),holder=document.createElement("div");holder.className="goods-art-wrap";
+    art.before(holder);holder.append(art);
     const button=document.createElement("button");
-    button.type="button";button.className="goods-trigger";button.textContent=title;
+    button.type="button";button.className="goods-trigger";
     button.setAttribute("aria-haspopup","dialog");
-    button.setAttribute("aria-label",title+": "+card.querySelector("h3").textContent);
-    card.classList.add("goods-interactive");
-    card.querySelector(".tile-body").append(button);
-    card.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!dialog.open)hover=setTimeout(()=>{if(card.matches(":hover")&&!document.hidden)open(card,button,i);},450);});
-    card.addEventListener("pointerleave",()=>clearTimeout(hover));
-    card.addEventListener("click",()=>open(card,button,i));
+    button.setAttribute("aria-label",card.querySelector("h3").textContent+" ("+title+")");
+    holder.append(button);card.classList.add("goods-interactive");
+    holder.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!dialog.open)hover=setTimeout(()=>popup(card,art,holder,i),180);});
+    holder.addEventListener("pointerleave",()=>{clearTimeout(hover);if(active==="hover")stop();});
+    card.addEventListener("click",()=>open(card,button,art,i));
   });
   closeButton.addEventListener("click",()=>dialog.close());
   dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
-  dialog.addEventListener("close",()=>{cancelAnimationFrame(frame);drag=null;last=0;if(source)source.focus({preventScroll:true});});
-  canvas.addEventListener("webglcontextlost",()=>{disabled=true;cancelAnimationFrame(frame);if(dialog.open)still();});
-  canvas.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+  dialog.addEventListener("close",()=>{stop();if(source)source.focus({preventScroll:true});});
+  canvas.addEventListener("webglcontextlost",()=>{disabled=true;cancelAnimationFrame(frame);still();});
+  canvas.addEventListener("pointerdown",e=>{if(active!=="modal")return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-.95,Math.min(.95,pitch+(e.clientY-drag.y)*.009));drag.x=e.clientX;drag.y=e.clientY;redraw();});
   for(const e of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(e,()=>{drag=null;until=performance.now()+2600;});
   canvas.addEventListener("keydown",e=>{
@@ -211,5 +236,6 @@
     if(e.key==="ArrowUp")pitch=Math.max(-.95,pitch-.13);if(e.key==="ArrowDown")pitch=Math.min(.95,pitch+.13);
     until=performance.now()+2600;redraw();
   });
-  window.addEventListener("resize",redraw,{passive:true});
+  window.addEventListener("resize",()=>{if(active==="hover")stop();else redraw();},{passive:true});
+  window.addEventListener("scroll",()=>{if(active==="hover")stop();},{passive:true});
 })();
