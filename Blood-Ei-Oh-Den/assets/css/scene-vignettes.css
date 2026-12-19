@@ -1,0 +1,21 @@
+/* Fresh scenes and gentle camera motion; frames remain readable before JS. */
+.home-page .vignette-frame{position:relative;isolation:isolate;overflow:hidden}
+.vignette-frame .vignette-img{display:block;width:100%;height:100%;object-fit:cover}
+.home-page .hero-art.vignette-frame .vignette-img{object-fit:cover}
+.home-page .vignette-frame img.leaving{animation:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-1}
+.home-page .ken-frame{position:relative;overflow:hidden;border-radius:3px;background:#e8d5d8;aspect-ratio:3/2}
+.home-page .ken-frame img,.home-page .shop-grid .ken-frame img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0}
+.home-page .portrait-ken{aspect-ratio:1.31}
+.home-page .character-gallery .character-panel .portrait-ken img{height:100%;aspect-ratio:auto}
+.vignette-switch{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.65em}
+.vignette-switch button{min-height:36px;border:1px solid #b38987;border-radius:2px;padding:.37em .7em;background:#fffbf5;color:#662d40;font:700 .81rem/1.2 var(--serif);cursor:pointer}
+.vignette-switch button[aria-pressed=true]{background:#783143;color:#fff8eb;border-color:#783143}
+.vignette-switch button:focus-visible{outline:2px solid #8b344b;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .home-page .hero-art.vignette-frame .vignette-img.entering{animation:vignette-in .74s ease-out both}
+  .vignette-frame .vignette-img.entering{animation:vignette-in .74s ease-out both}
+  .home-page .ken-frame.ken-in-view img:not(.leaving){animation:ken-breathe 9s cubic-bezier(.23,.6,.29,1) both;transform-origin:52% 33%}
+  .home-page .ken-frame.ken-in-view img.vignette-img.entering{animation:vignette-in .74s ease-out both,ken-breathe 9s cubic-bezier(.23,.6,.29,1) both}
+  @keyframes vignette-in{from{opacity:.05}to{opacity:1}}
+  @keyframes ken-breathe{from{transform:scale(1.00) translate(0,0)}to{transform:scale(1.074) translate(-1%,1%)}}
+}
