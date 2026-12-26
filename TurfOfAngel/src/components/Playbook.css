@@ -1,0 +1,82 @@
+.playbook{background:#e4f9fc;text-align:center;padding-top:clamp(42px,5vw,74px);border-top:7px solid white}
+.playbook>h2{padding-inline:18px}
+.play-pair,.stretch,.prize-inner{display:flex;align-items:center;justify-content:space-between;gap:36px;max-width:1220px;margin:auto;position:relative;width:91%}
+.play-pair{padding:14px 0 60px;align-items:stretch}
+.play-step{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;flex:1;min-width:0;text-align:left}
+.play-step:nth-child(2){align-items:start}
+.play-step:nth-child(2) .play-copy{margin-top:12px}
+.play-copy p,.prize-story p{font-size:clamp(14px,1.15vw,17px);line-height:1.9}
+.play-copy h3,.prize-story h3{margin-top:14px;color:#0c615a}
+.timekeeper{width:min(22%,260px);position:absolute;right:0;bottom:0;pointer-events:none}
+.game-capture{display:flex;align-items:center;flex-direction:column;gap:12px;position:relative;width:100%;cursor:zoom-in}
+.game-capture img{aspect-ratio:670/1450;width:100%;height:auto;border:5px solid #173e42;border-radius:12%/5.6%;box-shadow:0 0 0 3px white,0 12px 22px #1437442e;transition:transform .25s}
+.game-capture span{border-radius:24px;padding:7px 17px;font-size:13px;font-weight:900;color:#065e59;background:white}
+.game-capture:hover img{transform:translateY(-4px)}
+.runway{isolation:isolate;position:relative;overflow:hidden;background:#075c78}
+.finish-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-1}
+.stretch{padding:52px 0;min-height:clamp(580px,49vw,760px)}
+.stretch .play-copy{width:31%;background:#fffffff2;padding:28px;text-align:left;box-shadow:0 6px #10637630;border-radius:28px;align-self:flex-start}
+.stretch .game-capture{width:22%;max-width:260px}
+.caller{position:absolute;width:25%;bottom:0;left:1%;transform:scaleX(-1);pointer-events:none}
+.winnings{background:#fff2bb;padding:65px 0}
+.prize-inner{justify-content:center;gap:10%}
+.prize-story{width:min(51%,510px)}
+.prize-story>img{width:115px;transform:rotate(-9deg);margin-bottom:12px}
+.prize-story [aria-live]{min-height:146px}
+.prize-inner .game-capture{width:min(29%,250px)}
+.spend{display:flex;gap:10px;margin:24px 0}
+.spend button{border-radius:24px;padding:12px 18px;background:white;box-shadow:0 4px #cba34850;font-weight:900}
+.spend [aria-pressed=true]{color:white;background:#b52c57;box-shadow:0 4px #832240}
+body:has(.screen-view[open]){overflow:hidden}
+.screen-view{padding:0;margin:auto;border:0;background:transparent;color:white;max-width:96vw;max-height:100dvh}
+.screen-view::backdrop{background:#031b21ef}
+.screen-view img{height:min(calc(100dvh - 116px),202vw);width:auto;object-fit:contain;margin:auto;border-radius:14px;touch-action:pan-y pinch-zoom}
+.shot-bar{display:flex;align-items:center;justify-content:space-between;min-width:min(76vw,325px);height:54px}
+.shot-bar button{min-width:46px;min-height:44px;border-radius:25px;background:#fff;color:#105747;padding:0 18px;font-size:15px}
+.shot-bar:first-child button{font-size:26px;padding:0}
+@media(max-width:1100px){
+ .play-pair{gap:24px}
+ .play-step:nth-child(2) .play-copy{margin-top:0}
+ .timekeeper{width:18%}
+ .stretch .game-capture{width:25%}
+ .stretch .play-copy{width:34%;padding:20px}
+ .caller{width:25%}
+}
+@media(max-width:960px){
+ .play-pair{display:grid;gap:42px;max-width:650px}
+ .play-step{grid-template-columns:38% 1fr;gap:7%}
+ .play-step:nth-child(2){grid-template-columns:1fr 38%;align-items:center}
+ .play-step:nth-child(2) .game-capture{grid-column:2;grid-row:1}
+ .play-step:nth-child(2) .play-copy{padding-bottom:130px}
+ .timekeeper{width:31%;left:5%}
+ .stretch .game-capture{width:28%}
+ .spend button{font-size:14px;padding:12px}
+}
+@media(max-width:700px){
+ .play-pair{padding-bottom:36px}
+ .play-step,.play-step:nth-child(2){grid-template-columns:44% 1fr;gap:5%}
+ .play-step:nth-child(2){grid-template-columns:1fr 44%}
+ .play-step:nth-child(2) .play-copy{padding-bottom:90px}
+ .timekeeper{width:min(36%,180px)}
+ .play-copy p,.prize-story p{line-height:1.7}
+ .playbook small,.winnings small{letter-spacing:.1em}
+ .playbook h3,.winnings h3{font-size:clamp(17px,4.4vw,22px);margin-top:8px}
+ .game-capture span{font-size:12px;padding:8px}
+ .game-capture img{border-width:3px}
+ .stretch{display:block;padding:0 0 24px;min-height:0;width:100%}
+ .finish-art{height:auto;aspect-ratio:1.52;object-position:center top}
+ .stretch .play-copy{width:100%;border-radius:0;background:#e6f7ff;box-shadow:none}
+ .stretch .game-capture{width:43%;margin:20px 5% 0 auto}
+ .runway{padding-top:61vw;background:linear-gradient(#96dffa,#e6f7ff 59%)}
+ .caller{width:65%;left:-10%}
+ .winnings{padding:38px 0}
+ .prize-inner{display:grid;grid-template-columns:50% 44%;gap:6%}
+ .prize-story{display:contents}
+ .prize-story>img{position:absolute;width:19%;right:1%;top:-16px}
+ .prize-story small,.prize-story h2,.spend{grid-column:1/-1}
+ .prize-inner{row-gap:8px}
+ .winnings h2{margin:0;width:80%;font-size:24px}
+ .spend{margin:12px 0 18px}
+ .prize-inner .game-capture{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.game-capture img{transition:none}}

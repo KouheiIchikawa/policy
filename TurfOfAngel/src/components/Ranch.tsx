@@ -1,3 +1,4 @@
+import {Playbook} from './Playbook'
 import {useState} from 'react'
 import type {Locale,PolicyLocaleContent} from '../types'
 import {assetPath,commonAssetPath} from '../lib/assets'
@@ -59,7 +60,7 @@ export function Ranch(props:Props){
  const ja=locale==='ja'
  return <div className="summer" id="top">
   <header><a href="#top" className="ranch-brand">Turf of Angel</a>
-   <nav><a href="#album">{ja?'牧場の一日':'Ranch life'}</a><a href="#play">{ja?'遊び方':'How to play'}</a><a href="#download">{ja?'ダウンロード':'Download'}</a></nav>
+   <nav><a href="#gameplay">{ja?'ゲーム画面':'Gameplay'}</a><a href="#album">{ja?'牧場の一日':'Ranch life'}</a><a href="#play">{ja?'遊び方':'How to play'}</a><a href="#download">{ja?'ダウンロード':'Download'}</a></nav>
    <LanguageToggle locale={locale} onChange={next=>{setLocale(next);history.replaceState(null,'','#'+next)}}/>
   </header>
   <main>
@@ -75,6 +76,7 @@ export function Ranch(props:Props){
      <img className="foal" src={art('pony')} alt={ja?'白い鼻すじの黒い子馬':'A black foal with a white blaze'} fetchPriority="high"/>
     </div>
    </section>
+   <Playbook ja={ja}/>
    <Album ja={ja}/>
    <section id="play" className="choices">
     <small>HOW TO PLAY</small>
