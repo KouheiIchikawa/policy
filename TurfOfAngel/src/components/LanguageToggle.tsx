@@ -16,7 +16,7 @@ export function LanguageToggle({ locale, onChange }: Props) {
             type="button"
             onClick={() => onChange(item)}
             className={`rounded-full px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/80 ${
-              active ? 'bg-fuchsia-300/[0.18] text-white' : 'text-slate-300/[0.7] hover:text-white'
+              active ? 'bg-teal-700 text-white' : 'text-teal-950 hover:text-teal-950'
             }`}
             aria-pressed={active}
           >

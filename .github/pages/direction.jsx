@@ -104,20 +104,6 @@ function Film({target,ja}){
  {scene>=0&&scene!=null&&<span className="fx-scene" aria-hidden="true"><i>景</i>{labels[scene]}</span>}</>
 }
 
-function Race({target}){
- const runner=useRef(null)
- useEffect(()=>{
-  const update=()=>{
-   const rect=target.getBoundingClientRect()
-   runner.current.style.left=Math.max(0,Math.min(100,(-rect.top+innerHeight*.12)/rect.height*100))+'%'
-  }
-  update()
-  window.addEventListener('scroll',update,{passive:true})
-  return ()=>window.removeEventListener('scroll',update)
- },[target])
- return <div className="fx-race" aria-hidden="true"><span>START</span><div><b ref={runner}/></div><span>FINISH</span></div>
-}
-
 function Blossom({target}){
  useEffect(()=>{
   let tween
@@ -142,7 +128,7 @@ const scenes={
  pocketPatrol:['.kv-stage',Patrol],
  'Blood-Ei-Oh-Den':['.hero-art',Film],
  'Ei-Oh-Den':['.hero-kv-stage',Blossom],
- TurfOfAngel:['[data-race-track]',Race]
+
 }
 
 const cues={
@@ -152,7 +138,7 @@ const cues={
  pocketPatrol:['.character-art,.chibi-stage,.arcade-card',{scale:.92,filter:'brightness(1.65)'}],
  'Blood-Ei-Oh-Den':['.hero-title img, .document h1, .dev-cover',{x:26,filter:'blur(5px)'}],
  'Ei-Oh-Den':['.hero-title-row,.hero-description,.hero-cta-grid,.faq-card',{y:20}],
- TurfOfAngel:['[data-race-track] img,.prose-shell h3',{y:18,filter:'brightness(1.6)'}],
+ TurfOfAngel:['.prose-shell h3',{y:18,filter:'brightness(1.6)'}],
  TurfOfAngel2:['h1,h2',{x:-18}],
 }
 

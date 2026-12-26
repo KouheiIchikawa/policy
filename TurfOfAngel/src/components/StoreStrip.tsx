@@ -15,14 +15,14 @@ export function StoreStrip({ content, locale }: Props) {
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      className="glass-panel scroll-mt-24 mt-8 overflow-hidden rounded-[2rem] border-white/[0.24] bg-[linear-gradient(145deg,rgba(8,16,32,0.86),rgba(17,29,53,0.76))] p-6 sm:p-8"
+      className="glass-panel scroll-mt-24 mt-8 overflow-hidden rounded-[2rem] border-white/[0.24]  p-6 sm:p-8"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(93,246,255,0.22),transparent_30%),radial-gradient(circle_at_100%_100%,rgba(255,93,203,0.22),transparent_34%)]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.4] to-transparent" />
+
+
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.28em] text-cyan-100/[0.7]">Download</p>
-          <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">{content.title}</h2>
+          <p className="text-xs uppercase tracking-[0.28em] text-teal-950">{locale === 'ja' ? 'ダウンロード' : 'Download'}</p>
+          <h2 className="mt-2 text-2xl font-black text-teal-950 sm:text-3xl">{content.title}</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">

@@ -7,7 +7,6 @@ import { FollowCard } from './components/FollowCard'
 import { StoreStrip } from './components/StoreStrip'
 import { LanguageToggle } from './components/LanguageToggle'
 import { ToastViewport } from './components/Toast'
-import { BackgroundFX } from './components/BackgroundFX'
 import { useLocale } from './hooks/useLocale'
 import { useScrollSpy } from './hooks/useScrollSpy'
 import { useToast } from './hooks/useToast'
@@ -95,13 +94,12 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-slate-100">
-      <BackgroundFX />
+    <div className="relative min-h-screen overflow-hidden pasture">
 
-      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col px-4 pb-12 pt-4 sm:px-6 lg:px-10">
+      <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col px-4 pb-12 pt-4 sm:px-6 lg:px-10">
         <header className="sticky top-4 z-40 mb-6 flex items-center justify-between gap-3">
           <motion.div
-            className="glass-panel flex items-center gap-3 rounded-full border-white/[0.22] bg-[rgba(8,16,32,0.7)] px-4 py-2"
+            className="glass-panel flex items-center gap-3 rounded-full border-white/[0.22]  px-4 py-2"
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
           >
@@ -111,21 +109,21 @@ export default function App() {
               className="h-10 w-10 rounded-2xl ring-1 ring-white/[0.2]"
             />
             <div>
-              <p className="text-[0.65rem] uppercase tracking-[0.32em] text-cyan-200/[0.7]">
+              <p className="text-[0.65rem] uppercase tracking-[0.32em] text-teal-800">
                 Turf of Angel
               </p>
-              <p className="text-sm font-semibold text-white">{content.ui.privacyPolicy}</p>
+              <p className="text-sm font-semibold text-teal-900">{content.ui.privacyPolicy}</p>
             </div>
           </motion.div>
 
-          <div className="glass-panel flex items-center gap-2 rounded-full border-white/[0.22] bg-[rgba(8,16,32,0.72)] px-3 py-2">
+          <div className="glass-panel flex items-center gap-2 rounded-full border-white/[0.22]  px-3 py-2">
             <button
               type="button"
               aria-label={content.toc.title}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-toc"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.18] bg-white/[0.08] text-white transition hover:bg-white/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/80 lg:hidden"
+              className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.18] bg-white/[0.08] text-teal-900 transition hover:bg-white/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200/80 lg:hidden"
             >
               <span className="sr-only">{content.toc.title}</span>
               <span className="flex flex-col items-center justify-center gap-[0.22rem]">
@@ -170,9 +168,9 @@ export default function App() {
           ) : null}
         </AnimatePresence>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_272px] lg:items-start">
           <main className="relative z-10">
-            <nav className="mb-4 flex flex-wrap gap-4 text-sm text-cyan-100" aria-label={locale === 'ja' ? 'ページ' : 'Pages'}>
+            <nav className="mb-4 flex flex-wrap gap-4 text-sm font-bold" aria-label={locale === 'ja' ? 'ページ' : 'Pages'}>
               <a href={`./#${locale}`}>{locale === 'ja' ? 'ゲーム紹介' : 'The Game'}</a>
               <a href={`privacy-policy.html#${locale}`}>{locale === 'ja' ? 'プライバシーポリシー' : 'Privacy Policy'}</a>
             </nav>
@@ -195,7 +193,7 @@ export default function App() {
 
             <StoreStrip content={content.store} locale={locale} />
 
-            <footer className="mx-auto mt-10 max-w-6xl px-1 pb-4 text-center text-sm text-slate-300/[0.64]">
+            <footer className="mx-auto mt-10 max-w-6xl px-1 pb-4 text-center text-sm text-teal-900">
               <p>{content.footer.copyright}</p>
             </footer>
           </main>
