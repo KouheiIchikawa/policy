@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   root: 'app',
   base: '/policy/Shinso_Gakuen/',
-  cacheDir: '../node_modules/.vite/shinso-gakuen',
+  cacheDir: '../../node_modules/.vite/shinso-gakuen',
   plugins: [react()],
   build: {
     outDir: '..',

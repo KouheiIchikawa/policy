@@ -23,7 +23,15 @@ Node dependencies are shared at the repository root so every Node-based app can 
 
 The repository root `package.json` defines npm workspaces for Node-based app folders.
 
+## Shared installation (2026-12-26)
+
+Use one physical installation at D:\policy\node_modules and one root package-lock.json. Run npm ci from the root. Add dependencies with npm install <package> --workspace Musou and run npm run build:musou for Musou. Keep Vite versions aligned and site caches under the root installation. npm may use nested directories inside that installation for transitive dependencies.
+
+Keep common for public assets only. npm ci removes a root junction targeting common/node_modules. Dependency sharing does not require rebuilding or redesigning other websites.
+
 Current workspace:
+
+- Musou
 
 - `Ei-Oh-Den`
 - `Shinso_Gakuen`

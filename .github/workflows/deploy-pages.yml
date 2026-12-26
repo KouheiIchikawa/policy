@@ -26,10 +26,9 @@ jobs:
         with:
           node-version: 22
       - name: Build Musou
-        working-directory: Musou
         run: |
           npm ci
-          npm run build
+          npm run build --workspace Musou
 
       - name: Prepare static site
         run: |

@@ -5,7 +5,8 @@
   "workspaces": [
     "Ei-Oh-Den",
     "Shinso_Gakuen",
-    "TurfOfAngel"
+    "TurfOfAngel",
+    "Musou"
   ],
   "scripts": {
     "dev": "node ./.github/scripts/dev-server.mjs",
@@ -18,6 +19,7 @@
     "dev:turf-of-angel": "npm --workspace TurfOfAngel run dev -- --host 127.0.0.1",
     "build:turf-of-angel": "npm --workspace TurfOfAngel run build",
     "preview:turf-of-angel": "npm --workspace TurfOfAngel run preview -- --host 127.0.0.1",
+    "build:musou": "npm run build --workspace Musou",
     "build": "npm run build:ei-oh-den && npm run build:shinso-gakuen && npm run build:turf-of-angel"
   }
 }
