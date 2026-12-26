@@ -38,6 +38,11 @@ jobs:
           cp privacy-policy.html _site/
           cp .nojekyll _site/
 
+      - name: Optimize staged artwork
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/pages-codecs" Pillow==12.2.0
+          PYTHONPATH="$RUNNER_TEMP/pages-codecs" python3 .github/scripts/optimize-pages.py
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
