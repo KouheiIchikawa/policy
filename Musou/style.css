@@ -80,15 +80,18 @@ footer{gap:16px}
 summary{font-size:14px}
 }
 .studio{display:flex;align-items:center;gap:36px;max-width:760px;margin:auto;padding:64px 6% 40px;box-sizing:content-box}
-.studio img{width:120px;border-radius:50%}
-.studio div>a:first-child{font:900 24px Arial}
+.studio img{flex:none;width:120px;border-radius:50%}
+.studio h3{font:900 24px Arial}
 .studio p{font-size:14px}
-.studio div>a:last-child{font-size:14px;border-bottom:2px solid var(--red);padding-bottom:5px}
 footer{border-top:1px solid #292929}
 @media(max-width:600px){.studio{flex-direction:column;text-align:center;gap:20px}.studio img{width:96px}}
 .stores{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px}
 .stores img{height:clamp(36px,10vw,48px);width:auto}
-.notice{font-size:13px;margin:16px 0 24px}
+.social{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:12px 18px;background:#070709cf;border:1px solid #ffffff63;border-radius:7px;font:700 16px/1.4 Arial,sans-serif}
+.social img{width:22px;filter:brightness(0) invert(1)}
+.social span{margin-left:12px;font-size:19px}
+.social:hover,.social:focus-visible{background:white;color:black}
+.social:is(:hover,:focus-visible) img{filter:brightness(0)}
 .locale{margin-right:3vw;font-size:13px;border-bottom:1px solid #e41631}
 :lang(en) .poster strong{font-size:clamp(20px,2.5vw,46px)}
 html[lang=en] .poster p{letter-spacing:.035em}

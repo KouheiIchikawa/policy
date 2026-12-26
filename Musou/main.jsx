@@ -5,6 +5,7 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import ja from './ja.json'
 import en from './en.json'
 import logo from './assets/logo.svg'
+import xLogo from '../common/x-logo.svg'
 import lab from '../common/kohei-elimi-lab.png'
 import apple from '../common/appstore_badge.svg'
 import playJa from '../common/Google_Play_Badge_JA.svg'
@@ -75,10 +76,12 @@ function Release(){
   <section id="app"><Heading index={3}/><img loading="lazy" src={art('icon')} alt={t.title}/><h3>{t.app}</h3>
    <p>{t.description[0]}<br/>{t.description[1]}</p>
    <div className="stores"><img src={english?playEn:playJa} alt="Google Play"/><img src={apple} alt="App Store"/></div>
-   <p className="notice">{t.notice}</p><a className="red" href={x}>{t.follow}</a>
+   <a className="social" href={x} aria-label={t.contact}>
+    <img src={xLogo} alt=""/>@sio_sio_bull<span aria-hidden="true">↗</span>
+   </a>
   </section>
-  <div className="studio"><a href={x}><img src={lab} alt="Kohei Elimi Lab X"/></a>
-   <div><a href={x}>Kohei Elimi Lab ↗</a><p>{t.intro}</p><a href={x}>{t.contact}</a></div>
+  <div className="studio"><img src={lab} alt=""/>
+   <div><h3>Kohei Elimi Lab</h3><p>{t.intro}</p></div>
   </div>
  </>
 }
