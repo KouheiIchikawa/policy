@@ -1,3 +1,4 @@
+import {buildSilver} from './build-silver.mjs'
 import {build} from 'vite'
 import {cpSync, existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import {join, resolve, sep} from 'node:path'
@@ -6,7 +7,7 @@ import {execFileSync} from 'node:child_process'
 const root=process.cwd()
 const out=resolve('_site')
 const native=['Musou','Ei-Oh-Den','Shinso_Gakuen','TurfOfAngel']
-const content=['Blood-Ei-Oh-Den','LeadProtectors','gin_no_tsubasa','pocketPatrol','TurfOfAngel2']
+const content=['Blood-Ei-Oh-Den','LeadProtectors','pocketPatrol','TurfOfAngel2']
 const copy=(name)=>cpSync(join(root,name),join(out,name),{recursive:true})
 // Treat each editorial route as a Vite entry. Classic scripts and dynamic
 // media URLs must keep their original names and relative directory structure.
@@ -28,6 +29,7 @@ const shared=await build({
     input:[reader,...routes],output:{entryFileNames:'common/[name]-[hash].js'}
   }}
 })
+await buildSilver()
 const entry=shared.output.find(file=>file.facadeModuleId?.endsWith('/pages/reader.jsx')).fileName
 // Only allow public media from common.
 for(const f of readdirSync('common',{withFileTypes:true})){
@@ -89,7 +91,7 @@ for(const page of pages){
   const path=join(out,page)
   let html=readFileSync(path,'utf8')
   if(/mailto:|[a-z0-9._+-]+(?:@|%40)[a-z0-9.-]+\.[a-z]{2,}/i.test(html))throw Error('Contact check: '+page)
-  if(routes.includes(page)||page.startsWith('Musou'+sep)||/http-equiv=["']?refresh/i.test(html))continue
+  if(routes.includes(page)||page.startsWith('gin_no_tsubasa'+sep)||page.startsWith('Musou'+sep)||/http-equiv=["']?refresh/i.test(html))continue
   if(!page.includes(sep+'en'+sep) && page!=='Ei-Oh-Den'+sep+'privacy.html')continue
   const script='<script type="module" src="/policy/'+entry+'"></script>'
   // Some older pages omit both body tags.

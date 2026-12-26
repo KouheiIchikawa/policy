@@ -19,6 +19,7 @@
     "dev:turf-of-angel": "npm --workspace TurfOfAngel run dev -- --host 127.0.0.1",
     "build:turf-of-angel": "npm --workspace TurfOfAngel run build",
     "preview:turf-of-angel": "npm --workspace TurfOfAngel run preview -- --host 127.0.0.1",
+    "build:silver": "node .github/scripts/build-silver.mjs",
     "build:musou": "npm run build --workspace Musou",
     "build": "node .github/scripts/build-pages.mjs",
     "preview": "vite preview --outDir _site --base /policy/"
