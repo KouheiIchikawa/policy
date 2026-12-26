@@ -101,3 +101,11 @@ Existing app-specific specs:
 - `Shinso_Gakuen`: `.github/specs/Shinso_Gakuen.md`
 
 Create or update an app-specific spec when a site gains special handling such as fixed legacy URLs, generated image assets, shared asset references, or a distinct build/deploy flow.
+## Production build for all sites
+
+Run `npm ci` then `npm run build` from the repository root. The GitHub Pages job follows this with `python .github/scripts/optimize-pages.py` (Pillow 12.2.0) once on the fresh build. Use `npm run preview` and open `/policy/<site>/`. Only `_site/` is deployed. Source assets remain intact.
+
+- Musou uses its own React and GSAP components. Other application builds bundle the shared reader with their existing React runtime.
+- The root Vite multi-page build includes the editorial sites. The shared React reader supplies page navigation and GSAP reveals. Keep the original DOM and classic scripts for localized content and game-specific features.
+- The Silver Wings canonical path is `gin_no_tsubasa/`. Retired redirects are excluded.
+- Add any new site to the appropriate list in `.github/scripts/build-pages.mjs`. Check localized routes, privacy links and dynamic assets after optimization.

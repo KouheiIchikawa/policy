@@ -22,21 +22,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Build Musou
+      - name: Build all Pages sites
         run: |
           npm ci
-          npm run build --workspace Musou
-
-      - name: Prepare static site
-        run: |
-          mkdir _site
-          cp -R common Blood-Ei-Oh-Den LeadProtectors Ei-Oh-Den gin_no_tsubasa GiniroNoTsubasa Shinso_Gakuen TurfOfAngel TurfOfAngel2 pocketPatrol _site/
-          cp -R Musou/dist _site/Musou
-          cp privacy-policy.html _site/
-          cp .nojekyll _site/
+          npm run build
 
       - name: Optimize staged artwork
         run: |
