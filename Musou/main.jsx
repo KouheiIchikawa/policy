@@ -4,6 +4,7 @@ import {gsap} from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import ja from './ja.json'
 import en from './en.json'
+import glove from './assets/uppercut.webp'
 import logo from './assets/logo.svg'
 import xLogo from '../common/x-logo.svg'
 import lab from '../common/kohei-elimi-lab.png'
@@ -88,6 +89,27 @@ function Release(){
  </>
 }
 
+function Uppercut(){
+ const [shown,setShown]=useState(false)
+ useLayoutEffect(()=>{
+  const update=()=>setShown(window.scrollY>320)
+  update()
+  window.addEventListener('scroll',update,{passive:true})
+  return ()=>window.removeEventListener('scroll',update)
+ },[])
+ function punch(event){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  event.currentTarget.querySelector('img').animate([
+   {transform:'rotate(0deg)'},
+   {transform:'translate(-6px,7px) rotate(-22deg)',offset:.24},
+   {transform:'translate(4px,-18px) rotate(-6deg) scale(1.15)',offset:.54},
+   {transform:'rotate(0deg)'}
+  ],{duration:420,easing:'ease-in-out'})
+ }
+ return <a className="uppercut" href="#top" aria-label={english?'Back to top':'ページの先頭へ'}
+  hidden={!shown} onClick={punch}><img src={glove} alt=""/><span>TOP</span></a>
+}
+
 function App(){
  useLayoutEffect(()=>{
   const media=gsap.matchMedia()
@@ -120,6 +142,6 @@ function App(){
    <div><Heading index={2}/><h3>{t.guide}</h3>{t.tips.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
   <Release/></main>
-  <footer><a href="privacy-policy.html">{t.privacy}</a><span>© Kohei Elimi Lab</span><a href="#top">TOP ↑</a></footer></>
+  <footer><a href="privacy-policy.html">{t.privacy}</a><span>© Kohei Elimi Lab</span></footer><Uppercut/></>
 }
 createRoot(document.getElementById('root')).render(<App/>)
