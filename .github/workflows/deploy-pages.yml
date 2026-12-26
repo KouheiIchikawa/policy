@@ -22,12 +22,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build Musou
+        working-directory: Musou
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepare static site
         run: |
           mkdir _site
           cp -R common Blood-Ei-Oh-Den LeadProtectors Ei-Oh-Den gin_no_tsubasa GiniroNoTsubasa Shinso_Gakuen TurfOfAngel TurfOfAngel2 pocketPatrol _site/
+          cp -R Musou/dist _site/Musou
           cp privacy-policy.html _site/
-          install -D -m 0644 Musou/privacy-policy.html _site/Musou/privacy-policy.html
           cp .nojekyll _site/
 
       - name: Upload Pages artifact

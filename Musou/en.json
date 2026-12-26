@@ -1,0 +1,84 @@
+{
+  "nav": [
+    "About",
+    "Gameplay",
+    "Guide"
+  ],
+  "cta": "App ↘",
+  "title": "Musou",
+  "slogan": "Train a fighter. Pass it on.",
+  "genre": "Boxing career × Gym management",
+  "slides": "Choose a poster",
+  "frames": [
+    "A boxer throwing a punch",
+    "A fighter’s stare",
+    "A boxer in the ring"
+  ],
+  "labels": [
+    "The story",
+    "Gameplay",
+    "First steps",
+    "Platforms"
+  ],
+  "street": "A young man on his way to the gym at dusk",
+  "about": [
+    "Start as a boxer.",
+    "Become a coach."
+  ],
+  "story": [
+    "Your career begins in a worn-out neighborhood gym. Lace up for your first four-round bout. Work your way up to six and eight rounds, then chase the Japanese, Oriental and world titles.",
+    "When you hang up your gloves, take a place in the corner. Open a gym and scout your next fighter. You can train just one active boxer at a time. Who will you trust with your dream?"
+  ],
+  "cards": [
+    {
+      "name": "01 / TRAINING",
+      "heading": "Sharpen your skills",
+      "body": "Build punching power or develop quick feet? Compare the benefits of each drill with the fatigue it adds, then plan when to train and when to rest.",
+      "alt": "Enlarge training screen"
+    },
+    {
+      "name": "02 / MATCHMAKING",
+      "heading": "Pick your opponent",
+      "body": "Weigh each opponent’s strength against the prize money. Do you take a fight you expect to win or risk facing a tougher rival for a bigger purse?",
+      "alt": "Enlarge opponent selection screen"
+    },
+    {
+      "name": "03 / FIGHT",
+      "heading": "Play your cards",
+      "body": "Check the distance and your stamina before you pick a card. Press the attack now or defend and save your strength for the next round?",
+      "alt": "Enlarge fight screen"
+    }
+  ],
+  "hint": "These screenshots show the Japanese version in development. Tap to enlarge.",
+  "gloves": "Boxing gloves at ringside",
+  "guide": "Before your first fight",
+  "tips": [
+    [
+      "01  What should I train first?",
+      "Start with roadwork to build stamina. Once you can keep moving in the late rounds, hit the heavy bag to improve your punches and combinations. If big shots keep getting through, try sparring to improve your defense."
+    ],
+    [
+      "02  Why has my progress slowed?",
+      "Check your fatigue on the status screen. Training gets less effective as fatigue builds. Take a rest, then compare the gains from the same drill."
+    ],
+    [
+      "03  Over the weight limit?",
+      "Check how much you need to lose for your division. Start shadowboxing well before the weigh-in and keep an eye on fatigue as you cut weight."
+    ],
+    [
+      "04  Lost your debut?",
+      "If you ran out of gas, add roadwork. If your opponent kept closing the distance, skip rope to improve your footwork. Pick one weakness to work on before your next fight."
+    ]
+  ],
+  "app": "Musou",
+  "description": [
+    "Boxing career and gym management",
+    "For Android and iOS"
+  ],
+  "notice": "Follow us on X for release news.",
+  "follow": "Latest updates on X ↗",
+  "intro": "We make games that pack the emotion of a film into a short play session. We hope you finish each one ready to try something new.",
+  "contact": "Contact us on X @sio_sio_bull ↗",
+  "privacy": "Privacy policy",
+  "close": "Close"
+}
