@@ -12,7 +12,7 @@ export const gameLocales: Record<'ja' | 'en', PolicyLocaleContent> = {
     sections: [
       { title: '牧場と、お手馬の物語', html: '馬への投資額を決め、名前を付けてキャリアを開始。調子や体力を見ながら、調教と出走のタイミングを考えます。' },
       { title: '育成とレースを、自分のペースで', html: '調教、ショップ、施設増強、レース登録を使い分けて牧場を経営。記録室では積み重ねた成績を振り返れます。' },
-      { title: '牧場にも、レースにも、音の彩りを', html: 'タイトル・牧場・レースにそれぞれ専用BGM。蹄、スタート、ゴール、買い物や回復の効果音がプレイを彩ります。音楽と効果音は設定で個別に切り替えられます。既存のエンディング映像と音楽も楽しめます。' },
+      { title: '牧場にも、レースにも、音の彩りを', html: 'タイトル・牧場・レースにそれぞれ専用BGM。蹄、スタート、ゴール、買い物や回復の効果音がプレイを彩ります。音楽と効果音は設定で個別に切り替えられます。エンディングでは、映像と音楽が牧場の日々を締めくくります。' },
       { title: '自分の記録から、その先へ', html: '累計獲得賞金、最高レース賞金、勝利数、牧場経営年数を競うOS別ランキングに対応。AndroidはGoogle Play Games、iPhoneはGame Centerを使用します。通常のゲーム進行は端末内で保存し、ランキング利用には各サービスへの接続が必要です。' },
       { title: 'サポートとプライバシー', html: 'お問い合わせは開発者のXへ。保存データやランキング情報の取り扱いは、<a href="privacy-policy.html#ja">プライバシーポリシー</a>をご確認ください。' },
     ],
@@ -26,7 +26,7 @@ export const gameLocales: Record<'ja' | 'en', PolicyLocaleContent> = {
     sections: [
       { title: 'Your ranch, your horses', html: 'Choose an investment, name your new horse and begin its career. Watch condition and stamina as you plan training and race entries.' },
       { title: 'Build a career at your own pace', html: 'Balance training, equipment, facility upgrades and race entries. Revisit your growing history in the record room.' },
-      { title: 'A soundtrack for every occasion', html: 'Dedicated title, ranch and race music accompanies hoofbeats, starts, finishes, purchases and recovery. Music and sound effects have separate settings. Enjoy the existing ending film and its soundtrack.' },
+      { title: 'A soundtrack for every occasion', html: 'Dedicated title, ranch and race music accompanies hoofbeats, starts, finishes, purchases and recovery. Music and sound effects have separate settings. The ending film and its soundtrack bring your time at the ranch to a close.' },
       { title: 'Take your records further', html: 'Platform leaderboards track total prize money, best race prize, victories and ranch years: Google Play Games on Android and Game Center on iPhone. Normal progress stays on your device; rankings require connection to the platform service.' },
       { title: 'Support and privacy', html: 'Contact the developer on X. Read our <a href="privacy-policy.html#en">Privacy Policy</a> for information about local saves and platform leaderboard data.' },
     ],

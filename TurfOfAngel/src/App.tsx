@@ -1,3 +1,4 @@
+import { Ranch } from './components/Ranch'
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Hero } from './components/Hero'
@@ -92,6 +93,8 @@ export default function App() {
     smoothScrollToId(id)
     setMobileMenuOpen(false)
   }
+
+  if (!isPolicy) return <Ranch content={content} locale={locale} setLocale={setLocale} />
 
   return (
     <div className="relative min-h-screen overflow-hidden pasture">
