@@ -75,7 +75,48 @@ def optimize(site):
             p = root / 'assets/enemies' / (name+'.webp')
             if p.read_bytes()[12:16] == b'VP8L':
                 encode(p, Image.open(p), 91)
-    else:
+    elif site == 'LeadProtectors':
+        thumbnail(root / 'assets/icon.png', 192)
+        unused = root / 'assets/title.webp'
+        if not any(b'title.webp' in data for data in text.values()):
+            unused.unlink(missing_ok=True)
+        # The atlas resolves all 47 filenames dynamically. Keep names and dimensions.
+        for p in (root / 'guide/art').rglob('*.webp'):
+            encode(p, Image.open(p), 80)
+        for name in ('ride', 'prepare'):
+            p = root / 'assets' / (name + '.webp')
+            encode(p, Image.open(p), 83)
+    elif site == 'GiniroNoTsubasa':
+        # Legacy HTML must still redirect, including the privacy URL and fragment.
+        if all(b'location.replace("../gin_no_tsubasa/' in text.get(root / f, b'')
+               for f in ('index.html', 'privacy-policy.html')):
+            for name in ('style.css', '016.png', 'app-icon.png', 'saiko.png'):
+                p = root / name
+                if p.exists() and not any(name.encode() in body for body in text.values()):
+                    p.unlink()
+                    text.pop(p, None)
+    elif site == 'gin_no_tsubasa':
+        assets = root / 'assets'
+        thumbnail(assets / 'app-icon.png', 512)
+        if not any(b'saiko.png' in body for body in text.values()):
+            (assets / 'saiko.png').unlink(missing_ok=True)
+        # Cards display at 150 px. Leave pixel-art hero layers at native resolution.
+        for name in ('angel-gold.webp', 'angel-purple.webp'):
+            p = assets / name
+            im = Image.open(p)
+            im.thumbnail((480, 480), Image.Resampling.LANCZOS)
+            encode(p, im, 90, lossless=True, exact=True)
+        changes[assets / '016.png'] = 94
+    elif site == 'TurfOfAngel':
+        # Vite publishes /images/. Do not ship the second source copy.
+        for p in (root / 'public/images').glob('*.png'):
+            served = root / 'images' / p.name
+            if (served.exists() and p.read_bytes() == served.read_bytes()
+                    and not any(b'public/images/' in data for data in text.values())):
+                p.unlink()
+        thumbnail(root / 'images/ic_launcher_foreground.png', 384)
+        changes[root / 'images/Android_Xgirl.png'] = 93
+    elif site == 'Blood-Ei-Oh-Den':
         # Preserve the 2x2 crop layout of the development diary spritesheets.
         for p in (root / 'assets/dev-notes').glob('*.webp'):
             if p.stem != 'staff' and p.stat().st_size > 300000:
@@ -113,5 +154,6 @@ def optimize(site):
     print(f'{site}: {before:,} -> {size(root):,} bytes')
 
 
-for site in ('Shinso_Gakuen','Ei-Oh-Den','Blood-Ei-Oh-Den','pocketPatrol'):
+for site in ('Shinso_Gakuen', 'Ei-Oh-Den', 'Blood-Ei-Oh-Den', 'pocketPatrol',
+             'LeadProtectors', 'GiniroNoTsubasa', 'gin_no_tsubasa', 'TurfOfAngel'):
     optimize(site)
