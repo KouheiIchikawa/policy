@@ -1,3 +1,4 @@
+import {prerender,renderPage} from './prerender.mjs'
 import {buildSilver} from './build-silver.mjs'
 import {build} from 'vite'
 import {cpSync, existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
@@ -16,7 +17,7 @@ const routes=['privacy-policy.html',...content.flatMap(site=>
 const reader=resolve('.github/pages/reader.jsx')
 const shared=await build({
   configFile:false,publicDir:false,base:'/policy/',
-  plugins:[{
+  plugins:[prerender(),{
     name:'policy-pages',
     transformIndexHtml:{order:'pre',handler(html){
       const source=html.replace(/<(img|source|audio|video|link|script|track|iframe)\b(?=[^>]*\s(?:src|srcset|href|poster)=)/gi,'<$1 vite-ignore')
@@ -73,7 +74,7 @@ for(const name of native){
     if(name==='Ei-Oh-Den')options.rollupOptions={output:{
       assetFileNames:asset=>asset.names.some(n=>n.endsWith('.png'))?'images/[name][extname]':'assets/[name]-[hash][extname]'
     }}
-    await build({plugins,build:options})
+    await build({plugins:name==='Musou'?[]:[prerender(),...plugins],build:options})
     if(name==='Shinso_Gakuen')execFileSync(process.execPath,[resolve('scripts/version-guide-assets.mjs')],{cwd:target})
   }finally{process.chdir(root)}
 }
@@ -89,7 +90,10 @@ for(const name of [...native,...content]){
 }
 for(const page of pages){
   const path=join(out,page)
-  let html=readFileSync(path,'utf8')
+  const original=readFileSync(path,'utf8')
+  let html=await renderPage(resolve(root,page),original)
+  if(html!==original)writeFileSync(path,html)
+  if(html.includes('<!--react-page-->'))throw Error('Unrendered '+page)
   if(/mailto:|[a-z0-9._+-]+(?:@|%40)[a-z0-9.-]+\.[a-z]{2,}/i.test(html))throw Error('Contact check: '+page)
   if(routes.includes(page)||page.startsWith('gin_no_tsubasa'+sep)||page.startsWith('Musou'+sep)||/http-equiv=["']?refresh/i.test(html))continue
   if(!page.includes(sep+'en'+sep) && page!=='Ei-Oh-Den'+sep+'privacy.html')continue

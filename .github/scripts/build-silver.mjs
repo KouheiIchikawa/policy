@@ -1,3 +1,4 @@
+import {prerender} from './prerender.mjs'
 import {build} from 'vite'
 import {resolve} from 'node:path'
 import {existsSync, readFileSync} from 'node:fs'
@@ -14,7 +15,7 @@ export async function buildSilver(){
   await build({
     root,configFile:false,publicDir:false,base:'./',
     cacheDir:resolve(repo,'node_modules/.vite/silver-wings'),
-    plugins:[{
+    plugins:[prerender(),{
       name:'silver-wings-reader',
       transformIndexHtml:{order:'pre',handler(html,ctx){
         const path=ctx.path.startsWith('/en/')?'../../':'../'

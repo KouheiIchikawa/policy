@@ -109,3 +109,9 @@ Run `npm ci` then `npm run build` from the repository root. The GitHub Pages job
 - The root Vite multi-page build includes the editorial sites. The shared React reader supplies page navigation and GSAP reveals. Keep the original DOM and classic scripts for localized content and game-specific features.
 - The Silver Wings canonical path is `gin_no_tsubasa/`. Retired redirects are excluded.
 - Add any new site to the appropriate list in `.github/scripts/build-pages.mjs`. Check localized routes, privacy links and dynamic assets after optimization.
+
+## React pages and motion
+
+- Edit the React components under each site's `views/` (including `views/en/`), or `.github/pages/views/` for the root policy. Keep the matching HTML shell and its `<!--react-page-->` slot. The build renders these pages to static HTML using the shared React and esbuild installation.
+- Run `npm run dev` from the repository root to build and preview the complete site at `/policy/`. Restart after editing static pages. Do not serve source HTML directly.
+- Use `.github/pages/direction.jsx` and `direction.css` for title-specific effects, and Musou's own entry for Musou. Preserve reduced-motion behavior and test both language routes.

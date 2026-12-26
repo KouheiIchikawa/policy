@@ -38,6 +38,7 @@ function Hero(){
  useLayoutEffect(()=>{
   if(!matchMedia(motion).matches)return
   const ctx=gsap.context(()=>{
+   gsap.fromTo('.round-call',{letterSpacing:'.38em',opacity:0,x:24},{letterSpacing:'.16em',opacity:1,x:0,duration:.55,ease:'power3.out'})
    gsap.timeline().fromTo(image.current,{scale:1.25,xPercent:6,filter:'brightness(2)'},{scale:1,xPercent:0,filter:'brightness(1)',duration:.78,ease:'expo.out',clearProps:'filter,transform'})
     .fromTo('.slash',{xPercent:-130},{xPercent:140,duration:.45,ease:'power3.inOut'},0)
   })
@@ -46,6 +47,7 @@ function Hero(){
  return <section className="hero">
   <div className="portrait"><img ref={image} className="fighter" data-frame={frame} src={art(['drive','face','guard'][frame])} alt={t.frames[frame]} fetchPriority="high"/></div>
   <div className="slash" aria-hidden="true"/>
+  <div className="round-call" aria-hidden="true">ROUND <b>0{frame+1}</b></div>
   <div className="poster"><h1><img src={logo} alt={t.title}/><span>– MUSOU –</span></h1><strong>{t.slogan}</strong><p>{t.genre}</p></div>
   <a className="scroll" href="#about">SCROLL　↓</a>
   <div className="slides" role="group" aria-label={t.slides}>{t.frames.map((label,i)=><button key={label} aria-pressed={frame===i} aria-label={label} onClick={()=>set(i)}>0{i+1}</button>)}</div>

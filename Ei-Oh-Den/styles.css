@@ -1408,7 +1408,7 @@ body.has-cookie-banner .page-shell {
   }
 
   .cookie-button {
-    flex: 1 1 140px;
+    flex: 0 0 auto; min-height: 44px;
   }
 }
 :root { --training-border: rgba(236, 155, 176, .32); }

@@ -1,8 +1,9 @@
+import {ArtDirection} from './direction.jsx'
 import React, {useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {gsap} from 'gsap'
 
-const site=location.pathname.split('/')[2]
+const site=document.querySelector('[data-page] .hero-stage')?'gin_no_tsubasa':location.pathname.split('/')[2]
 const accent={
  'Blood-Ei-Oh-Den':'#ed3757','Ei-Oh-Den':'#d58924',gin_no_tsubasa:'#5499ff',
  LeadProtectors:'#ec8c36',pocketPatrol:'#c6a55b',Shinso_Gakuen:'#36c8a3',
@@ -111,4 +112,4 @@ style.textContent=`
 `
 const mount=document.createElement('div')
 shadow.append(style,mount)
-createRoot(mount).render(<Reader/>)
+createRoot(mount).render(<><ArtDirection site={site}/><Reader/></>)

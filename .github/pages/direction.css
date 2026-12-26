@@ -1,0 +1,73 @@
+/* The motion layer never receives input except on its own controls. */
+.fx-light,.fx-school-glass,.fx-film-gate,.fx-lustre,.fx-orbit{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.fx-light i{position:absolute;font-style:normal;line-height:1;color:#f4ffff;text-shadow:0 0 6px #79f3ff,0 0 18px #4965ee;opacity:.65}
+.fx-orbit{inset:10% 9%;border:1px solid #f0e6ff69;border-radius:50%;box-shadow:0 0 38px #77b6ff40,inset 0 0 42px #c68bff60;z-index:0}
+.fx-orbit:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#d7faff,transparent 32%);opacity:.55}
+[data-edition=gin_no_tsubasa] .hero-stage{isolation:isolate}
+[data-edition=gin_no_tsubasa] .hero-stage img{z-index:1}
+[data-edition=gin_no_tsubasa] .hero-stage .art{z-index:0}
+[data-edition=gin_no_tsubasa] .hero-stage .fx-light{z-index:2}
+[data-edition=gin_no_tsubasa] .card{border-color:#94baff42;box-shadow:0 12px 38px #02072355}
+[data-edition=gin_no_tsubasa] .hero h1{text-shadow:0 0 25px #c38dff88}
+[data-edition=Shinso_Gakuen] .fx-light i{color:#95ffca;text-shadow:0 0 8px #00ff59,0 0 15px #64ff92;font-size:7px!important}
+[data-edition=Shinso_Gakuen] :is(.content-visual,.book-hero,.app-hero,.guide-hero){position:relative}
+.fx-school-glass{background:radial-gradient(ellipse at 65% 30%,#6effa61a,transparent 45%),linear-gradient(transparent 84%,#000b);box-shadow:inset 0 -1px #51ff7d44}
+.fx-enter{position:absolute;z-index:2;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;background:#031509ba;border:1px solid #7bffad6b;padding:12px 24px;color:#e1ffef;font:700 13px system-ui;white-space:nowrap;letter-spacing:.14em;cursor:pointer}
+.fx-enter:hover{background:#0f421f}
+.fx-enter span{color:#70ff94;font-size:19px}
+@media(min-width:561px) and (orientation:landscape){
+ [data-edition=Shinso_Gakuen] .key-visual,[data-edition=Shinso_Gakuen] .key-visual picture{height:min(100svh,56.28vw);min-height:0}
+ [data-edition=Shinso_Gakuen] .key-visual img{min-height:0;object-position:50% 40%}
+}
+.fx-trip{position:absolute;display:flex;align-items:center;left:5%;bottom:5%;background:#0a2332e8;border-radius:5px;overflow:hidden;box-shadow:0 3px 18px #03192d33}
+.fx-trip button{font:700 12px/1.2 system-ui;letter-spacing:.04em;background:transparent;border:none;color:white;padding:0 16px;min-width:42px;min-height:44px;cursor:pointer}
+.fx-trip button[aria-pressed=true]{color:#ffdc84;background:#26495c}
+.fx-trip button:hover{background:#3c5460}
+.fx-trip button:focus-visible{outline:2px solid #ffe68f;outline-offset:-3px}
+.fx-trip i{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ffb544;transform-origin:left}
+.fx-patrol{position:absolute;display:flex;align-items:center;gap:6px;right:4%;bottom:5%;z-index:2;color:#e8e5d7;background:#071122bc;pointer-events:none;padding:7px 12px;border:1px solid #a5d9ff52;transform:skew(-9deg);font:700 11px monospace}
+.fx-patrol b{color:#ffdc84;font-size:15px}
+.fx-patrol i{display:block;width:20px;height:4px;background:#d7eaff59}
+.fx-patrol .active{background:#88ecff;box-shadow:0 0 9px #1ad1ff}
+[data-edition=pocketPatrol] .character-art{transition:filter .35s}
+[data-edition=pocketPatrol] .character-art:hover{filter:drop-shadow(0 0 16px #03cdff75)}
+.fx-film-gate{border-block:clamp(5px,1vw,14px) solid #130608;box-shadow:inset 0 -80px 70px -35px #0d0009bc;z-index:2}
+.fx-scene{position:absolute;bottom:7%;right:6%;display:flex;align-items:center;gap:14px;color:#fff;letter-spacing:.2em;font:600 13px serif;text-shadow:0 1px 5px #000;z-index:3;pointer-events:none}
+.fx-scene i{font:700 15px serif;outline:1px solid #ffded7;outline-offset:-3px;padding:7px;background:#9b1e31;color:white}
+.fx-lustre{background:linear-gradient(110deg,transparent 34%,#ffffff09 40%,#fff9 49%,transparent 56%);transform:translateX(-110%);mix-blend-mode:screen}
+[data-race-track]{position:relative}
+.fx-race{position:absolute;bottom:12px;left:6%;right:6%;display:flex;gap:10px;align-items:center;font:700 9px/1.3 system-ui;letter-spacing:.13em;color:#b3eafd;pointer-events:none}
+.fx-race div{position:relative;flex:1;height:6px;background:repeating-linear-gradient(90deg,#a6eeff66 0 1px,transparent 1px 5%);border-bottom:1px solid #a4deff5e}
+.fx-race b{position:absolute;bottom:-3px;height:6px;width:10px;border-radius:6px;background:#caff99;box-shadow:0 0 12px #aeff64}
+[data-edition=TurfOfAngel2]{background:#f3f8f6;border-top:5px solid #0b674d}
+[data-edition=TurfOfAngel2] body{padding:0 clamp(18px,5vw,64px) 50px;overflow-wrap:anywhere}
+[data-edition=TurfOfAngel2] h1{padding:clamp(22px,5vw,50px);background:linear-gradient(125deg,#0b2836,#135c52);border-radius:16px;color:#fff;font-size:clamp(22px,4vw,38px);letter-spacing:.05em;box-shadow:0 18px 36px #1a484117}
+[data-edition=TurfOfAngel2] h2{border-left:4px solid #b49253;padding-left:14px;color:#0e503e;margin-top:2.4em}
+@media(max-width:560px){
+ .fx-trip button{font-size:11px;padding:0 9px}
+ .fx-patrol{gap:4px;padding:3px 7px;font-size:9px}
+ .fx-patrol i{width:10px;height:3px}
+ .fx-patrol b{font-size:11px}
+ .fx-enter{font-size:12px;padding:9px 18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fx-light i{animation:policy-spark linear infinite}
+ .fx-orbit{animation:policy-orbit linear infinite 15s}
+ .fx-school-glass{animation:policy-mist 8s ease-in-out infinite alternate}
+ .fx-enter span{animation:policy-drop 1.5s ease-in-out infinite alternate}
+ .fx-film-gate:before,.fx-film-gate:after{content:'';position:absolute;inset:0 0 49%;background:#100409;animation:policy-gate 1.25s cubic-bezier(.22,1,.36,1) both}
+ .fx-film-gate:after{inset:49% 0 0;animation-name:policy-gate-down}
+ .fx-scene{animation:policy-caption .85s .55s both}
+ .fx-lustre{animation:policy-gloss 6.5s 1s infinite}
+ [data-edition=LeadProtectors] .cover-slide:not([hidden]) img{animation:policy-drive 6.5s ease-out both}
+ [data-edition=Shinso_Gakuen] .site-nav a:hover{filter:drop-shadow(0 0 10px #32ff7477)}
+ @keyframes policy-spark{0%{opacity:0;translate:0 34px;scale:.2}35%{opacity:.95;scale:1.15}72%{opacity:.38}100%{opacity:0;translate:18px -60px;scale:.5}}
+ @keyframes policy-orbit{to{rotate:360deg}}
+ @keyframes policy-mist{to{filter:brightness(1.5);opacity:.55}}
+ @keyframes policy-drop{to{translate:0 4px}}
+ @keyframes policy-gate{to{transform:translateY(-101%)}}
+ @keyframes policy-gate-down{to{transform:translateY(101%)}}
+ @keyframes policy-caption{from{opacity:0;translate:0 10px}}
+ @keyframes policy-gloss{0%{transform:translateX(-110%)}25%,100%{transform:translateX(110%)}}
+ @keyframes policy-drive{from{scale:1.08}to{scale:1}}
+}

@@ -16,7 +16,7 @@ type Props = {
 
 export function Hero({ content, introHtml }: Props) {
   return (
-    <section className="relative overflow-hidden rounded-[2.2rem] border border-white/[0.22] bg-[linear-gradient(145deg,rgba(8,16,32,0.82),rgba(17,27,49,0.68))] px-6 py-8 shadow-neon backdrop-blur-2xl sm:px-8 sm:py-10">
+    <section data-race-track="" className="relative overflow-hidden rounded-[2.2rem] border border-white/[0.22] bg-[linear-gradient(145deg,rgba(8,16,32,0.82),rgba(17,27,49,0.68))] px-6 py-8 shadow-neon backdrop-blur-2xl sm:px-8 sm:py-10">
       <div className="absolute inset-0 bg-aurora opacity-100" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(93,246,255,0.18),transparent_26%),radial-gradient(circle_at_86%_16%,rgba(255,93,203,0.2),transparent_24%),radial-gradient(circle_at_54%_84%,rgba(185,255,102,0.12),transparent_20%)]" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/[0.95] to-transparent" />
