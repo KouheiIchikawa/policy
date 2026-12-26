@@ -14,32 +14,40 @@ function Stores({content:{store:s},locale}:Props){
  </div>
 }
 
+const cast:Record<string,string[]>={morning:['guide','host'],gallop:['coach'],gate:['racegirl']}
+function Scene({id,label}:{id:string;label:string}){
+ return <span className={'scene scene-'+id} role="img" aria-label={label}>
+  <img src={art(id)} alt="" loading="lazy"/>
+  {cast[id]?.map(actor=><img className={'player '+actor} key={actor} src={art(actor)} alt="" loading="lazy"/>)}
+ </span>
+}
+
 function Album({ja}:{ja:boolean}){
  const pages=ja?[
- ['partners','牧場のふたり','牧場の仕事を支える秘書と、レースの舞台で出会うアンドロイドガール。'],
- ['naming','愛馬に名前を','投資額を決めて、最初の一頭に名前をつけよう。ここから二人三脚のスタート！'],
- ['training','秘書と調教へ','馬の体力と調子をチェック。今日はプールで鍛える？ それとも併せ馬でひと勝負？'],
- ['races','アンドロイドガールと出走準備','出走するレースを選んだら、いよいよ本番。蹄の音に耳を澄ませて、ゴールまで見届けよう。'],
- ['building','もっと大きな牧場へ','賞金の使い道は、ショップでの買い物？ それとも施設の増強？ 次の一手はオーナー次第。'],
- ['sunset','思い出は記録室に','一緒に走ってきた日々を記録室で振り返ろう。積み上げた勝利も賞金も、あなたの牧場の歴史になる。']
+ ['morning','牧場のふたり','牧場の仕事を支える秘書と、レースの舞台で出会うアンドロイドガール。'],
+ ['hello','愛馬に名前を','投資額を決めて、最初の一頭に名前をつけよう。ここから二人三脚のスタート！'],
+ ['gallop','秘書と調教へ','馬の体力と調子をチェック。今日はプールで鍛える？ それとも併せ馬でひと勝負？'],
+ ['gate','アンドロイドガールと出走準備','出走するレースを選んだら、いよいよ本番。蹄の音に耳を澄ませて、ゴールまで見届けよう。'],
+ ['works','レースのあとは温泉へ','温泉を用意すると、翌月の回復量がアップ。プールを買えば、体力の消費を抑えた調教も選べるよ。'],
+ ['dusk','思い出は記録室に','一緒に走ってきた日々を記録室で振り返ろう。積み上げた勝利も賞金も、あなたの牧場の歴史になる。']
  ]:[
- ['partners','Your ranch team','Meet the secretary who helps run the ranch and the android girl you’ll see on race day.'],
- ['naming','A name to remember','Choose how much to invest and give your first horse a name. Your journey starts here.'],
- ['training','Training day','Check stamina and condition with your secretary. A swim today, or a run alongside a training partner?'],
- ['races','Off to the races','Join the android girl to pick a race. Listen for the hoofbeats and cheer your horse all the way home.'],
- ['building','A growing ranch','Spend the winnings on equipment or upgrade the facilities. It’s your call.'],
- ['sunset','The record room','Look back on a career together. Every win and every prize becomes part of your ranch’s history.']
+ ['morning','Your ranch team','Meet the secretary who helps run the ranch and the android girl you’ll see on race day.'],
+ ['hello','A name to remember','Choose how much to invest and give your first horse a name. Your journey starts here.'],
+ ['gallop','Training day','Check stamina and condition with your secretary. A swim today, or a run alongside a training partner?'],
+ ['gate','Off to the races','Join the android girl to pick a race. Listen for the hoofbeats and cheer your horse all the way home.'],
+ ['works','A post-race soak','A hot spring boosts recovery next month. Add a pool to unlock training that takes less stamina.'],
+ ['dusk','The record room','Look back on a career together. Every win and every prize becomes part of your ranch’s history.']
  ]
  const [index,show]=useState(0)
  const [key,title,body]=pages[index]
  return <section id="album" className="album">
   <div className="album-inner">
-   <figure key={key}><img src={art(key)} alt={title} loading="lazy"/></figure>
+   <figure key={key}><Scene id={key} label={title}/></figure>
    <div className="album-text">
     <small>RANCH ALBUM</small>
     <h2>{ja?'牧場の一日':'Life on the ranch'}</h2>
     <div aria-live="polite"><h3>{title}</h3><p>{body}</p></div>
-    <div className="snapshots">{pages.map(([id,label],i)=><button key={id} aria-pressed={i===index} onClick={()=>show(i)}><img loading="lazy" src={art(id)} alt={label}/></button>)}</div>
+    <div className="snapshots">{pages.map(([id,label],i)=><button key={id} aria-pressed={i===index} onClick={()=>show(i)}><Scene id={id} label={label}/></button>)}</div>
     <div className="turn"><button aria-label={ja?'前の場面':'Previous scene'} onClick={()=>show((index+5)%6)}>←</button><b>0{index+1} / 06</b><button aria-label={ja?'次の場面':'Next scene'} onClick={()=>show((index+1)%6)}>→</button></div>
    </div>
   </div>
@@ -59,7 +67,7 @@ export function Ranch(props:Props){
     <img className="land" src={art('pasture')} alt="" fetchPriority="high"/>
     <div className="field-inner">
      <div className="welcome">
-      <p>{ja?'競走馬育成 × 牧場経営ゲーム':'Raise racehorses • Run a ranch'}</p>
+      <p>{ja?'競走馬育成 × レース':'Raise a horse • Race to win'}</p>
       <h1 aria-label={t.hero.title}><span>{ja?'ターフオブ':'Turf of'}</span><span>{ja?'エンジェル':'Angel'}</span></h1>
       <strong>{ja?'この子と、どこまでも。':'One horse. Endless possibilities.'}</strong>
       <Stores {...props}/>
@@ -72,12 +80,12 @@ export function Ranch(props:Props){
     <small>HOW TO PLAY</small>
     <h2>{ja?'さあ、今日はどうする？':'What’s the plan today?'}</h2>
     <div className="duo">
-     <article><img src={art('angel')} alt={ja?'天使':'Angel'} loading="lazy"/><div><h3>{ja?'じっくり育てる':'Take it slow'}</h3><p>{ja?'疲れている日は、ひと休み。体力を残しながら調教を重ねて、愛馬の力を引き出そう。':'Give tired horses a break. Balance training with recovery to bring out their best.'}</p></div></article>
-     <article><img src={art('devil')} alt={ja?'悪魔':'Devil'} loading="lazy"/><div><h3>{ja?'勝負に出る':'Go for glory'}</h3><p>{ja?'調子がいい日は、賞金を狙ってレースへ。装備を整えて、自己ベストに挑もう！':'Feeling strong? Gear up, enter a race and chase a new personal best!'}</p></div></article>
+     <article><img src={art('grace')} alt={ja?'天使':'Angel'} loading="lazy"/><div><h3>{ja?'じっくり育てる':'Take it slow'}</h3><p>{ja?'疲れている日は、ひと休み。体力を残しながら調教を重ねて、愛馬の力を引き出そう。':'Give tired horses a break. Balance training with recovery to bring out their best.'}</p></div></article>
+     <article><img src={art('imp')} alt={ja?'悪魔':'Devil'} loading="lazy"/><div><h3>{ja?'勝負に出る':'Go for glory'}</h3><p>{ja?'調子がいい日は、賞金を狙ってレースへ。装備を整えて、自己ベストに挑もう！':'Feeling strong? Gear up, enter a race and chase a new personal best!'}</p></div></article>
     </div>
     <div className="notebook">{t.sections.slice(2,4).map(s=><details key={s.title}><summary>{s.title}</summary><p>{s.html}</p></details>)}</div>
    </section>
-   <section id="download" className="get"><small>DOWNLOAD</small><h2>{ja?'あなたの牧場を始めよう！':'Start your ranch!'}</h2>
+   <section id="download" className="get"><small>DOWNLOAD</small><h2>{ja?'最初の一頭を育てよう！':'Raise your first horse!'}</h2>
     <Stores {...props}/><p>{ja?'買い切り・広告なし・アプリ内課金なし':'One purchase. No ads or in-app purchases.'}</p>
     <p>{ja?'日本語・英語対応 ／ セーブデータは端末に保存':'Japanese and English • Progress saved on your device'}</p>
    </section>

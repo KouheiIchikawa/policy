@@ -5,7 +5,7 @@ function PageContent() {
       <img className="icon" src="../images/ic_launcher_foreground.png" width="92" height="92" alt="" />
       <h1>Turf of Angel</h1>
       <p className="lead">
-        Raise racehorses, plan race entries, and build a ranch in a horse racing management game.
+        Raise a racehorse, plan its training and choose when to race.
       </p>
       <p>
         Train each horse, manage its condition, and choose equipment before race day. Visit the shop and expand

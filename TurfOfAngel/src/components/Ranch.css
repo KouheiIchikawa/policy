@@ -25,7 +25,13 @@
 .album{background:radial-gradient(#f9dfa85c 1.6px,transparent 2px) 0 0/20px 20px,#fff9e9;border-top:7px solid white}
 .album-inner,.duo{max-width:1050px;margin:auto;display:grid;align-items:center;gap:7%;grid-template-columns:40% 53%}
 .album figure{background:white;padding:12px 12px 35px;box-shadow:0 12px 25px #74491424;transform:rotate(-4deg);width:90%;justify-self:center;border-radius:8px}
-.album figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 32%;border-radius:4px}
+.scene{position:relative;display:block;isolation:isolate;overflow:hidden;aspect-ratio:4/5;border-radius:4px}
+.scene>img:first-child{width:100%;height:100%;object-fit:cover}
+.scene .player{position:absolute;bottom:0;filter:drop-shadow(0 3px 5px #40230030)}
+.scene .guide{left:-17%;width:86%}
+.scene .host{right:-15%;width:82%}
+.scene .coach{left:-8%;width:53%}
+.scene .racegirl{right:-7%;width:101%}
 .summer small{font:900 13px system-ui;letter-spacing:.22em;color:#ac4c20}
 .summer h2{font-weight:1000;font-size:clamp(27px,3.6vw,50px);letter-spacing:-.04em;line-height:1.3;margin:9px 0 28px}
 .summer h3{font-size:clamp(19px,2vw,26px);font-weight:900;margin-bottom:10px;line-height:1.4}
@@ -34,7 +40,7 @@
 .album-text [aria-live]{min-height:148px}
 .snapshots{gap:8px;margin-top:20px}
 .snapshots button{flex:1;min-width:0;border-radius:17px;border:3px solid white;box-shadow:0 3px 6px #72411030;overflow:hidden;transition:transform .2s}
-.snapshots img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 28%}
+.snapshots .scene{aspect-ratio:1}
 .snapshots button[aria-pressed=true]{border-color:var(--pink);transform:translateY(-7px)}
 .turn{gap:20px;margin-top:18px}
 .turn button{width:46px;height:46px;border-radius:50%;background:#087965;color:white;font-size:22px;box-shadow:0 3px #06524c}
@@ -61,7 +67,7 @@
 @media(prefers-reduced-motion:no-preference){
  .foal{animation:canter 3s ease-in-out infinite}
  @keyframes canter{50%{transform:translateY(-12px) rotate(2deg)}}
- .album figure img{animation:develop .4s ease-out}
+ .album figure .scene{animation:develop .4s ease-out}
  @keyframes develop{from{opacity:.4;transform:scale(.97)}}
 }
 @media(max-width:1000px){
