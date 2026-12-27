@@ -121,19 +121,36 @@ function Blossom({target}){
  return <div className="fx-lustre" aria-hidden="true"/>
 }
 
-function Winter(){
+function Winter({target}){
+ const snow=useRef(null)
  useEffect(()=>{
   if(reduced.matches)return
   const ctx=gsap.context(()=>{
-   gsap.from('.cast img',{yPercent:38,rotation:i=>i%2?8:-8,stagger:.09,duration:.85,ease:'back.out(1.6)',clearProps:'transform'})
-   gsap.from('.pitch h1 span img',{scale:.7,stagger:.045,duration:.55,ease:'back.out(3)',clearProps:'transform'})
-  })
-  return ()=>ctx.revert()
- },[])
- return null
+   const bg=target.querySelector('.hero-bg'), cast=target.querySelector('.hero-foreground')
+   const glyphs=[...target.querySelectorAll('.logo-glyph')]
+   gsap.fromTo(cast,{opacity:0,y:32,scale:.97},{opacity:1,y:0,scale:1,duration:1.35,ease:'power3.out'})
+   gsap.to(bg,{scale:1.045,xPercent:-.9,duration:11,repeat:-1,yoyo:true,ease:'sine.inOut'})
+   gsap.to(cast,{y:-4,duration:3,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1.4})
+   gsap.from(target.querySelector('.hero-copy'),{opacity:0,y:18,duration:.95,ease:'power2.out',delay:.2,clearProps:'opacity,transform'})
+   glyphs.forEach((el,i)=>{
+    const scarf=el.classList.contains('logo-scarf-text')
+    gsap.from(el,{opacity:0,scale:.7,y:9,rotation:i%2?-7:7,duration:.62,delay:.22+i*.055,ease:'back.out(1.7)',clearProps:'opacity'})
+    gsap.to(el,scarf?{scaleX:1.045,scaleY:1.11,duration:.9+i%3*.1,repeat:-1,yoyo:true,delay:1.4+i*.16,ease:'sine.inOut'}:{rotation:i%2?-5:5,scale:1.025,duration:1.5+i%4*.24,repeat:-1,yoyo:true,delay:1.18+i*.18,ease:'sine.inOut'})
+   })
+   const flakes=[...snow.current.querySelectorAll('.winter-flake')]
+   flakes.forEach((el,i)=>gsap.fromTo(el,{yPercent:-80,y:-40,rotation:i*31,opacity:0},{y:Math.max(target.clientHeight,600)+80,x:80+i%4*20,rotation:i*31+150,opacity:.65,repeat:-1,ease:'none',duration:8+i%5*1.2,delay:-i*.9}))
+   snow.current.querySelectorAll('.winter-glint').forEach((el,i)=>gsap.to(el,{opacity:.85,scale:1.4,duration:.8,repeat:-1,yoyo:true,delay:.9+i*.9,repeatDelay:2+i*.4,ease:'sine.inOut'}))
+  },target)
+  const mq=matchMedia('(prefers-reduced-motion: reduce)')
+  const pause=()=>{for(const t of ctx.getTweens())document.hidden||mq.matches?t.pause():t.resume()}
+  document.addEventListener('visibilitychange',pause);mq.addEventListener('change',pause)
+  return ()=>{document.removeEventListener('visibilitychange',pause);mq.removeEventListener('change',pause);ctx.revert()}
+ },[target])
+ return <div ref={snow} className="mofu-snow" aria-hidden="true">{Array.from({length:14},(_,i)=><img key={'flake'+i} className="winter-flake" src="/policy/Mofumofu/assets/icon-snow.webp" alt="" style={{left:((i*29+2)%96)+'%',width:(10+(i*7%15))+'px'}}/>)}{Array.from({length:5},(_,i)=><img key={'glint'+i} className="winter-glint" src="/policy/Mofumofu/assets/official-glint.webp" alt="" style={{left:(38+i*13)+'%',top:(18+(i*19)%64)+'%',width:(17+i%3*6)+'px'}}/>)}</div>
 }
+
 const scenes={
- Mofumofu:['.winter',Winter],
+ Mofumofu:['.mofumofu .hero',Winter],
  Shinso_Gakuen:['.key-visual,.content-visual,.book-hero,.app-hero,.guide-hero',School],
  gin_no_tsubasa:['.hero-stage',Wings],
  LeadProtectors:['.cover-frame',Ride],
@@ -144,7 +161,7 @@ const scenes={
 }
 
 const cues={
- Mofumofu:['.people article,.screen,.duel,.policy h2',{scale:.9,y:25}],
+ Mofumofu:['.cast-card,.rules-visual,.rule-card,.mode-grid article,.character-faq,.policy h2',{scale:.97,y:24}],
  Shinso_Gakuen:['.site-nav a,.character-card,.book-card',{y:15,filter:'blur(4px)'}],
  gin_no_tsubasa:['.hero-stage .angel-left,.hero-stage .angel-right,.card-mascot',{scale:.76,y:24}],
  LeadProtectors:['.game-logo,.world-chapters article,.guide-main article',{x:-28,skewX:-5}],

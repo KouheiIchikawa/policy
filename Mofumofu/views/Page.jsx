@@ -1,4 +1,5 @@
 import Policy from './Policy.jsx'
+import titleLayout from './brand-logo-layout.json'
 
 const cast = [
  {key:'megu',jp:'中路メグ',en:'Megu Nakaji',desc:'明るく素直で、楽しいことが大好き。',descEn:'Bright, sincere and always ready for a little fun.'},
@@ -8,6 +9,14 @@ const cast = [
 ]
 const illustration=(en,name)=>`${en?'../':''}assets/${name}.webp`
 const common=(en,name)=>`${en?'../../':'../'}common/${name}`
+
+function Wordmark({en,title}){
+ const pieces=[['scarf',10,16,700,162],['ornament_l',28,37,117,112],['ornament_r',575,37,117,112],...(en?[['en',44,38,632,128]]:[['ja_first',143,11,434,67],['ja_second',74,69,572,96],['en',225,160,270,27]])]
+ const bounds=(x,y,w,h)=>({left:`${x/720*100}%`,top:`${y/205*100}%`,width:`${w/720*100}%`,height:`${h/205*100}%`})
+ return <span className="official-wordmark layered-wordmark" role="img" aria-label={title}>{pieces.map(([name,x,y,w,h])=>titleLayout[name]?<span className="logo-row" key={name} style={bounds(x,y,w,h)}>{titleLayout[name].layers.map(({key,rect:[a,b,c,d]})=><img className={`logo-glyph ${name==='ja_second'?'logo-scarf-text':'logo-fluffy-text'}`} key={key} src={illustration(en,'official-'+key)} alt="" style={{left:`${a/titleLayout[name].size[0]*100}%`,top:`${b/titleLayout[name].size[1]*100}%`,width:`${c/titleLayout[name].size[0]*100}%`,height:`${d/titleLayout[name].size[1]*100}%`}}/>)}</span>:<img className={'logo-ornament logo-'+name} key={name} src={illustration(en,'official-'+name)} alt="" style={bounds(x,y,w,h)}/>)}</span>
+}
+function NavIcon({en,name}){return <img className="nav-icon" src={illustration(en,'icon-'+name)} alt="" width="48" height="48"/>}
+function ChatFaq({en,asker,answerer,question,answer,first=false}){const person=k=>cast.find(r=>r.key===k);return <details className="character-faq" open={first||undefined}><summary><span className="faq-avatar"><img src={illustration(en,`cast-${asker}`)} alt="" width="66" height="66"/></span><span className="faq-speaking"><b>{en?person(asker).en:person(asker).jp}</b><span>{question}</span></span><span className="faq-expand" aria-hidden="true"/></summary><div className="faq-answer"><span className="faq-avatar"><img src={illustration(en,`cast-${answerer}`)} alt="" width="66" height="66"/></span><div className="faq-speaking"><b>{en?person(answerer).en:person(answerer).jp}</b><p>{answer}</p></div></div></details>}
 function SectionTitle({number,kicker,title,sub}){return <div className="section-heading"><span className="chapter-number">{number}</span><div><p className="eyebrow">{kicker}</p><h2>{title}</h2>{sub&&<p className="section-subtitle">{sub}</p>}</div></div>}
 function Board({en}){
  const path=new Set(['6,4','5,4','5,3','4,3','3,3','2,3','1,3','0,3'])
@@ -20,7 +29,7 @@ function Board({en}){
    <div className="board-wall wall-one"/><div className="board-wall wall-two"/>
   </div>
   <div className="board-head"><span className="board-player"><i className="puck player-orange"/>{t('あなた','You')}</span><span>↓ {t('相手のゴール','Rival’s goal')}</span></div>
-  <figcaption>{t('ルール説明用の新規イラスト図。製品画面ではありません。','An illustrative rules diagram, not an in-game screenshot.')}</figcaption>
+  <figcaption>{t('ルール説明用の新規説明図。製品画面ではありません。','An illustrative rules diagram, not an in-game screenshot.')}</figcaption>
  </figure>
 }
 function RuleCard({n,title,children}){return <div className="rule-card"><span>{n}</span><div><h3>{title}</h3><p>{children}</p></div></div>}
@@ -39,16 +48,16 @@ export default function Page({en=false,privacy=false}){
   </header>
   {privacy?<Policy en={en}/>:<main id="main">
    <section className="hero" aria-labelledby="hero-title">
-    <img className="hero-art" src={illustration(en,'winter-keyvisual')} alt={t('冬の街を歩く中路メグ、白井来海、秋本信夫、天導アキラ','Megu, Kurumi, Nobuo and Akira in a snowy town')} width="1672" height="941" fetchPriority="high"/>
+    <div className="hero-visual"><img className="hero-bg" src={illustration(en,'hero-scene')} alt="" width="1672" height="941" fetchPriority="high"/><img className="hero-foreground" src={illustration(en,'hero-cast')} alt={t('冬の街を歩く中路メグ、白井来海、秋本信夫、天導アキラ','Megu, Kurumi, Nobuo and Akira in a snowy town')} width="1570" height="1001" fetchPriority="high"/></div>
     <div className="hero-copy"><p className="hero-kicker"><i/> {t('冬休みの日常コメディ × 頭脳ボードゲーム','Winter comedy × strategy board game')}</p>
-     <h1 id="hero-title"><span>{school}</span><img className="official-wordmark" src={illustration(en,en?'game-logo-en':'game-logo-ja')} alt={title}/></h1>
+     <h1 id="hero-title"><span>{school}</span><Wordmark en={en} title={title}/></h1>
      <p className="hero-tagline">{t('いつもの冬が、','An ordinary winter.')}<br/>{t('ちょっと大騒ぎ。','An extraordinary adventure.')}</p>
      <p className="hero-desc">{t('冬の日常コメディと、ひらめきが勝負を変える1対1の頭脳戦。','A winter comedy and one-on-one tactics where a clever move can turn the tide.')}</p>
-     <div className="hero-actions"><a className="button button-primary" href="#story">{t('キャラクター','Meet the characters')} <span>↗</span></a><a className="button button-secondary" href="#how">{t('遊び方','How to play')} <span>↓</span></a></div>
+     <div className="hero-actions"><a className="button button-primary" href="#story"><NavIcon en={en} name="book"/>{t('キャラクター','Meet the characters')}</a><a className="button button-secondary" href="#how"><NavIcon en={en} name="board"/>{t('遊び方','How to play')}</a></div>
      <p className="release-status"><i/> {t('Android版　配信準備中','Android version · In development')}</p>
     </div>
    </section>
-   <div className="summary-strip" aria-label={t('ゲームの特徴','Game highlights')}><div><strong>10</strong><span>{t('壁／1人','Walls / player')}</span></div><div><strong>1v1</strong><span>{t('頭脳戦','Strategy duels')}</span></div><div><strong>9×9</strong><span>{t('一対一の盤面','One-on-one board')}</span></div><div><strong>3</strong><span>{t('つのモード','Game modes')}</span></div></div>
+   <div className="summary-strip" aria-label={t('ゲームの特徴','Game highlights')}><div><strong>10</strong><span>{t('壁／1人','Walls / player')}</span></div><div><strong>30s</strong><span>{t('1手の制限','Per turn')}</span></div><div><strong>9×9</strong><span>{t('一対一の盤面','One-on-one board')}</span></div><div><strong>3</strong><span>{t('つのモード','Game modes')}</span></div></div>
    <section className="intro page-section" id="prologue">
     <div className="intro-art"><img src={illustration(en,'legend')} alt={t('天界で風に舞うマフラーと、ふわふわの神・乱暴の神','The magical scarf, the Fluffy God and the Rampaging God in the heavens')} width="1672" height="941" loading="lazy"/><span className="picture-label">{t('天界の昔話','A tale from the heavens')}</span></div>
     <div className="intro-text"><p className="eyebrow">PROLOGUE</p><h2>{t('むかし、むかし。','Once upon a time…')}<br/>{t('一本のマフラーが、','A single scarf')}<br/>{t('冬の街へ。','changed a winter.')}</h2>
@@ -62,23 +71,24 @@ export default function Page({en=false,privacy=false}){
     </article>)}</div>
    </section>
    <section id="how" className="rules-section"><div className="page-section"><SectionTitle number="02" kicker="HOW TO PLAY" title={t('一歩進むか、道を変えるか。','Take a step, or change the path.')} sub={t('シンプルなルールの中に、奥深い読み合い。ゴールへの最短距離が、最善とは限らない。','Simple rules, deep tactics. The shortest path to the goal is not always the best move.')}/>
-    <div className="rules-layout"><Board en={en}/><div className="rule-list"><div className="rule-stats"><span><b>9×9</b>{t('盤面','Board')}</span><span><b>10</b>{t('壁／1人','Walls / player')}</span><span><b>30s</b>{t('1手の制限','Per turn')}</span></div>
+    <div className="rules-visual"><img src={illustration(en,'feature-rules')} alt={t('ボードゲームを楽しむ二人のイメージイラスト','Illustration of two characters enjoying a board game')} width="836" height="319" loading="lazy"/><div className="rules-visual-caption"><img src={illustration(en,'icon-board')} alt="" width="65" height="65"/><div><h3>{t('勝ち筋は、一つじゃない。','There is more than one way to win.')}</h3><p>{t('相手の次の動きを予想して、自分の道をつくろう。','Anticipate your rival’s next move and create your own path.')}</p></div></div></div><div className="rules-layout"><Board en={en}/><div className="rule-list"><div className="rule-stats"><span><b>9×9</b>{t('盤面','Board')}</span><span><b>10</b>{t('壁／1人','Walls / player')}</span><span><b>30s</b>{t('1手の制限','Per turn')}</span></div>
      <RuleCard n="1" title={t('向こう側へたどり着こう','Reach the opposite side')}>{t('自分の駒を向こう側の一番奥の列へ。先に到達した方が勝ちです。','Guide your piece to the farthest row. The first player to reach it wins.')}</RuleCard>
      <RuleCard n="2" title={t('移動か、壁を置くか','Move or place a wall')}>{t('自分の番にできるのは、駒を縦・横に1マス進めるか、壁を1枚置くかのどちらか。壁は1人10枚。相手だけでなく自分の道もふさぐので、置く場所が重要です。','On your turn, either move one square horizontally or vertically, or place one wall. Each player has ten walls. A wall affects your own path as well as your rival’s.')}</RuleCard>
      <RuleCard n="3" title={t('接近したら、飛び越える','Jump over your opponent')}>{t('相手の駒が隣にいて、その先に壁がなければ飛び越えられます。後ろを壁や盤の端にふさがれていれば、合法な斜めの位置へ回り込めます。','Jump over an adjacent opponent when the space beyond is open. If a wall or the board edge blocks a straight jump, you may go diagonally around them where legal.')}</RuleCard>
      <RuleCard n="4" title={t('道は残す。時間内に決める。','Keep a route open, decide in time')}>{t('壁を重ねたり交差させたり、どちらかのゴールまでの道を完全にふさいだりすることはできません。1手30秒、時間切れはパスになります。','Walls cannot overlap, cross or close off every route to either goal. Each turn lasts 30 seconds; when time runs out, the turn passes.')}</RuleCard>
-    </div></div><div className="skill-note"><span className="skill-icon">✦</span><div><h3>{t('キャラクターならではの固有技','Character-specific abilities')}</h3><p>{t('ストーリーの対戦では、駒の移動や壁の扱いを変える固有技も登場。基本ルールと組み合わせて、ここぞという場面で使いこなそう。','Story battles introduce unique abilities that alter movement or wall tactics. Combine them with the basic rules and choose your moment wisely.')}</p></div></div>
+    </div></div><div className="skill-note"><img className="skill-icon" src={illustration(en,'icon-study')} alt="" width="58" height="58"/><div><h3>{t('キャラクターならではの固有技','Character-specific abilities')}</h3><p>{t('ストーリーの対戦では、駒の移動や壁の扱いを変える固有技も登場。基本ルールと組み合わせて、ここぞという場面で使いこなそう。','Story battles introduce unique abilities that alter movement or wall tactics. Combine them with the basic rules and choose your moment wisely.')}</p></div></div>
    </div></section>
    <section id="modes" className="page-section modes-section"><SectionTitle number="03" kicker="GAME MODES" title={t('気分に合わせて、楽しみ方を。','Three ways to enjoy the game.')} sub={t('物語を楽しむ。誰かと読み合う。時間を忘れて考える。','Follow the story, challenge someone, or take time to think.')}/>
     <div className="mode-grid">
-     <article><div className="mode-emblem mode-book" aria-hidden="true"><span>✦</span></div><p className="mode-number">MODE 01</p><h3>{t('ストーリー','Story')}</h3><p>{t('キャラクターたちの会話アニメーションと頭脳戦を楽しむモード。物語はゲームを進めるにつれて広がります。対戦に負けても再挑戦できます。','Enjoy animated dialogue and strategic battles. The story unfolds as you play, and you may retry after a loss.')}</p><span className="mode-chip">{t('CPU対戦・ノベル','Story scenes · CPU battles')}</span></article>
-     <article><div className="mode-emblem mode-versus" aria-hidden="true"><span>VS</span></div><p className="mode-number">MODE 02</p><h3>{t('オンライン対戦','Online battle')}</h3><p>{t('離れたプレイヤーとのインターネット対戦、同じWi-FiでのLAN対戦に対応。マッチングで相手が見つからない場合はCPUとの対戦に切り替えられます。','Play over the internet or use LAN to challenge someone on the same Wi-Fi network. If a matching player cannot be found, you can switch to a CPU opponent.')}</p><span className="mode-chip">{t('インターネット・LAN','Internet · LAN')}</span></article>
-     <article><div className="mode-emblem mode-study" aria-hidden="true"><span>↶</span></div><p className="mode-number">MODE 03</p><h3>{t('研究モード','Study mode')}</h3><p>{t('対局記録を振り返り、最初の手から一手ずつ進めたり、任意の局面に戻ったり。別の手を試しながら自分の戦い方を研究できます。時間制限を気にせず考えられます。','Revisit a match, step forward one move at a time, return to a past position and explore different choices. Think at your own pace without a turn timer.')}</p><span className="mode-chip">{t('対局記録・手順の見直し','Match history · Move review')}</span></article>
+     <article><div className="mode-picture"><img className="mode-art" src={illustration(en,'feature-story')} alt={t('冬の物語をイメージした絵本','A winter storybook')} width="720" height="540" loading="lazy"/><img className="mode-raster" src={illustration(en,'official-menu_story')} alt="" width="85" height="85"/></div><p className="mode-number">MODE 01</p><h3>{t('ストーリー','Story')}</h3><p>{t('キャラクターたちの会話アニメーションと頭脳戦を楽しむモード。物語はゲームを進めるにつれて広がります。対戦に負けても再挑戦できます。','Enjoy animated dialogue and strategic battles. The story unfolds as you play, and you may retry after a loss.')}</p><span className="mode-chip">{t('CPU対戦・ノベル','Story scenes · CPU battles')}</span></article>
+     <article><div className="mode-picture"><img className="mode-art" src={illustration(en,'feature-online')} alt={t('離れた場所で対戦を楽しむイメージ','Friends playing from different locations')} width="720" height="540" loading="lazy"/><img className="mode-raster" src={illustration(en,'official-menu_online')} alt="" width="85" height="85"/></div><p className="mode-number">MODE 02</p><h3>{t('オンライン対戦','Online battle')}</h3><p>{t('離れたプレイヤーとのインターネット対戦、同じWi-FiでのLAN対戦に対応。マッチングで相手が見つからない場合はCPUとの対戦に切り替えられます。','Play over the internet or use LAN to challenge someone on the same Wi-Fi network. If a matching player cannot be found, you can switch to a CPU opponent.')}</p><span className="mode-chip">{t('インターネット・LAN','Internet · LAN')}</span></article>
+     <article><div className="mode-picture"><img className="mode-art" src={illustration(en,'feature-study')} alt={t('じっくりと盤面を考えるイメージ','Studying a board position')} width="720" height="540" loading="lazy"/><img className="mode-raster" src={illustration(en,'official-menu_study')} alt="" width="85" height="85"/></div><p className="mode-number">MODE 03</p><h3>{t('研究モード','Study mode')}</h3><p>{t('対局記録を振り返り、最初の手から一手ずつ進めたり、任意の局面に戻ったり。別の手を試しながら自分の戦い方を研究できます。時間制限を気にせず考えられます。','Revisit a match, step forward one move at a time, return to a past position and explore different choices. Think at your own pace without a turn timer.')}</p><span className="mode-chip">{t('対局記録・手順の見直し','Match history · Move review')}</span></article>
     </div>
-    <div className="faq"><h3>{t('よくある質問','Frequently asked questions')}</h3>
-     <details><summary>{t('シンソウ学園本編を知らなくても遊べますか？','Do I need to know the main series?')}</summary><p>{t('はい。独立した番外編なので、物語も対戦ルールも本作から楽しめます。','No. This is a standalone adventure, with its own story and battle rules.')}</p></details>
-     <details><summary>{t('ボードゲームが初めてでも大丈夫？','Is it suitable for board game beginners?')}</summary><p>{t('ゲーム内の「遊び方」で移動、壁、飛び越えを学べます。初めてでも楽しめます。','The in-game tutorial explains movement, walls and jumping, so newcomers can get started.')}</p></details>
-     <details><summary>{t('いつダウンロードできますか？','When can I download the game?')}</summary><p>{t('Android版は現在配信準備中です。配信の際はこのサイトと公式Xでお知らせします。','The Android version is in development. Release information will be announced here and on our official X account.')}</p></details>
+    <div className="faq"><p className="eyebrow">CHARACTER TALK</p><h3>{t('みんなでゲームのこと、聞いてみよう。','Let’s talk about the game.')}</h3><p className="faq-lead">{t('キャラクターたちがゲームの疑問を解説します。','The cast answers your questions about the game.')}</p>
+     <ChatFaq en={en} asker="megu" answerer="akira" first question={t('ボードゲーム、初めてでも大丈夫かな？','Can I play if I’ve never played a board game?')} answer={t('もちろん。ゲーム内の遊び方で、駒の移動と壁の置き方を覚えよう。あとは一手ずつ考えれば大丈夫だよ。','Of course. Start with the in-game tutorial to learn moves and walls, then take one turn at a time.')}/>
+     <ChatFaq en={en} asker="nobuo" answerer="kurumi" question={t('離れた友達とも遊べるん？','Can I play with a friend who is far away?')} answer={t('うん。インターネット対戦や、同じWi-FiでのLAN対戦ができるよ。','Yes. You can play over the internet or on the same Wi-Fi network using LAN play.')}/>
+     <ChatFaq en={en} asker="kurumi" answerer="akira" question={t('さっきの一手、もう一度試してみたいな。','Can I go back and try that move again?')} answer={t('研究モードなら対局記録を戻って、別の手を試すことができるよ。','In Study mode, revisit a recorded position and explore another move.')}/>
+     <ChatFaq en={en} asker="megu" answerer="nobuo" question={t('いつ遊べるようになるの？','When can we play?')} answer={t('Android版は配信準備中やで。最新情報は公式Xでお知らせするな。','The Android version is being prepared. Check the official X account for updates.')}/>
     </div>
    </section>
    <section className="closing"><div className="page-section closing-inner"><img src={illustration(en,'brand-mark')} alt="" width="96" height="96" loading="lazy"/><div><p className="eyebrow">SHINSO GAKUEN</p><h2>{t('この冬、ひとつ先の一手へ。','Make your next move this winter.')}</h2><p>{t('冬の物語と読み合いの楽しさを、まもなく。','A winter adventure and a game of clever choices, coming soon.')}</p></div><a className="button button-primary" href="https://x.com/sio_sio_bull">{t('公式Xで最新情報','Follow official X')} ↗</a></div></section>
