@@ -185,7 +185,13 @@ export function ArtDirection({site}){
    const actors=entries.filter(entry=>entry.isIntersecting).map(entry=>entry.target)
    actors.forEach(el=>reveal.unobserve(el))
    if(!actors.length||reduced.matches)return
-   effects.add(()=>gsap.from(actors,{...from,opacity:.25,duration:.85,stagger:.075,ease:'power3.out',clearProps:'transform,opacity,filter'}))
+   effects.add(()=>{
+    gsap.from(actors,{...from,opacity:.25,duration:.85,stagger:.075,ease:'power3.out',clearProps:'transform,opacity,filter'})
+    if(site==='Mofumofu')actors.filter(el=>el.classList.contains('cast-card')).forEach((el,i)=>{
+     gsap.from(el.querySelector('.cast-image img'),{scale:1.12,y:8,duration:.95,delay:.08+i*.08,ease:'power2.out',clearProps:'transform'})
+     gsap.from(el.querySelector('.cast-role'),{opacity:0,scale:.72,duration:.56,delay:.30+i*.06,ease:'back.out(1.8)',clearProps:'opacity,transform'})
+    })
+   })
   })
   function sync(){
    language(!document.documentElement.lang.startsWith('en'))

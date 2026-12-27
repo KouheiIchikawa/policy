@@ -2,10 +2,10 @@ import Policy from './Policy.jsx'
 import titleLayout from './brand-logo-layout.json'
 
 const cast = [
+ {key:'akira',jp:'天導アキラ',en:'Akira Tendo',desc:'まじめで素直。自分なりに考えるタイプ。',descEn:'Earnest, sincere and quietly thoughtful.',lead:true},
  {key:'megu',jp:'中路メグ',en:'Megu Nakaji',desc:'明るく素直で、楽しいことが大好き。',descEn:'Bright, sincere and always ready for a little fun.'},
  {key:'kurumi',jp:'白井来海',en:'Kurumi Shirai',desc:'落ち着いた雰囲気と、自然な気配り。',descEn:'Calm, confident and thoughtful toward others.'},
- {key:'nobuo',jp:'秋本信夫',en:'Nobuo Akimoto',desc:'気さくで陽気な、みんなのムードメーカー。',descEn:'Easygoing, cheerful and full of humor.'},
- {key:'akira',jp:'天導アキラ',en:'Akira Tendo',desc:'まじめで素直。自分なりに考えるタイプ。',descEn:'Earnest, sincere and quietly thoughtful.'}
+ {key:'nobuo',jp:'秋本信夫',en:'Nobuo Akimoto',desc:'気さくで陽気な、みんなのムードメーカー。',descEn:'Easygoing, cheerful and full of humor.'}
 ]
 const illustration=(en,name)=>`${en?'../':''}assets/${name}.webp`
 const common=(en,name)=>`${en?'../../':'../'}common/${name}`
@@ -61,13 +61,13 @@ export default function Page({en=false,privacy=false}){
    <section className="intro page-section" id="prologue">
     <div className="intro-art"><img src={illustration(en,'legend')} alt={t('天界で風に舞うマフラーと、ふわふわの神・乱暴の神','The magical scarf, the Fluffy God and the Rampaging God in the heavens')} width="1672" height="941" loading="lazy"/><span className="picture-label">{t('天界の昔話','A tale from the heavens')}</span></div>
     <div className="intro-text"><p className="eyebrow">PROLOGUE</p><h2>{t('むかし、むかし。','Once upon a time…')}<br/>{t('一本のマフラーが、','A single scarf')}<br/>{t('冬の街へ。','changed a winter.')}</h2>
-     <p>{t('いつもと変わらない冬の日。天界からひとつの騒動が、静かな日常へと舞い降ります。','An ordinary winter day. A little mischief from the heavens stirs up everyday life.')}</p><p>{t('いつもの仲間と、ちょっと不思議な冬の出来事。どんな物語になるのかは、ぜひゲームの中で。','Familiar faces and unexpected winter moments. Discover what happens in the game itself.')}</p>
+     <p>{t('いつもと変わらない冬の日。天界からひとつの騒動が、静かな日常へと舞い降ります。','An ordinary winter day. A little mischief from the heavens stirs up everyday life.')}</p><p>{t('天導アキラと仲間たちを待つ、ちょっと不思議な冬。どんな物語になるのかは、ぜひゲームの中で。','An unexpected winter awaits Akira Tendo and his friends. Discover what happens in the game itself.')}</p>
      <span className="intro-note">{t('シンソウ学園の独立した番外編です。本編を知らなくても楽しめます。','A standalone Shinso Gakuen side story. No knowledge of the main series is required.')}</span></div>
    </section>
-   <section id="story" className="story-section page-section"><SectionTitle number="01" kicker="CHARACTERS" title={t('おなじみの仲間たち。','Meet the characters.')} sub={t('シンソウ学園のキャラクターたちが、冬の物語に登場。','Familiar Shinso Gakuen faces return for a winter adventure.')}/>
+   <section id="story" className="story-section page-section"><SectionTitle number="01" kicker="CHARACTERS" title={t('天導アキラと仲間たち。','Akira and his friends.')} sub={t('シンソウ学園の主人公・天導アキラと、おなじみの仲間たち。','Akira Tendo, the protagonist of Shinso Gakuen, and his familiar friends.')}/>
     <div className="story-grid cast-grid">{cast.map(r=><article className={`story-card cast-card card-${r.key}`} key={r.key}>
      <div className="story-image cast-image"><img src={illustration(en,`cast-${r.key}`)} alt={t(r.jp,r.en)} width="300" height="300" loading="lazy"/></div>
-     <div className="story-body"><h3>{t(r.jp,r.en)}</h3><p>{t(r.desc,r.descEn)}</p></div>
+     <div className="story-body"><span className={`cast-role${r.lead?" cast-role-lead":""}`}>{r.lead?t("主人公","Protagonist"):t("仲間","Friend")}</span><h3>{t(r.jp,r.en)}</h3><p>{t(r.desc,r.descEn)}</p></div>
     </article>)}</div>
    </section>
    <section id="how" className="rules-section"><div className="page-section"><SectionTitle number="02" kicker="HOW TO PLAY" title={t('一歩進むか、道を変えるか。','Take a step, or change the path.')} sub={t('シンプルなルールの中に、奥深い読み合い。ゴールへの最短距離が、最善とは限らない。','Simple rules, deep tactics. The shortest path to the goal is not always the best move.')}/>
@@ -91,8 +91,8 @@ export default function Page({en=false,privacy=false}){
      <ChatFaq en={en} asker="megu" answerer="nobuo" question={t('いつ遊べるようになるの？','When can we play?')} answer={t('Android版は配信準備中やで。最新情報は公式Xでお知らせするな。','The Android version is being prepared. Check the official X account for updates.')}/>
     </div>
    </section>
-   <section className="closing"><div className="page-section closing-inner"><img src={illustration(en,'brand-mark')} alt="" width="96" height="96" loading="lazy"/><div><p className="eyebrow">SHINSO GAKUEN</p><h2>{t('この冬、ひとつ先の一手へ。','Make your next move this winter.')}</h2><p>{t('冬の物語と読み合いの楽しさを、まもなく。','A winter adventure and a game of clever choices, coming soon.')}</p></div><a className="button button-primary" href="https://x.com/sio_sio_bull">{t('公式Xで最新情報','Follow official X')} ↗</a></div></section>
+   <section className="closing"><div className="page-section closing-inner"><img src={illustration(en,'brand-mark')} alt="" width="96" height="96" loading="lazy"/><div><p className="eyebrow">SHINSO GAKUEN</p><h2>{t('この冬、ひとつ先の一手へ。','Make your next move this winter.')}</h2><p>{t('冬の物語と読み合いの楽しさを、まもなく。','A winter adventure and a game of clever choices, coming soon.')}</p></div><a className="button button-primary x-cta" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="28" height="28"/></span>{t('公式Xで最新情報','Follow official X')}</a></div></section>
   </main>}
-  <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links"><a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a href="https://x.com/sio_sio_bull">{t('お問い合わせ','Contact')} <img src={common(en,'x-logo.svg')} alt="X" width="16" height="16"/></a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
+  <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links"><a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a className="x-contact" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="20" height="20"/></span>{t('お問い合わせ','Contact')}</a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
  </div>
 }
