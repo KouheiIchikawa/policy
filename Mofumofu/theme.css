@@ -31,3 +31,39 @@
 .footer-links .x-contact .x-logo-badge img{width:20px;height:20px}
 .x-cta:hover .x-logo-badge,.x-contact:hover .x-logo-badge{transform:scale(1.1)}
 @media(max-width:760px){.closing .x-cta .x-logo-badge{width:36px;height:36px}.closing .x-cta .x-logo-badge img{width:25px;height:25px}}
+
+/* Independent character illustrations and conversation expression art */
+.cast-card .cast-image{aspect-ratio:440/570;display:flex;align-items:flex-end;justify-content:center;padding:12px 6px 0;background:radial-gradient(ellipse at 50% 33%,#fffef9 0%,#edf4f7 66%,#dfeaf0 100%);position:relative;overflow:hidden}
+.card-megu .cast-image{background:radial-gradient(ellipse at 50% 36%,#fffcf9,#f6e7e8 76%,#ebdbe0)}
+.card-kurumi .cast-image{background:radial-gradient(ellipse at 50% 36%,#fffdfb,#ece8f4 76%,#e1d9ed)}
+.card-nobuo .cast-image{background:radial-gradient(ellipse at 50% 36%,#fffdf9,#f9e8d6 76%,#f2dccc)}
+.cast-card .cast-image img{width:100%;height:100%;object-fit:contain;object-position:center bottom;border-radius:0;clip-path:none;padding:0;box-shadow:none;filter:drop-shadow(0 7px 6px #34496520)}
+.cast-card:hover .cast-image img{transform:translateY(-3px) scale(1.025)}
+.character-faq .faq-avatar{width:94px;height:94px;flex:0 0 94px;border-radius:18px;border:1px solid #e5c28f;background:linear-gradient(155deg,#fffef9,#e6f1f6);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.character-faq .faq-avatar img{width:100%;height:100%;object-fit:contain;object-position:center bottom;clip-path:none;border-radius:0;padding:0;background:none}
+.character-faq .faq-answer .faq-avatar{background:linear-gradient(155deg,#fffef9,#e2eaf9);border-color:#a9c2db}
+/* Illustrated quick facts: navigable feature cards, not a plain numbers strip */
+.summary-strip{display:block;padding:25px clamp(17px,4vw,56px) 29px;background:linear-gradient(180deg,#e4eff6 0%,#f7f3e8 100%);border-top:1px solid #dde7ed;border-bottom:1px solid #deded4}
+.summary-strip>.summary-cards{max-width:1138px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;border:0;align-items:stretch;text-align:left}
+.feature-stat{position:relative;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #d4c5a5;border-radius:17px;background:linear-gradient(145deg,#fffefa,#f5f9fc);box-shadow:0 5px 13px #253b4f16;overflow:hidden}
+.summary-cards .feature-stat{padding:13px 11px 13px 8px;min-height:116px;color:#234461;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.summary-cards .feature-stat:hover,.summary-cards .feature-stat:focus-visible{transform:translateY(-5px);box-shadow:0 9px 22px #253b4f26;border-color:#c6a160}
+.summary-cards .feature-stat:after{content:'›';font-size:24px;font-weight:700;color:#b88c42;position:absolute;right:9px;bottom:7px}
+.stat-illustration{display:block;width:clamp(54px,6.5vw,93px);height:auto;aspect-ratio:1;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 3px #22364722);transform-origin:50% 65%}
+.feature-stat .stat-copy{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left;align-items:flex-start;justify-content:center;color:#52677d;line-height:1.35}
+.feature-stat .stat-copy strong{font-family:Georgia,serif;color:#24486a;font-size:clamp(28px,3vw,42px);font-weight:750;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.feature-stat .stat-copy>span{font-size:12px;font-weight:750;line-height:1.3;white-space:normal;word-break:normal}
+.rule-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px}
+.rule-stats .feature-stat{padding:11px 6px;flex-direction:column;gap:3px;text-align:center;border-radius:13px;background:linear-gradient(165deg,#fff,#f2f7fa)}
+.rule-stats .stat-illustration{width:65px;height:65px}
+.rule-stats .feature-stat .stat-copy{padding:0;border:0;background:none;align-items:center;text-align:center;font-size:12px;gap:4px}
+.rule-stats .feature-stat .stat-copy>span{padding:0;border:0;background:none;font-size:12px;display:block}
+.rule-stats .feature-stat .stat-copy strong{font-size:30px}
+/* Shared X mark: white on black for contrast, source remains common/x-logo.svg */
+.closing .x-cta{background:#111;color:#fff;box-shadow:0 4px 0 #060b12;border:1px solid #3d4a57;min-height:58px}
+.closing .x-cta:hover{background:#26303b;color:white}
+.mofumofu .x-logo-badge{background:#111;border-radius:8px;box-shadow:none}
+.mofumofu .x-logo-badge img{filter:brightness(0) invert(1);background:transparent!important;box-shadow:none!important;border-radius:0!important}
+@media(max-width:980px){.summary-cards .feature-stat{gap:5px;padding:10px 12px 10px 5px}.feature-stat .stat-copy>span{font-size:11px}}
+@media(max-width:760px){.summary-strip{padding:17px 14px 20px}.summary-strip>.summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-cards .feature-stat{min-height:95px;gap:7px;padding:10px 9px 10px 6px}.stat-illustration{width:58px}.feature-stat .stat-copy strong{font-size:32px}.feature-stat .stat-copy>span{font-size:11px}.summary-cards .feature-stat:after{font-size:19px;right:7px;bottom:4px}.cast-card .cast-image{aspect-ratio:440/580;padding:9px 2px 0}.character-faq .faq-avatar{width:62px;height:62px;flex-basis:62px;border-radius:13px}.rule-stats .stat-illustration{width:55px;height:55px}.rule-stats .feature-stat .stat-copy strong{font-size:27px}}
+@media(max-width:380px){.summary-cards .feature-stat{gap:4px}.summary-cards .stat-illustration{width:50px}.feature-stat .stat-copy strong{font-size:28px}}

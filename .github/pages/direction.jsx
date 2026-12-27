@@ -161,7 +161,7 @@ const scenes={
 }
 
 const cues={
- Mofumofu:['.cast-card,.rules-visual,.rule-card,.mode-grid article,.character-faq,.policy h2',{scale:.97,y:24}],
+ Mofumofu:['.feature-stat,.cast-card,.rules-visual,.rule-card,.mode-grid article,.character-faq,.policy h2',{scale:.97,y:24}],
  Shinso_Gakuen:['.site-nav a,.character-card,.book-card',{y:15,filter:'blur(4px)'}],
  gin_no_tsubasa:['.hero-stage .angel-left,.hero-stage .angel-right,.card-mascot',{scale:.76,y:24}],
  LeadProtectors:['.game-logo,.world-chapters article,.guide-main article',{x:-28,skewX:-5}],
@@ -187,6 +187,10 @@ export function ArtDirection({site}){
    if(!actors.length||reduced.matches)return
    effects.add(()=>{
     gsap.from(actors,{...from,opacity:.25,duration:.85,stagger:.075,ease:'power3.out',clearProps:'transform,opacity,filter'})
+    if(site==='Mofumofu')actors.filter(el=>el.classList.contains('feature-stat')).forEach((el,i)=>{
+     gsap.from(el.querySelector('.stat-illustration'),{opacity:0,scale:.7,rotation:-9,y:9,duration:.76,delay:.10+i*.075,ease:'back.out(1.5)',clearProps:'opacity,transform'})
+     gsap.from(el.querySelector('.stat-copy'),{opacity:0,x:8,duration:.64,delay:.26+i*.075,ease:'power2.out',clearProps:'opacity,transform'})
+    })
     if(site==='Mofumofu')actors.filter(el=>el.classList.contains('cast-card')).forEach((el,i)=>{
      gsap.from(el.querySelector('.cast-image img'),{scale:1.12,y:8,duration:.95,delay:.08+i*.08,ease:'power2.out',clearProps:'transform'})
      gsap.from(el.querySelector('.cast-role'),{opacity:0,scale:.72,duration:.56,delay:.30+i*.06,ease:'back.out(1.8)',clearProps:'opacity,transform'})

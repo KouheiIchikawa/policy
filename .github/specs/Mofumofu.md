@@ -6,3 +6,5 @@
 - Verify copy against current game release candidate and Notion. No episode counts, route names, progression sequence, difficulty or locked story details in public content; Story/Online battle/Study mode, 9×9 board, ten walls per player, 30-second turns. No claimed store release or unavailable download link; don't reveal endings. Use official X for contact and preserve policy links. JA/EN stay equivalent.
 
 - Character introduction establishes Akira Tendo as the protagonist; the other three are his friends. This is character identity, not story progression. Use the shared official X logo for the primary X CTA and footer contact. JA/EN equivalent.
+
+- Dedicated new promotional art: four full-body portraits, eight unique conversation expressions, four illustrated highlight icons. Never crop the hero key visual or duplicate cast poses for FAQ. Both highlight and rule facts use matching pictograms as semantic UI icons; highlight links navigate to rules or modes; use shared X source with white-on-black contrast.
