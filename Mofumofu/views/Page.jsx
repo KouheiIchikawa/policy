@@ -1,10 +1,10 @@
 import Policy from './Policy.jsx'
 
-const routes = [
- {key:'megu', jp:'中路メグ', en:'Megu Nakaji', title:'冬のライブへ！', titleEn:'Off to the Winter Concert!', theme:'ライブ・友達・アルバイト', themeEn:'Music · Friendship · Part-time work', desc:'楽しみにしていた12月のライブ。友達と予定を立てるメグに、思いがけない出来事が待っています。', descEn:'Megu is looking forward to a December concert. She makes plans with a friend, unaware of the unexpected events ahead.', level:'やさしい', levelEn:'Easy'},
- {key:'kurumi', jp:'白井来海', en:'Kurumi Shirai', title:'冬のおしゃれ大作戦', titleEn:'A Winter Style Adventure', theme:'美容室・ネイル・おしゃれ', themeEn:'Hair · Nails · Fashion', desc:'久しぶりに街へ出た来海。髪を整えたり、ネイルや化粧品を眺めたり。ところが、行く先々で妙な騒動に巻き込まれてしまう。せっかくの休日、どうなることやら。', descEn:'Kurumi heads into town for a long-awaited day of fashion and beauty. A visit to the salon and the shops should be relaxing, but peculiar incidents keep interrupting her plans.', level:'普通', levelEn:'Normal'},
- {key:'nobuo', jp:'秋本信夫', en:'Nobuo Akimoto', title:'実家の旅館・クエ鍋大作戦', titleEn:'A grouper quest at the family inn', theme:'帰省・漁港・家族', themeEn:'Homecoming · Fishing port · Family', desc:'年末年始、実家の旅館を手伝うことになったノブオ。懐かしい故郷で、いつもとは少し違う冬が始まります。', descEn:'Nobuo returns to help his family inn over the New Year. In his familiar hometown, a rather unusual winter is about to begin.', level:'難しい', levelEn:'Hard'},
- {key:'akira', jp:'天導アキラ', en:'Akira Tendo', title:'自分との闘い', titleEn:'A challenge of my own', theme:'先輩・決意・冬の挑戦', themeEn:'Mentors · Resolve · A winter challenge', desc:'「この冬、何か一つやり遂げろ」。その言葉をきっかけに、アキラは自分の冬休みについて考え始めます。', descEn:'“Accomplish one thing this winter.” Those words prompt Akira to think about how he wants to spend his winter break.', level:'知覚', levelEn:'Expert'},
+const cast = [
+ {key:'megu',jp:'中路メグ',en:'Megu Nakaji',desc:'明るく素直で、楽しいことが大好き。',descEn:'Bright, sincere and always ready for a little fun.'},
+ {key:'kurumi',jp:'白井来海',en:'Kurumi Shirai',desc:'落ち着いた雰囲気と、自然な気配り。',descEn:'Calm, confident and thoughtful toward others.'},
+ {key:'nobuo',jp:'秋本信夫',en:'Nobuo Akimoto',desc:'気さくで陽気な、みんなのムードメーカー。',descEn:'Easygoing, cheerful and full of humor.'},
+ {key:'akira',jp:'天導アキラ',en:'Akira Tendo',desc:'まじめで素直。自分なりに考えるタイプ。',descEn:'Earnest, sincere and quietly thoughtful.'}
 ]
 const illustration=(en,name)=>`${en?'../':''}assets/${name}.webp`
 const common=(en,name)=>`${en?'../../':'../'}common/${name}`
@@ -33,7 +33,7 @@ export default function Page({en=false,privacy=false}){
   <a className="skip" href="#main">{t('本文へ移動','Skip to content')}</a>
   <header className="site-header"><a className="brand" href="index.html"><img src={illustration(en,'brand-mark')} alt="" width="46" height="46"/><span><small>{school}</small><strong>{title}</strong></span></a>
    <nav aria-label={t('サイト内メニュー','Site navigation')}>
-    {!privacy&&<><a href="#story">{t('物語','Story')}</a><a href="#how">{t('遊び方','How to play')}</a><a href="#modes">{t('ゲームモード','Modes')}</a></>}
+    {!privacy&&<><a href="#story">{t('キャラクター','Characters')}</a><a href="#how">{t('遊び方','How to play')}</a><a href="#modes">{t('ゲームモード','Modes')}</a></>}
     <a className="language-switch" href={`${en?'../':'en/'}${path}`} hrefLang={en?'ja':'en'}>{t('English','日本語')}</a>
    </nav>
   </header>
@@ -41,24 +41,24 @@ export default function Page({en=false,privacy=false}){
    <section className="hero" aria-labelledby="hero-title">
     <img className="hero-art" src={illustration(en,'winter-keyvisual')} alt={t('冬の街を歩く中路メグ、白井来海、秋本信夫、天導アキラ','Megu, Kurumi, Nobuo and Akira in a snowy town')} width="1672" height="941" fetchPriority="high"/>
     <div className="hero-copy"><p className="hero-kicker"><i/> {t('冬休みの日常コメディ × 頭脳ボードゲーム','Winter comedy × strategy board game')}</p>
-     <h1 id="hero-title"><span>{school}</span><strong>{t('もふもふの','The Fluffy')}<br/>{t('マフラー','Scarf')}</strong></h1>
+     <h1 id="hero-title"><span>{school}</span><img className="official-wordmark" src={illustration(en,en?'game-logo-en':'game-logo-ja')} alt={title}/></h1>
      <p className="hero-tagline">{t('いつもの冬が、','An ordinary winter.')}<br/>{t('ちょっと大騒ぎ。','An extraordinary adventure.')}</p>
-     <p className="hero-desc">{t('四人の冬の物語と、ひらめきが勝負を変える1対1の頭脳戦。','Four winter stories and a one-on-one game where a single clever move can turn the tide.')}</p>
-     <div className="hero-actions"><a className="button button-primary" href="#story">{t('物語を知る','Discover the stories')} <span>↗</span></a><a className="button button-secondary" href="#how">{t('遊び方','How to play')} <span>↓</span></a></div>
+     <p className="hero-desc">{t('冬の日常コメディと、ひらめきが勝負を変える1対1の頭脳戦。','A winter comedy and one-on-one tactics where a clever move can turn the tide.')}</p>
+     <div className="hero-actions"><a className="button button-primary" href="#story">{t('キャラクター','Meet the characters')} <span>↗</span></a><a className="button button-secondary" href="#how">{t('遊び方','How to play')} <span>↓</span></a></div>
      <p className="release-status"><i/> {t('Android版　配信準備中','Android version · In development')}</p>
     </div>
    </section>
-   <div className="summary-strip" aria-label={t('ゲームの特徴','Game highlights')}><div><strong>4</strong><span>{t('人の主人公','Protagonists')}</span></div><div><strong>1×1</strong><span>{t('頭脳戦','Strategy duels')}</span></div><div><strong>9×9</strong><span>{t('一対一の盤面','One-on-one board')}</span></div><div><strong>3</strong><span>{t('つのモード','Game modes')}</span></div></div>
+   <div className="summary-strip" aria-label={t('ゲームの特徴','Game highlights')}><div><strong>10</strong><span>{t('壁／1人','Walls / player')}</span></div><div><strong>1v1</strong><span>{t('頭脳戦','Strategy duels')}</span></div><div><strong>9×9</strong><span>{t('一対一の盤面','One-on-one board')}</span></div><div><strong>3</strong><span>{t('つのモード','Game modes')}</span></div></div>
    <section className="intro page-section" id="prologue">
     <div className="intro-art"><img src={illustration(en,'legend')} alt={t('天界で風に舞うマフラーと、ふわふわの神・乱暴の神','The magical scarf, the Fluffy God and the Rampaging God in the heavens')} width="1672" height="941" loading="lazy"/><span className="picture-label">{t('天界の昔話','A tale from the heavens')}</span></div>
     <div className="intro-text"><p className="eyebrow">PROLOGUE</p><h2>{t('むかし、むかし。','Once upon a time…')}<br/>{t('一本のマフラーが、','A single scarf')}<br/>{t('冬の街へ。','changed a winter.')}</h2>
-     <p>{t('天界には、乱暴の神をおとなしくさせる不思議なマフラーがありました。ところが、ある冬の日、強い風でマフラーが飛ばされてしまいます。','In the heavens, a mysterious fluffy scarf kept the Rampaging God quiet. But on a winter day, a gust of wind swept that magical scarf away.')}</p><p>{t('その頃、道喜玖永学園の四人はそれぞれの冬休みを過ごしていました。神様の騒動と、何も知らない四人の日常が、思わぬところですれ違っていきます。','Meanwhile, four students of the school are spending their winter holidays in their own ways. Their everyday lives cross unexpectedly with a god’s mischief, without them realizing it.')}</p>
+     <p>{t('いつもと変わらない冬の日。天界からひとつの騒動が、静かな日常へと舞い降ります。','An ordinary winter day. A little mischief from the heavens stirs up everyday life.')}</p><p>{t('いつもの仲間と、ちょっと不思議な冬の出来事。どんな物語になるのかは、ぜひゲームの中で。','Familiar faces and unexpected winter moments. Discover what happens in the game itself.')}</p>
      <span className="intro-note">{t('シンソウ学園の独立した番外編です。本編を知らなくても楽しめます。','A standalone Shinso Gakuen side story. No knowledge of the main series is required.')}</span></div>
    </section>
-   <section id="story" className="story-section page-section"><SectionTitle number="01" kicker="FOUR WINTER STORIES" title={t('四人、四つの冬休み。','Four students, four winter stories.')} sub={t('日常のちょっとした事件が、ボード上の対戦へ。自分だけの冬の物語を進めよう。','Everyday encounters turn into strategic duels. Follow each student’s winter adventure.')}/>
-    <div className="story-grid">{routes.map((r,i)=><article className={`story-card card-${r.key}`} key={r.key}>
-     <div className="story-image"><img src={illustration(en,`story-${r.key}`)} alt={t(`${r.jp}の冬の物語：${r.theme}`,`${r.en}’s winter story: ${r.themeEn}`)} width="724" height="543" loading="lazy"/><span className="story-index">STORY</span></div>
-     <div className="story-body"><p className="story-name">{t(r.jp,r.en)} <span>{t(r.level,r.levelEn)}</span></p><h3>{t(r.title,r.titleEn)}</h3><p className="story-theme">{t(r.theme,r.themeEn)}</p><p>{t(r.desc,r.descEn)}</p></div>
+   <section id="story" className="story-section page-section"><SectionTitle number="01" kicker="CHARACTERS" title={t('おなじみの仲間たち。','Meet the characters.')} sub={t('シンソウ学園のキャラクターたちが、冬の物語に登場。','Familiar Shinso Gakuen faces return for a winter adventure.')}/>
+    <div className="story-grid cast-grid">{cast.map(r=><article className={`story-card cast-card card-${r.key}`} key={r.key}>
+     <div className="story-image cast-image"><img src={illustration(en,`cast-${r.key}`)} alt={t(r.jp,r.en)} width="300" height="300" loading="lazy"/></div>
+     <div className="story-body"><h3>{t(r.jp,r.en)}</h3><p>{t(r.desc,r.descEn)}</p></div>
     </article>)}</div>
    </section>
    <section id="how" className="rules-section"><div className="page-section"><SectionTitle number="02" kicker="HOW TO PLAY" title={t('一歩進むか、道を変えるか。','Take a step, or change the path.')} sub={t('シンプルなルールの中に、奥深い読み合い。ゴールへの最短距離が、最善とは限らない。','Simple rules, deep tactics. The shortest path to the goal is not always the best move.')}/>
@@ -71,13 +71,13 @@ export default function Page({en=false,privacy=false}){
    </div></section>
    <section id="modes" className="page-section modes-section"><SectionTitle number="03" kicker="GAME MODES" title={t('気分に合わせて、楽しみ方を。','Three ways to enjoy the game.')} sub={t('物語を楽しむ。誰かと読み合う。時間を忘れて考える。','Follow the story, challenge someone, or take time to think.')}/>
     <div className="mode-grid">
-     <article><div className="mode-emblem mode-book" aria-hidden="true"><span>✦</span></div><p className="mode-number">MODE 01</p><h3>{t('ストーリー','Story')}</h3><p>{t('会話アニメーションから対戦へ。個性的な相手と対局し、勝利して次のエピソードへ。敗北しても再挑戦できます。四人それぞれ異なる日常と難易度を楽しめます。','Animated story scenes lead into battles against colorful opponents. Win to continue the episode, or try again after a loss. Each protagonist has a distinct story and difficulty.')}</p><span className="mode-chip">{t('CPU対戦・ノベル','Story scenes · CPU battles')}</span></article>
+     <article><div className="mode-emblem mode-book" aria-hidden="true"><span>✦</span></div><p className="mode-number">MODE 01</p><h3>{t('ストーリー','Story')}</h3><p>{t('キャラクターたちの会話アニメーションと頭脳戦を楽しむモード。物語はゲームを進めるにつれて広がります。対戦に負けても再挑戦できます。','Enjoy animated dialogue and strategic battles. The story unfolds as you play, and you may retry after a loss.')}</p><span className="mode-chip">{t('CPU対戦・ノベル','Story scenes · CPU battles')}</span></article>
      <article><div className="mode-emblem mode-versus" aria-hidden="true"><span>VS</span></div><p className="mode-number">MODE 02</p><h3>{t('オンライン対戦','Online battle')}</h3><p>{t('離れたプレイヤーとのインターネット対戦、同じWi-FiでのLAN対戦に対応。マッチングで相手が見つからない場合はCPUとの対戦に切り替えられます。','Play over the internet or use LAN to challenge someone on the same Wi-Fi network. If a matching player cannot be found, you can switch to a CPU opponent.')}</p><span className="mode-chip">{t('インターネット・LAN','Internet · LAN')}</span></article>
      <article><div className="mode-emblem mode-study" aria-hidden="true"><span>↶</span></div><p className="mode-number">MODE 03</p><h3>{t('研究モード','Study mode')}</h3><p>{t('対局記録を振り返り、最初の手から一手ずつ進めたり、任意の局面に戻ったり。別の手を試しながら自分の戦い方を研究できます。時間制限を気にせず考えられます。','Revisit a match, step forward one move at a time, return to a past position and explore different choices. Think at your own pace without a turn timer.')}</p><span className="mode-chip">{t('対局記録・手順の見直し','Match history · Move review')}</span></article>
     </div>
     <div className="faq"><h3>{t('よくある質問','Frequently asked questions')}</h3>
      <details><summary>{t('シンソウ学園本編を知らなくても遊べますか？','Do I need to know the main series?')}</summary><p>{t('はい。独立した番外編なので、物語も対戦ルールも本作から楽しめます。','No. This is a standalone adventure, with its own story and battle rules.')}</p></details>
-     <details><summary>{t('ボードゲームが初めてでも大丈夫？','Is it suitable for board game beginners?')}</summary><p>{t('ゲーム内の「遊び方」で移動、壁、飛び越えを学べます。初心者も楽しめる難易度から遊べます。','The in-game tutorial explains movement, walls and jumping. Start with an approachable difficulty.')}</p></details>
+     <details><summary>{t('ボードゲームが初めてでも大丈夫？','Is it suitable for board game beginners?')}</summary><p>{t('ゲーム内の「遊び方」で移動、壁、飛び越えを学べます。初めてでも楽しめます。','The in-game tutorial explains movement, walls and jumping, so newcomers can get started.')}</p></details>
      <details><summary>{t('いつダウンロードできますか？','When can I download the game?')}</summary><p>{t('Android版は現在配信準備中です。配信の際はこのサイトと公式Xでお知らせします。','The Android version is in development. Release information will be announced here and on our official X account.')}</p></details>
     </div>
    </section>
