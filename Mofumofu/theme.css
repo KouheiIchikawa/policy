@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.95 "Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;color:#163553;background:#f6fcff}
+h1,h2,h3,p{margin:0}a{color:inherit;font-weight:800;text-decoration:none}a:hover{text-decoration:underline}
+header,header a,nav,footer,.tags{display:flex;align-items:center;justify-content:center;gap:22px}
+header{background:white;padding:10px 5%;justify-content:space-between;font-size:14px}
+header a{gap:10px}header img{width:43px;border-radius:14px}
+nav a:last-child{border:1px solid #adc8d9;border-radius:25px;padding:5px 15px}
+.winter{position:relative;isolation:isolate;min-height:clamp(630px,52vw,830px);display:grid;place-items:center;overflow:hidden;background:linear-gradient(0deg,#19446b96,#eefaff7a 43%,#c1e7ff66),url(assets/cover.webp) center 43%/cover}
+.winter:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#fff 0%,#fffdecdf 28%,transparent 65%)}
+.pitch{text-align:center;z-index:1;padding:50px 0;width:min(55%,760px)}
+.pitch p{font-weight:950;letter-spacing:.18em;font-size:20px;color:#7e3541}
+.pitch h1{position:relative;aspect-ratio:3.1;margin:0 auto 16px}
+h1 img,h1 span{position:absolute;object-fit:contain}
+.pitch h1>img{width:100%;left:0;top:10%;height:70%}
+.pitch h1 .left,.pitch h1 .right{width:16%;top:8%}
+.pitch h1 .right{left:auto;right:0}
+.ja_first{width:60%;top:0;left:20%}.ja_second{width:76%;top:34%;left:12%}.en{width:52%;left:24%;bottom:-1%}
+h1 span img{filter:drop-shadow(1px 4px 2px #4413314d)}
+.cast{position:absolute;inset:0;pointer-events:none}
+.cast img{position:absolute;bottom:-4%;height:87%;width:31%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 8px #09335455)}
+.kurumi{left:-6%}.nobuo{right:-6%}.cast .megu{left:7%;height:69%;z-index:1}.cast .akira{right:7%;height:69%}
+.tags{gap:10px}.tags b,.start{font-weight:950;display:inline-block;color:white;border:3px solid white;border-radius:40px;background:#ca2851;box-shadow:0 4px 0 #71204442;padding:5px 18px;font-size:clamp(16px,1.7vw,26px)}
+.tags b+b{background:#096bad}
+h2{font-size:clamp(25px,2.7vw,42px);line-height:1.45;margin:14px 0 24px;font-weight:950;text-wrap:balance}
+.pitch h2{text-shadow:0 2px 6px white,0 0 15px white}
+.start{background:#ffd459;color:#583312;font-size:18px;padding:10px 30px}
+.pitch small{display:block;color:white;text-shadow:0 1px 6px #123,0 0 4px #123;font-weight:bold;margin-top:12px}
+.spread{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:center;gap:9%;padding:80px 5%}
+.screen{width:32%;border-radius:28px;box-shadow:0 12px 36px #1a436537;border:6px solid white}
+label{font-weight:900;color:#b43257;letter-spacing:.2em;font-size:13px}
+.spread h3{margin-top:20px;color:#006ba2}
+ol{padding-left:24px;font-weight:800}.spread ol+p{font-size:12px}
+#story,aside{text-align:center;padding:65px 6%;background:#ffefdf}
+#story>p{max-width:650px;margin:auto}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:45px auto 0;max-width:1100px}
+article{background:#fff9;border-radius:26px;padding:16px 10px}
+article img{width:100%;height:clamp(210px,24vw,320px);object-fit:contain}
+article p,aside p{font-size:14px}
+aside{background:#deeff8}aside b{font-size:22px}
+footer{background:#132f49;color:white;flex-wrap:wrap;padding:30px;font-size:13px}
+.policy{max-width:830px;padding:45px 6%;margin:auto;overflow-wrap:anywhere}
+.policy h1{line-height:1.5;font-size:clamp(24px,4vw,35px)}
+.policy h2{font-size:21px;margin:34px 0 6px}
+.policy a{text-decoration:underline}
+@media(max-width:800px){
+header{padding:9px 4%}nav a:not(:last-child){display:none}
+.winter{display:block;min-height:0;background-position:center}
+.pitch{width:100%;padding:26px 3% 0;position:relative}
+.pitch h1{max-width:530px}.pitch p{font-size:15px}
+.winter:before{background:linear-gradient(#edfbffed,#fff8e9af 45%,transparent)}
+.tags{gap:4px}.tags b{padding:4px 10px;font-size:clamp(14px,4vw,19px)}
+.pitch h2{font-size:clamp(21px,5.6vw,31px);margin:15px 0 5px}
+.cast{position:relative;height:min(72vw,390px);margin-top:min(70vw,405px)}
+.cast img{width:38%;height:97%;bottom:0}
+.cast .megu,.cast .akira{height:85%}.cast .megu{left:15%}.cast .akira{right:15%}
+.pitch{position:absolute;inset:0;pointer-events:none}
+.pitch .start{pointer-events:auto;position:absolute;bottom:49px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pitch small{position:absolute;bottom:12px;left:0;right:0}
+.winter{padding-bottom:102px}
+.spread{flex-direction:column;padding:46px 7%;gap:30px}
+.screen{width:min(69%,280px);order:1}
+.people{grid-template-columns:1fr 1fr;gap:10px}
+article img{height:42vw}article p{font-size:12px}
+footer{flex-direction:column;gap:13px}
+}
+@media(prefers-reduced-motion:no-preference){.pitch h1{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-5px)}}}
+@media(max-width:800px){.winter{display:flow-root}.cast{margin-top:clamp(310px,88vw,436px)}.pitch h2{margin-top:10px}}
+.cast{width:100%}
+.duel{display:block;width:100%;border:5px solid white;border-radius:26px;box-shadow:0 5px 0 #b9ddfa;margin:20px auto}
+.cast img{filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 -3px white) drop-shadow(0 7px 0 #17478068)}
+.cast .akira{z-index:1}
+.winter{border-bottom:9px solid white;background-image:linear-gradient(0deg,#0741998c,transparent 42%),url(assets/cover.webp)}
+.pitch p{color:#144185;text-shadow:0 0 5px white,0 0 8px white}
+.pitch h2{color:#132f77;paint-order:stroke fill;-webkit-text-stroke:5px white}
+@media(max-width:800px){.cast img{width:36%}.cast .megu{left:16%}.cast .akira{right:16%}.winter:before{background:linear-gradient(#f8fbffdd,#f4fdffa1 42%,transparent 68%)}}
+@media(max-width:800px){
+ .cast{margin-top:clamp(315px,86vw,450px);height:min(57vw,365px)}
+ .cast img{width:37%;height:100%;object-position:center bottom}
+ .cast .megu,.cast .akira{bottom:0;height:83%}
+ .cast .akira{right:16%}
+ .cast .nobuo{right:-4%}
+ .cast .kurumi{left:-4%}
+ .winter{padding-bottom:108px}
+ .pitch .start{bottom:44px;font-size:16px;padding:9px 26px}
+}
+@media(min-width:801px){.cast .nobuo,.cast .kurumi{bottom:0}.cast .nobuo{right:-4%}.cast .kurumi{left:-4%}.cast .akira,.cast .megu{height:61%}}

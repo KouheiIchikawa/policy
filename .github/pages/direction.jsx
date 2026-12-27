@@ -121,7 +121,19 @@ function Blossom({target}){
  return <div className="fx-lustre" aria-hidden="true"/>
 }
 
+function Winter(){
+ useEffect(()=>{
+  if(reduced.matches)return
+  const ctx=gsap.context(()=>{
+   gsap.from('.cast img',{yPercent:38,rotation:i=>i%2?8:-8,stagger:.09,duration:.85,ease:'back.out(1.6)',clearProps:'transform'})
+   gsap.from('.pitch h1 span img',{scale:.7,stagger:.045,duration:.55,ease:'back.out(3)',clearProps:'transform'})
+  })
+  return ()=>ctx.revert()
+ },[])
+ return null
+}
 const scenes={
+ Mofumofu:['.winter',Winter],
  Shinso_Gakuen:['.key-visual,.content-visual,.book-hero,.app-hero,.guide-hero',School],
  gin_no_tsubasa:['.hero-stage',Wings],
  LeadProtectors:['.cover-frame',Ride],
@@ -132,6 +144,7 @@ const scenes={
 }
 
 const cues={
+ Mofumofu:['.people article,.screen,.duel,.policy h2',{scale:.9,y:25}],
  Shinso_Gakuen:['.site-nav a,.character-card,.book-card',{y:15,filter:'blur(4px)'}],
  gin_no_tsubasa:['.hero-stage .angel-left,.hero-stage .angel-right,.card-mascot',{scale:.76,y:24}],
  LeadProtectors:['.game-logo,.world-chapters article,.guide-main article',{x:-28,skewX:-5}],

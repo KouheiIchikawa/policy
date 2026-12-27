@@ -50,7 +50,11 @@ def optimize(site):
     text = {p: p.read_bytes() for p in root.rglob('*')
             if p.suffix in ('.css', '.js', '.html', '.json', '.webmanifest', '.xml', '.svg')}
     changes = {}
-    if site == 'Shinso_Gakuen':
+    if site == 'Mofumofu':
+        for path in (root / 'assets').glob('*.webp'):
+            if path.stat().st_size > 96000:
+                encode(path, Image.open(path), 88)
+    elif site == 'Shinso_Gakuen':
         # Unused exports and guide constants eliminated by the current Vite build.
         # A reference in any shipped document keeps the file.
         for rel in ('favicon/favicon-source.png', 'favicon/favicon-source-square.png',
@@ -146,5 +150,5 @@ def optimize(site):
 
 
 for site in ('Shinso_Gakuen', 'Ei-Oh-Den', 'Blood-Ei-Oh-Den', 'pocketPatrol',
-             'LeadProtectors', 'gin_no_tsubasa', 'TurfOfAngel'):
+             'LeadProtectors', 'gin_no_tsubasa', 'TurfOfAngel', 'Mofumofu'):
     optimize(site)
