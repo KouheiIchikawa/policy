@@ -1,6 +1,6 @@
 const ja=[
  ['端末に保存するもの','物語の進み具合、設定、研究記録と対戦記録を端末内に保存します。開発者へのアカウント登録は不要です。Androidの設定でアプリのストレージを消去すると、これらの記録をまとめて削除できます。削除した記録は元に戻せません。'],
- ['LAN対戦','同じネットワークの相手を見つけるため、端末モデル名、一時識別子、ローカルIPアドレスや接続情報を近くの端末とやり取りします。招待と承認を経て対戦します。LAN内は暗号化を保証していません。信頼できるWi-Fiでご利用ください。'],
+ ['LAN対戦','同じネットワークの相手を見つけるため、ゲーム内ニックネーム、一時識別子、ローカルIPアドレスや接続情報を近くの端末とやり取りします。招待と承認を経て対戦します。LAN内は暗号化を保証していません。信頼できるWi-Fiでご利用ください。'],
  ['インターネット対戦','相手探しと対戦進行のため、Cloudflareの通信基盤を利用します。接続元IPアドレスなどの通信情報が同社に処理されます。対戦サービスでは一時的な接続ID、選択ルール、キャラクター、盤面、操作、勝敗を処理します。対戦状態は一時保存し、通常は対戦終了後約30秒で解放します。通信事業者の運用ログとは別です。'],
  ['月間レートとランキング','インターネットの対人対戦では、シーズンごとの匿名ID、ゲーム内のニックネーム、レート、勝敗数、順位をランキングの集計に利用します。上位100名のニックネーム、匿名ID、成績は公式Webサイトで公開され、確定した月間ランキングは履歴として公開保存されます。ニックネームには本名や連絡先などの個人情報を含めないでください。CPU対戦・LAN対戦は月間ランキングの対象外です。'],
  ['セキュリティポリシー','インターネット対戦では通信をTLSで暗号化し、サーバーで手番・合法手・操作順を検証します。LAN対戦では一時トークンを使って接続先を照合します。問題を見つけた場合は、個人情報や悪用につながる詳細を公開せず、下記の公式Xにご連絡ください。影響を確認し、必要な修正やお知らせを行います。'],
@@ -9,7 +9,7 @@ const ja=[
 ]
 const english=[
  ['Device storage','Progress, settings and match records are stored locally. No developer account is required. Clearing app storage in Android settings permanently removes local records.'],
- ['Local network','Nearby devices exchange model names, temporary identifiers, local IP addresses and connection details for discovery and play. Invitations require acceptance. LAN encryption is not guaranteed. Use a trusted network.'],
+ ['Local network','Nearby devices exchange in-game nicknames, temporary identifiers, local IP addresses and connection details for discovery and play. Invitations require acceptance. LAN encryption is not guaranteed. Use a trusted network.'],
  ['Internet play','Cloudflare processes connection information including IP addresses. Our service uses temporary connection IDs, selected rules, characters, board positions, moves and results for matching and gameplay. Temporary match state is normally released about 30 seconds after a match ends. Provider operational logs are separate.'],
  ['Monthly rating and leaderboard','For internet matches against human players, seasonal anonymous identifiers, in-game nicknames, ratings, wins, losses and ranks are used to calculate standings. The official website publishes the top 100 players’ nicknames, anonymous seasonal IDs and results, and retains final monthly rankings as public history. Do not include your real name, contact details or other personal information in your nickname. CPU and LAN matches do not count toward monthly rankings.'],
  ['Security policy','Internet matches use TLS. The server validates turns, moves and their order. LAN invitations use temporary tokens. Please contact us via the official X account below without posting sensitive details publicly. We investigate reports, address issues and provide updates as appropriate.'],
