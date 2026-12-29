@@ -64,7 +64,7 @@ function init(root){
   podium.hidden=table.hidden=true;body.replaceChildren();podium.replaceChildren()
  }
  function displayDates(season,bounds=seasonBounds(season)){
-  el('range').textContent=date.format(bounds[0])+' – '+date.format(bounds[1])
+  el('range').textContent=date.format(bounds[0])+' – '+date.format(bounds[1]-60000)
  }
  function resetMeta(season){
   el('season-label').textContent=labelSeason(season)+' · TOP 100'
