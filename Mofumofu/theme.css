@@ -67,3 +67,14 @@
 @media(max-width:980px){.summary-cards .feature-stat{gap:5px;padding:10px 12px 10px 5px}.feature-stat .stat-copy>span{font-size:11px}}
 @media(max-width:760px){.summary-strip{padding:17px 14px 20px}.summary-strip>.summary-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-cards .feature-stat{min-height:95px;gap:7px;padding:10px 9px 10px 6px}.stat-illustration{width:58px}.feature-stat .stat-copy strong{font-size:32px}.feature-stat .stat-copy>span{font-size:11px}.summary-cards .feature-stat:after{font-size:19px;right:7px;bottom:4px}.cast-card .cast-image{aspect-ratio:440/580;padding:9px 2px 0}.character-faq .faq-avatar{width:62px;height:62px;flex-basis:62px;border-radius:13px}.rule-stats .stat-illustration{width:55px;height:55px}.rule-stats .feature-stat .stat-copy strong{font-size:27px}}
 @media(max-width:380px){.summary-cards .feature-stat{gap:4px}.summary-cards .stat-illustration{width:50px}.feature-stat .stat-copy strong{font-size:28px}}
+
+/* Related official works; original art remains on the series site. */
+.related-series{max-width:1220px;margin:0 auto;padding-top:30px;padding-bottom:64px}
+.related-series-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;background:linear-gradient(130deg,#f9fbff,#edf4f8);border:1px solid #d6e2e9;border-radius:24px;padding:22px;box-shadow:0 16px 32px #213f5910}
+.series-art{display:block;overflow:hidden;border-radius:15px;background:#193b57}.series-art img{display:block;width:100%;height:auto;object-fit:contain}
+.series-copy h2{color:#203d57;font-size:clamp(25px,3vw,36px);line-height:1.35;margin:7px 0 22px}
+.series-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.series-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:#234760;border:1px solid #c8dce9;border-radius:10px;padding:12px 13px;font-size:14px;font-weight:800;text-decoration:none;transition:transform .18s,background .18s}
+.series-links a:hover{transform:translateY(-2px);background:#ffefd1}.series-links a:focus-visible{outline:3px solid #d2a655;outline-offset:3px}
+.series-links a span{color:#af7439;font-size:18px}
+@media(max-width:760px){.related-series-inner{grid-template-columns:1fr;padding:15px;gap:17px}.series-copy h2{font-size:25px;margin-bottom:14px}.related-series{padding-top:12px;padding-bottom:36px}.series-links a{padding:11px;font-size:13px}}

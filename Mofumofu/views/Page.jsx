@@ -93,6 +93,12 @@ export default function Page({en=false,privacy=false,ranking=false}){
     </div>
    </section>
    <RankingSection en={en}/>
+   <section className="page-section related-series" id="series" aria-labelledby="series-title"><div className="related-series-inner">
+     <a className="series-art" href={en?"../".repeat(2)+"Shinso_Gakuen/en/":"../Shinso_Gakuen/"}><img src="/policy/Shinso_Gakuen/assets/keyvisual/ShisoGakuenKeyVisual_ja.png" alt={t('シンソウ学園 公式キービジュアル','Shinso Gakuen official key visual')} loading="lazy"/></a>
+     <div className="series-copy"><p className="eyebrow">SHINSO GAKUEN SERIES</p><h2 id="series-title">{t('シンソウ学園シリーズ','Shinso Gakuen series')}</h2>
+      <div className="series-links">{[['',t('公式サイト','Official website')],['app.html',t('本編ゲーム','Main game')],['comic.html',t('コミック','Comics')],['book.html',t('書籍','Books')]].map(([path,label])=><a key={path} href={'/policy/Shinso_Gakuen/'+(en?(path?path+'?lang=en':'en/'):path)}>{label}<span aria-hidden="true">→</span></a>)}</div>
+     </div></div></section>
+
    <section className="closing"><div className="page-section closing-inner"><img src={illustration(en,'brand-mark')} alt="" width="96" height="96" loading="lazy"/><div><p className="eyebrow">SHINSO GAKUEN</p><h2>{t('この冬、ひとつ先の一手へ。','Make your next move this winter.')}</h2><p>{t('冬の物語と読み合いの楽しさを、まもなく。','A winter adventure and a game of clever choices, coming soon.')}</p></div><a className="button button-primary x-cta" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="28" height="28"/></span>{t('公式Xで最新情報','Follow official X')}</a></div></section>
   </main>}
   <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links">{ranking&&<a href="index.html">{t('ゲーム紹介へ','Game site')}</a>}{!ranking&&<a href="ranking.html">{t('月間ランキング','Monthly leaderboard')}</a>}<a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a className="x-contact" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="20" height="20"/></span>{t('お問い合わせ','Contact')}</a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
