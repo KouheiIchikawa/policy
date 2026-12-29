@@ -94,7 +94,7 @@ export default function Page({en=false,privacy=false,ranking=false}){
    </section>
    <RankingSection en={en}/>
    <section className="page-section related-series" id="series" aria-labelledby="series-title"><div className="related-series-inner">
-     <a className="series-art" href={en?"../".repeat(2)+"Shinso_Gakuen/en/":"../Shinso_Gakuen/"}><img src={illustration(en,en?'series-visual-en':'series-visual-ja')} width="1120" height="630" alt={t('シンソウ学園 公式キービジュアル','Shinso Gakuen official key visual')} loading="lazy"/></a>
+     <a className="series-art" href={en?"../".repeat(2)+"Shinso_Gakuen/en/":"../Shinso_Gakuen/"}><img src={illustration(en,en?'series-visual-en':'series-visual-ja')} width={en?1120:1119} height={en?344:630} alt={t('シンソウ学園 公式キービジュアル','Shinso Gakuen official key visual')} loading="lazy"/></a>
      <div className="series-copy"><p className="eyebrow">SHINSO GAKUEN SERIES</p><h2 id="series-title">{t('シンソウ学園シリーズ','Shinso Gakuen series')}</h2>
       <div className="series-links">{[['',t('公式サイト','Official website')],['app.html',t('本編ゲーム','Main game')],['comic.html',t('コミック','Comics')],['book.html',t('書籍','Books')]].map(([path,label])=><a key={path} href={'/policy/Shinso_Gakuen/'+(en?(path?path+'?lang=en':'en/'):path)}>{label}<span aria-hidden="true">→</span></a>)}</div>
      </div></div></section>
