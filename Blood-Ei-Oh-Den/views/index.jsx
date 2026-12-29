@@ -90,7 +90,7 @@ function DownloadSection() {
         <div className="download-copy">
           <h2 id="download-heading">ダウンロード</h2>
           <p className="download-status" lang="en">
-            COMING SOON
+            NOW AVAILABLE
           </p>
           <a className="release-x-link" href="https://x.com/sio_sio_bull" aria-label="X: 配信のお知らせ">
             <svg
@@ -110,15 +110,15 @@ function DownloadSection() {
         </div>
         <div className="download-platforms">
           <figure>
-            <span className="store-badge">
+            <a className="store-badge" href="https://apps.apple.com/jp/app/id6826496985">
               <img src="../common/appstore_badge.svg" alt="App Store" width="132" height="44" />
-            </span>
+            </a>
             <figcaption>iOS</figcaption>
           </figure>
           <figure>
-            <span className="store-badge">
+            <a className="store-badge" href="https://play.google.com/store/apps/details?id=jp.koheielimilab.bloodblossom">
               <img src="../common/Google_Play_Badge_JA.svg" alt="Google Play" width="148" height="44" />
-            </span>
+            </a>
             <figcaption>Android</figcaption>
           </figure>
         </div>
