@@ -56,7 +56,7 @@ export default function Page({en=false,privacy=false,ranking=false}){
      <p className="hero-tagline">{t('いつもの冬が、','An ordinary winter.')}<br/>{t('ちょっと大騒ぎ。','An extraordinary adventure.')}</p>
      <p className="hero-desc">{t('冬の日常コメディと、ひらめきが勝負を変える1対1の頭脳戦。','A winter comedy and one-on-one tactics where a clever move can turn the tide.')}</p>
      <div className="hero-actions"><a className="button button-primary" href="#story"><NavIcon en={en} name="book"/>{t('キャラクター','Meet the characters')}</a><a className="button button-secondary" href="#how"><NavIcon en={en} name="board"/>{t('遊び方','How to play')}</a></div>
-     <p className="release-status"><i/> {t('Android版　配信準備中','Android version · In development')}</p>
+     <p className="release-status"><i/> {t('Android版・iOS版　配信準備中','Android & iOS · In development')}</p>
     </div>
    </section>
    <div className="summary-strip" aria-label={t('ゲームの特徴','Game highlights')}><div className="summary-cards"><FeatureStat en={en} kind="wall" value="10" label={t('壁／1人','Walls / player')} href="#how"/><FeatureStat en={en} kind="timer" value="30s" label={t('1手の制限','Per turn')} href="#how"/><FeatureStat en={en} kind="board" value="9×9" label={t('一対一の盤面','One-on-one board')} href="#how"/><FeatureStat en={en} kind="modes" value="3" label={t('つのモード','Game modes')} href="#modes"/></div></div>
@@ -90,7 +90,7 @@ export default function Page({en=false,privacy=false,ranking=false}){
      <ChatFaq en={en} asker="megu" answerer="akira" first question={t('ボードゲーム、初めてでも大丈夫かな？','Can I play if I’ve never played a board game?')} answer={t('もちろん。ゲーム内の遊び方で、駒の移動と壁の置き方を覚えよう。あとは一手ずつ考えれば大丈夫だよ。','Of course. Start with the in-game tutorial to learn moves and walls, then take one turn at a time.')}/>
      <ChatFaq en={en} asker="nobuo" answerer="kurumi" question={t('離れた友達とも遊べるん？','Can I play with a friend who is far away?')} answer={t('うん。インターネット対戦や、同じWi-FiでのLAN対戦ができるよ。','Yes. You can play over the internet or on the same Wi-Fi network using LAN play.')}/>
      <ChatFaq en={en} asker="kurumi" answerer="akira" answerPose="ponder" question={t('さっきの一手、もう一度試してみたいな。','Can I go back and try that move again?')} answer={t('研究モードなら対局記録を戻って、別の手を試すことができるよ。','In Study mode, revisit a recorded position and explore another move.')}/>
-     <ChatFaq en={en} asker="megu" answerer="nobuo" askPose="bright" question={t('いつ遊べるようになるの？','When can we play?')} answer={t('Android版は配信準備中やで。最新情報は公式Xでお知らせするな。','The Android version is being prepared. Check the official X account for updates.')}/>
+     <ChatFaq en={en} asker="megu" answerer="nobuo" askPose="bright" question={t('いつ遊べるようになるの？','When can we play?')} answer={t('Android版もiOS版も配信準備中やで。最新情報は公式Xでお知らせするな。','The Android and iOS versions are being prepared. Check the official X account for updates.')}/>
     </div>
    </section>
    <RankingSection en={en}/>
