@@ -27,7 +27,7 @@ const naturalNumber=n=>Number.isSafeInteger(n)&&n>=0
 export function parseRanking(data,season){
  if(!data||!validSeason(data.season)||data.season!==season||!naturalNumber(data.participants)||!Array.isArray(data.rows))throw new Error('Invalid ranking')
  const rows=data.rows.filter(r=>r&&typeof r.id==='string'&&r.id.length>0&&r.id.length<=256&&Number.isSafeInteger(r.rank)&&r.rank>0&&r.rank<=100&&Number.isSafeInteger(r.rating)&&naturalNumber(r.wins)&&naturalNumber(r.losses)).sort((a,b)=>a.rank-b.rank)
- if(data.rows.length!==rows.length||new Set(rows.map(r=>r.rank)).size!==rows.length||rows.length>data.participants)throw new Error('Invalid ranking rows')
+ if(data.rows.length!==rows.length||new Set(rows.map(r=>r.id)).size!==rows.length||rows.length>100||rows.length>data.participants)throw new Error('Invalid ranking rows')
  const bounds=seasonBounds(season)
  return {season,starts_at:Number.isFinite(data.starts_at)?data.starts_at:bounds[0],ends_at:Number.isFinite(data.ends_at)?data.ends_at:bounds[1],as_of:Number.isFinite(data.as_of)?data.as_of:0,participants:data.participants,rows:rows.slice(0,100),final:data.final===true}
 }
