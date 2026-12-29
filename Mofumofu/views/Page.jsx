@@ -48,7 +48,7 @@ export default function Page({en=false,privacy=false,ranking=false}){
     <a className="language-switch" href={`${en?'../':'en/'}${path}`} hrefLang={en?'ja':'en'}>{t('English','日本語')}</a>
    </nav>
   </header>
-  {privacy?<Policy en={en}/>:ranking?<main id="main"><RankingSection en={en} dedicated/></main>:<main id="main">
+  {privacy?<Policy en={en}/>:ranking?<main id="main"><RankingSection en={en}/></main>:<main id="main">
    <section className="hero" aria-labelledby="hero-title">
     <div className="hero-visual"><img className="hero-bg" src={illustration(en,'hero-scene')} alt="" width="1672" height="941" fetchPriority="high"/><img className="hero-foreground" src={illustration(en,'hero-cast')} alt={t('冬の街を歩く中路メグ、白井来海、秋本信夫、天導アキラ','Megu, Kurumi, Nobuo and Akira in a snowy town')} width="1570" height="1001" fetchPriority="high"/></div>
     <div className="hero-copy"><p className="hero-kicker"><i/> {t('冬休みの日常コメディ × 頭脳ボードゲーム','Winter comedy × strategy board game')}</p>
@@ -92,7 +92,6 @@ export default function Page({en=false,privacy=false,ranking=false}){
      <ChatFaq en={en} asker="megu" answerer="nobuo" askPose="bright" question={t('いつ遊べるようになるの？','When can we play?')} answer={t('Android版もiOS版も配信準備中やで。最新情報は公式Xでお知らせするな。','The Android and iOS versions are being prepared. Check the official X account for updates.')}/>
     </div>
    </section>
-   <RankingSection en={en}/>
    <section className="page-section related-series" id="series" aria-labelledby="series-title"><div className="related-series-inner">
      <a className="series-art" href={en?"../".repeat(2)+"Shinso_Gakuen/en/":"../Shinso_Gakuen/"}><img src={illustration(en,en?'series-visual-en':'series-visual-ja')} width={en?1120:1119} height={en?344:630} alt={t('シンソウ学園 公式キービジュアル','Shinso Gakuen official key visual')} loading="lazy"/></a>
      <div className="series-copy"><p className="eyebrow">SHINSO GAKUEN SERIES</p><h2 id="series-title">{t('シンソウ学園シリーズ','Shinso Gakuen series')}</h2>
@@ -101,6 +100,6 @@ export default function Page({en=false,privacy=false,ranking=false}){
 
    <section className="closing"><div className="page-section closing-inner"><img src={illustration(en,'brand-mark')} alt="" width="96" height="96" loading="lazy"/><div><p className="eyebrow">SHINSO GAKUEN</p><h2>{t('この冬、ひとつ先の一手へ。','Make your next move this winter.')}</h2><p>{t('冬の物語と読み合いの楽しさを、まもなく。','A winter adventure and a game of clever choices, coming soon.')}</p></div><a className="button button-primary x-cta" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="28" height="28"/></span>{t('公式Xで最新情報','Follow official X')}</a></div></section>
   </main>}
-  <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links">{ranking&&<a href="index.html">{t('ゲーム紹介へ','Game site')}</a>}{!ranking&&<a href="ranking.html">{t('月間ランキング','Monthly leaderboard')}</a>}<a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a className="x-contact" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="20" height="20"/></span>{t('お問い合わせ','Contact')}</a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
+  <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links">{ranking&&<a href="index.html">{t('ゲーム紹介へ','Game site')}</a>}{!ranking&&<a href="ranking.html">{t('オンライン対戦','Online battle')}</a>}<a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a className="x-contact" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="20" height="20"/></span>{t('お問い合わせ','Contact')}</a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
  </div>
 }
