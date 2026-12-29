@@ -1,13 +1,16 @@
 const LIVE='https://shinso-mofumofu-duel.kouheiichikawa-games.workers.dev/ranking'
-const FIRST='2027-02', ZONE='Asia/Tokyo'
+const FIRST='2027-02', PRE='2026-12', ZONE='Asia/Tokyo'
+const PRE_START=Date.UTC(2026,11,28,15), FIRST_START=Date.UTC(2027,1,3,15)
 const fmtSeason=(year,month)=>`${year}-${String(month).padStart(2,'0')}`
 export function seasonAt(ms=Date.now()){
+ if(ms<FIRST_START)return PRE
  const d=new Date(ms+9*3600000)
  let y=d.getUTCFullYear(), m=d.getUTCMonth()+1
  if(d.getUTCDate()<4){m--;if(m===0){m=12;y--}}
  return fmtSeason(y,m)
 }
 export function seasonBounds(s){
+ if(s===PRE)return [PRE_START,FIRST_START]
  const [y,m]=s.split('-').map(Number)
  return [Date.UTC(y,m-1,3,15),Date.UTC(y,m,3,15)]
 }

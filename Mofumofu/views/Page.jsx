@@ -35,20 +35,20 @@ function Board({en}){
  </figure>
 }
 function RuleCard({n,title,children}){return <div className="rule-card"><span>{n}</span><div><h3>{title}</h3><p>{children}</p></div></div>}
-export default function Page({en=false,privacy=false}){
+export default function Page({en=false,privacy=false,ranking=false}){
  const t=(ja,eng)=>en?eng:ja
  const title=t('もふもふのマフラー','The Fluffy Scarf')
  const school=t('シンソウ学園','Shinso Gakuen')
- const path=privacy?'privacy-policy.html':'index.html'
+ const path=privacy?'privacy-policy.html':ranking?'ranking.html':'index.html'
  return <div className="mofumofu" id="top" lang={en?'en':'ja'}>
   <a className="skip" href="#main">{t('本文へ移動','Skip to content')}</a>
   <header className="site-header"><a className="brand" href="index.html"><img src={illustration(en,'brand-mark')} alt="" width="46" height="46"/><span><small>{school}</small><strong>{title}</strong></span></a>
    <nav aria-label={t('サイト内メニュー','Site navigation')}>
-    {!privacy&&<><a href="#story">{t('キャラクター','Characters')}</a><a href="#how">{t('遊び方','How to play')}</a><a href="#modes">{t('ゲームモード','Modes')}</a><a href="#ranking">{t('ランキング','Ranking')}</a></>}
+    {!privacy&&<><a href={ranking?"index.html#story":"#story"}>{t('キャラクター','Characters')}</a><a href={ranking?"index.html#how":"#how"}>{t('遊び方','How to play')}</a><a href={ranking?"index.html#modes":"#modes"}>{t('ゲームモード','Modes')}</a><a href="ranking.html" aria-current={ranking?"page":undefined}>{t('オンライン対戦','Online battle')}</a></>}
     <a className="language-switch" href={`${en?'../':'en/'}${path}`} hrefLang={en?'ja':'en'}>{t('English','日本語')}</a>
    </nav>
   </header>
-  {privacy?<Policy en={en}/>:<main id="main">
+  {privacy?<Policy en={en}/>:ranking?<main id="main"><RankingSection en={en} dedicated/></main>:<main id="main">
    <section className="hero" aria-labelledby="hero-title">
     <div className="hero-visual"><img className="hero-bg" src={illustration(en,'hero-scene')} alt="" width="1672" height="941" fetchPriority="high"/><img className="hero-foreground" src={illustration(en,'hero-cast')} alt={t('冬の街を歩く中路メグ、白井来海、秋本信夫、天導アキラ','Megu, Kurumi, Nobuo and Akira in a snowy town')} width="1570" height="1001" fetchPriority="high"/></div>
     <div className="hero-copy"><p className="hero-kicker"><i/> {t('冬休みの日常コメディ × 頭脳ボードゲーム','Winter comedy × strategy board game')}</p>
@@ -96,6 +96,6 @@ export default function Page({en=false,privacy=false}){
    <RankingSection en={en}/>
    <section className="closing"><div className="page-section closing-inner"><img src={illustration(en,'brand-mark')} alt="" width="96" height="96" loading="lazy"/><div><p className="eyebrow">SHINSO GAKUEN</p><h2>{t('この冬、ひとつ先の一手へ。','Make your next move this winter.')}</h2><p>{t('冬の物語と読み合いの楽しさを、まもなく。','A winter adventure and a game of clever choices, coming soon.')}</p></div><a className="button button-primary x-cta" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="28" height="28"/></span>{t('公式Xで最新情報','Follow official X')}</a></div></section>
   </main>}
-  <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links"><a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a className="x-contact" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="20" height="20"/></span>{t('お問い合わせ','Contact')}</a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
+  <footer className="site-footer"><div className="footer-brand"><img src={common(en,'kohei-elimi-lab.png')} alt="Kohei Elimi Lab"/><span>{school} {title}<br/><small>© Kohei Elimi Lab</small></span></div><div className="footer-links">{ranking&&<a href="index.html">{t('ゲーム紹介へ','Game site')}</a>}{!ranking&&<a href="ranking.html">{t('月間ランキング','Monthly leaderboard')}</a>}<a href={privacy?'index.html':'privacy-policy.html'}>{privacy?t('ゲーム紹介へ','Game site'):t('プライバシー・セキュリティポリシー','Privacy & security')}</a><a className="x-contact" href="https://x.com/sio_sio_bull"><span className="x-logo-badge"><img src={common(en,'x-logo.svg')} alt="X" width="20" height="20"/></span>{t('お問い合わせ','Contact')}</a><a href="#top">{t('ページ上部へ','Back to top')} ↑</a></div></footer>
  </div>
 }
