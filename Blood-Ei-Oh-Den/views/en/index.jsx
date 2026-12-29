@@ -194,7 +194,7 @@ function MovieSection() {
           </div>
           <figure className="movie-frame">
             <iframe
-              src={'https://www.youtube-nocookie.com/embed/Yd5Z8xch_Fg?hl=en&playsinline=1'}
+              src={'https://www.youtube-nocookie.com/embed/2bahbt0bxCc?hl=en&playsinline=1'}
               title="BLOOD BLOSSOM | Official Trailer - Act Zero"
               width="640"
               height="360"

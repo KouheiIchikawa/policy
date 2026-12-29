@@ -192,7 +192,7 @@ function MovieSection() {
           </div>
           <figure className="movie-frame">
             <iframe
-              src={'https://www.youtube-nocookie.com/embed/Yd5Z8xch_Fg?hl=ja&playsinline=1'}
+              src={'https://www.youtube-nocookie.com/embed/2bahbt0bxCc?hl=ja&playsinline=1'}
               title="BLOOD BLOSSOM | 公式予告映像「零ノ幕」"
               width="640"
               height="360"
