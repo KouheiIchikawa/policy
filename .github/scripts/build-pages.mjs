@@ -9,7 +9,7 @@ const root=process.cwd()
 const out=resolve('_site')
 const native=['Musou','Ei-Oh-Den','Shinso_Gakuen','TurfOfAngel']
 // TurfOfAngel2 is temporarily unpublished. Keep its policy source for relaunch.
-const content=['Blood-Ei-Oh-Den','LeadProtectors','pocketPatrol','Mofumofu']
+const content=['Blood-Ei-Oh-Den','LeadProtectors','pocketPatrol','Mofumofu','MaronTea']
 const copy=(name)=>cpSync(join(root,name),join(out,name),{recursive:true})
 // Treat each editorial route as a Vite entry. Classic scripts and dynamic
 // media URLs must keep their original names and relative directory structure.

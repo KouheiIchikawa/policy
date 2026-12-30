@@ -6,10 +6,10 @@ import {gsap} from 'gsap'
 const site=document.querySelector('[data-page] .hero-stage')?'gin_no_tsubasa':location.pathname.split('/')[2]
 const accent={
  'Blood-Ei-Oh-Den':'#ed3757','Ei-Oh-Den':'#d58924',gin_no_tsubasa:'#5499ff',
- LeadProtectors:'#ec8c36',pocketPatrol:'#c6a55b',Shinso_Gakuen:'#36c8a3',
+ MaronTea:'#ca4525',LeadProtectors:'#ec8c36',pocketPatrol:'#c6a55b',Shinso_Gakuen:'#36c8a3',
  TurfOfAngel:'#1ea879',TurfOfAngel2:'#1ea879'
 }[site] || '#5679ce'
-const nativeNav=['TurfOfAngel','Shinso_Gakuen'].includes(site)
+const nativeNav=['TurfOfAngel','Shinso_Gakuen','MaronTea'].includes(site)
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const headings=()=>[...document.querySelectorAll('h2')].filter(el=>
  el.getClientRects().length && !el.closest('dialog,[hidden],[aria-hidden=true],nav,[role=dialog],footer') && el.innerText.trim())

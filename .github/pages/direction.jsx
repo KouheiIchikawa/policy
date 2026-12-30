@@ -161,6 +161,7 @@ const scenes={
 }
 
 const cues={
+ MaronTea:['.lesson .tutor,.notes article,.modes article',{y:20,scale:.97}],
  Mofumofu:['.feature-stat,.cast-card,.rules-visual,.rule-card,.mode-grid article,.character-faq,.policy h2',{scale:.97,y:24}],
  Shinso_Gakuen:['.site-nav a,.character-card,.book-card',{y:15,filter:'blur(4px)'}],
  gin_no_tsubasa:['.hero-stage .angel-left,.hero-stage .angel-right,.card-mascot',{scale:.76,y:24}],
