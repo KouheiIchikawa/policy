@@ -286,7 +286,25 @@ export default function Cafe({ en }) {
               ))}
             </div>
           </div>
-          <a href="#rules" className="scroll">
+          <button
+            id="pv-open"
+            aria-haspopup="dialog"
+            aria-label={t('プロモーション映像を再生', 'Play promotional video')}
+          >
+            <img src={asset + 'poster.webp'} alt="" />
+            <span>▶　New PV</span>
+          </button>
+          <dialog id="pv" aria-label="Maron Tea PV">
+            <button aria-label={t('閉じる', 'Close')}>×</button>
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={asset + 'poster.webp'}
+              src={asset + 'marontea-pv.mp4'}
+            />
+          </dialog>
+          <a href="#intro" className="scroll">
             SCROLL <span>⌄</span>
           </a>
         </div>
