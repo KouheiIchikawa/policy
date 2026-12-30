@@ -138,8 +138,99 @@ export default function Cafe({ en }) {
     ['top', 'トップ', 'Home'],
     ['intro', 'マロンティーとは', 'Introduction'],
     ['rules', '遊び方', 'How to play'],
+    ['hands', '役に挑戦', 'Hands'],
+    ['stage', 'ステージ', 'Stages'],
     ['cast', 'キャラクター', 'Characters'],
     ['modes', '対戦モード', 'Modes'],
+    ['tips', '駆け引き', 'Tactics'],
+    ['movie', '映像', 'Movie'],
+    ['music', '音楽', 'Music'],
+    ['special', '制作ノート', 'Special'],
+  ]
+  const icons = [
+    '四つ葉',
+    '木の葉',
+    'サボテン',
+    'もみの木',
+    'バナナ',
+    'レモン',
+    'チーズ',
+    'コーン',
+    'ボール',
+    'グローブ',
+    'ラケット',
+    'シューズ',
+    'トランペット',
+    'ギター',
+    'ドラム',
+    'タンバリン',
+  ]
+  const labels = [
+    'Clover',
+    'Leaf',
+    'Cactus',
+    'Fir',
+    'Banana',
+    'Lemon',
+    'Cheese',
+    'Corn',
+    'Ball',
+    'Glove',
+    'Racket',
+    'Shoes',
+    'Trumpet',
+    'Guitar',
+    'Drums',
+    'Tambourine',
+  ]
+  const tile = (i) => (
+    <span
+      className="tile"
+      role="img"
+      aria-label={en ? labels[i] : icons[i]}
+      style={{
+        backgroundPosition:
+          ((i % 4) * 100) / 3 + '% ' + (Math.floor(i / 4) * 100) / 3 + '%',
+      }}
+    />
+  )
+  const quizzes = [
+    [
+      'マロンカルテット',
+      'Maron Quartet',
+      '同じ絵柄を４枚',
+      'Four of a kind',
+      [9, 9, 9, 4, 2, 7, 12],
+      [5, 9, 1],
+      9,
+    ],
+    [
+      'ふたごのミルフィーユ',
+      'Twin Mille-feuille',
+      '２つの絵柄を３枚ずつ',
+      'Two different triples',
+      [0, 0, 0, 13, 13, 8, 5],
+      [13, 2, 7],
+      13,
+    ],
+    [
+      'マカロンパーティー',
+      'Macaron Party',
+      '違う絵柄で４組のペア',
+      'Four different pairs',
+      [1, 1, 5, 5, 11, 11, 15],
+      [10, 6, 15],
+      15,
+    ],
+    [
+      'ひといろパフェ',
+      'Single-Color Parfait',
+      '同じ色の札を７枚',
+      'Seven cards of one color',
+      [4, 4, 5, 5, 6, 7, 12],
+      [8, 6, 0],
+      6,
+    ],
   ]
   const modes = [
     [
@@ -401,6 +492,79 @@ export default function Cafe({ en }) {
             </div>
           </div>
         </section>
+        <section id="hands">
+          <div className="wrap">
+            {heading(
+              'Hands',
+              'あと１枚、どれを引く？',
+              'Which card completes the hand?',
+            )}
+            <div className="pills">
+              {quizzes.map((r, i) => (
+                <button key={i} data-quiz={i} aria-pressed={!i}>
+                  {r[+en]}
+                </button>
+              ))}
+            </div>
+            {quizzes.map(([j, e, h, k, row, opts, win], i) => (
+              <article key={j} className="puzzle" hidden={i !== 0}>
+                <h3>{t(j, e)}</h3>
+                <p>{t(h, k)}</p>
+                <div className="rack">
+                  {row.map((n, a) => (
+                    <div key={a}>{tile(n)}</div>
+                  ))}
+                  <div className="missing">?</div>
+                </div>
+                <div className="answers">
+                  {opts.map((n) => (
+                    <button key={n} data-good={n === win}>
+                      {tile(n)}
+                      {en ? labels[n] : icons[n]}
+                    </button>
+                  ))}
+                </div>
+                <output aria-live="polite">
+                  {t('手札に加える１枚を選ぼう。', 'Pick one card to draw.')}
+                </output>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="stage">
+          <div className="wrap">
+            {heading('Stages', '５つのテーブル', 'Five tables')}
+            <p>
+              {t(
+                '通常の山札は98枚。次の４ステージでは、主役の４柄が６枚ずつから８枚ずつに増えて、山札は106枚に。自然の次はまた通常に戻ります。',
+                'Start with 98 cards. Each themed stage adds two copies of four designs, for 106 cards. After Nature, the cycle starts again.',
+              )}
+            </p>
+            <div className="stage-list">
+              {[
+                ['通常', 'Standard', [0, 4, 8, 12], 46, 74, 0],
+                ['スポーツ', 'Sports', [8, 9, 10, 11], 42, 77, 1],
+                ['楽器', 'Music', [12, 13, 14, 15], 37, 77, 6],
+                ['食べ物', 'Food', [4, 5, 6, 7], 41, 78, 1],
+                ['自然', 'Nature', [0, 1, 2, 3], 34, 85, 1],
+              ].map(([j, e, arr], i) => (
+                <article key={e}>
+                  <small>0{i + 1}</small>
+                  <h3>{t(j, e)}</h3>
+                  <div>
+                    {arr.map((v) => (
+                      <span key={v}>{tile(v)}</span>
+                    ))}
+                  </div>
+                  <b>
+                    {i ? 106 : 98}
+                    {t('枚', ' cards')}
+                  </b>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section id="cast">
           <div className="wrap">
             {heading('Character', '放課後の仲間たち', 'After school')}
@@ -439,6 +603,144 @@ export default function Cafe({ en }) {
                   <p>{t(m[2], m[5])}</p>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+        <section id="tips">
+          <div className="wrap">
+            {heading('Tactics', 'その１枚、どう使う？', 'Make your move')}
+            {[
+              [
+                'シェア',
+                'Share',
+                '自分の未使用の捨て札が２枚以上あって、山札が残っていたら、手札を１枚伏せて相手を指名。相手は同じ絵柄がこちらの捨て場にあるかを当てます。',
+                'With two unspent discards and cards left in the deck, offer a face-down card. Your rival guesses whether its design is in your discard pile.',
+                '外れたら相手がその札を捨てます。当たるとこちらが捨てるうえ、相手には反撃のチャンス！',
+                'A miss makes them discard it. A hit makes you discard it and gives them a chance to counter!',
+              ],
+              [
+                'リーチ',
+                'Reach',
+                'あと１枚で役がそろうとき、未使用の捨て札が２枚以上あればリーチのチャンス。',
+                'One card away with two unspent discards? Look for a chance to declare Reach.',
+                '同じ捨て札でマロンが重なったら、リーチした人が優先。リーチ中はシェアの標的にもなりません。',
+                'Reach gets priority on a tied Maron claim and protects you from Share.',
+              ],
+              [
+                'シンフォニック',
+                'Symphonic',
+                '２人対２人のチーム戦。相棒の手札を見て、相手が欲しそうな１枚を渡そう。返す札は相棒が選びます。',
+                'Play two against two. Check your partner’s hand and pass a card they need. They choose what comes back.',
+                '自分だけそろっても、まだ勝負は終わらない。相棒と一緒に役を完成させよう！',
+                'One complete hand isn’t enough. Finish both hands together!',
+              ],
+            ].map(([j, e, a, b, c, d], i) => (
+              <details key={e} open={!i}>
+                <summary>{t(j, e)}</summary>
+                <p>{t(a, b)}</p>
+                <p>{t(c, d)}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section id="movie">
+          <div className="wrap">
+            {heading('Movie', '放課後マロンティー 公式PV', 'Official trailer')}
+            <button id="watch-trailer" aria-haspopup="dialog">
+              <img src={asset + 'poster.webp'} loading="lazy" alt="" />
+              <span>▶　PLAY　00:20</span>
+            </button>
+          </div>
+        </section>
+        <section id="music">
+          <div className="wrap">
+            {heading('Music', '放課後のサウンド', 'After-school sounds')}
+            <div className="record">
+              {pic('school', '', true)}
+              <div>
+                <small>PV ORIGINAL SOUNDTRACK</small>
+                <h3>
+                  {t(
+                    '放課後マロンティー ｜ PVテーマ',
+                    'After School Maron Tea · Trailer theme',
+                  )}
+                </h3>
+                <p>
+                  {t(
+                    'ピアノの合図で始まる20秒。カードを出す音を抜いた、曲だけのバージョンです。',
+                    'A piano pickup kicks off this 20-second instrumental. Hear it without the card effects.',
+                  )}
+                </p>
+                <audio
+                  controls
+                  preload="metadata"
+                  src={asset + 'tea-time.mp3'}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="special">
+          <div className="wrap">
+            {heading('Special', 'お茶会の舞台裏', 'Behind the scenes')}
+            <h3>{t('４人の表情ができるまで', 'The faces behind the game')}</h3>
+            <div className="frames">
+              {[
+                'メグのガッツポーズ',
+                'アキラの勝負手',
+                'クルミの秘密',
+                'ノブオのびっくり顔',
+              ].map((name, i) => (
+                <figure key={i}>
+                  <button
+                    className="flipbook"
+                    aria-label={t(name + 'を再生', 'Play animation ' + (i + 1))}
+                  >
+                    <span>{pic('take' + i, '', true)}</span>
+                    <b>▶ PLAY</b>
+                  </button>
+                  <figcaption>
+                    {t(
+                      name,
+                      [
+                        'Megu celebrates',
+                        'Akira plays his card',
+                        'Kurumi’s secret',
+                        'Nobuo’s surprise',
+                      ][i],
+                    )}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="lab">
+              <h3>
+                {t('600局、どっちであがった？', 'How did 600 games end?')}
+              </h3>
+              <p>
+                {t(
+                  'シェアありの４人卓で、各ステージ120局ずつCPU同士で対戦。いちばん多かったのは、誰かの捨て札であがるマロンでした。',
+                  'Four CPUs played 120 games per stage with Share enabled. Most wins came from a discard!',
+                )}
+              </p>
+              <div className="score">
+                {[
+                  [391, 'マロン', 'Maron'],
+                  [200, 'モッチャ', 'Moccha'],
+                  [9, '配られた時点で成立', 'Winning deal'],
+                ].map(([n, j, e]) => (
+                  <div key={e}>
+                    <strong>{n}</strong>
+                    {t(j, e)}
+                  </div>
+                ))}
+              </div>
+              <p>
+                {t(
+                  '自然のステージでは120局中85局がマロン。捨てる前に、みんなの手元をもう一度。',
+                  '85 of the 120 Nature games ended in Maron. Take one more look around the table before you discard.',
+                )}
+              </p>
             </div>
             <a className="button" href="#top">
               {t('トップへ戻る', 'Back to top')} ↑

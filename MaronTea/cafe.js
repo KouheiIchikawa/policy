@@ -132,6 +132,37 @@
   dialog.onclick = (e) => {
     if (e.target === dialog) dialog.close()
   }
+  const song = q('.record audio')
+  q('#watch-trailer').onclick = () => q('#pv-open').click()
+  player.addEventListener('play', () => song.pause())
+  song.onplay = () => song.closest('.record').classList.add('playing')
+  song.onpause = () => song.closest('.record').classList.remove('playing')
+  many('[data-quiz]').forEach(
+    (btn, i) =>
+      (btn.onclick = () => {
+        many('[data-quiz]').forEach((tab) =>
+          tab.setAttribute('aria-pressed', tab === btn),
+        )
+        many('.puzzle').forEach((panel, j) => (panel.hidden = i !== j))
+      }),
+  )
+  many('[data-good]').forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        const panel = btn.closest('article'),
+          good = btn.dataset.good === 'true'
+        const slot = panel.querySelector('.missing')
+        slot.replaceChildren(good ? btn.firstElementChild.cloneNode(true) : '?')
+        panel.querySelector('output').textContent = good
+          ? english
+            ? 'Moccha! +1 point!'
+            : 'モッチャ！ ＋１点！'
+          : english
+            ? 'Not quite. Try another card.'
+            : '惜しい！ ほかの札も試してみよう。'
+        pop(good ? slot : btn, 0)
+      }),
+  )
   const chapters = many('main section')
   const side = document.createElement('aside')
   side.className = 'aside-cast'
@@ -139,8 +170,30 @@
   side.innerHTML = '<span></span><img alt="">'
   document.body.append(side)
   const sayings = english
-    ? ['Time for tea!', 'One more card…', 'Your turn!', 'Let’s play!']
-    : ['お茶にしよっ！', 'あと１枚…', '次は君の番。', '勝負だ！']
+    ? [
+        'Time for tea!',
+        'One more card…',
+        'Which one?',
+        'Next table!',
+        'Your turn!',
+        'Let’s play!',
+        'Think ahead!',
+        'Rolling!',
+        'Listen!',
+        'Take a peek!',
+      ]
+    : [
+        'お茶にしよっ！',
+        'あと１枚…',
+        'どれかな？',
+        '次の卓だ！',
+        '次は君の番。',
+        '勝負だ！',
+        '読めるかな？',
+        '本番だよ！',
+        '聴いてみて！',
+        'ちょっと裏話。',
+      ]
   const asset = new URL('assets/', document.currentScript.src)
   const fly = (el, frames, duration = 620, delay = 0) => {
     if (!reduced.matches)
@@ -269,6 +322,13 @@
     )
     pop(el.querySelector('img'), 180 + i * 88)
   })
+  cue('.stage-list', (el) =>
+    [...el.children].forEach((item, i) => pop(item, i * 94)),
+  )
+  cue('.frames figure', (el) =>
+    pop(el, 55 * many('.frames figure').indexOf(el)),
+  )
+  cue('.score', (el) => [...el.children].forEach((v, i) => pop(v, i * 90)))
   const observer = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -304,7 +364,7 @@
       if (index >= 0) {
         side.querySelector('span').textContent = sayings[index]
         side.querySelector('img').src = new URL(
-          'lead' + [0, 2, 1, 3][index] + '.webp',
+          'lead' + [0, 2, 4, 3, 1, 3, 2, 0, 9, 6][index] + '.webp',
           asset,
         )
         fly(side, [
@@ -339,11 +399,53 @@
   update()
 })()
 ;(() => {
- if(document.documentElement.lang!=='en')return
- const video=document.querySelector('#pv video')
- const captions=video.addTextTrack('subtitles','English','en')
- captions.mode='showing'
- for (const [a,b,line] of [
- [0,1.45,'One game after school!'],[1.55,3.45,'Seven cards. Draw, discard, match!'],[3.55,5.95,'One card to go… What are you waiting for?'],[6,7.95,'Is it safe to discard this one?'],[8,9.95,'Wait… Is that…?'],[10,12.4,'Just the card I wanted! Maron!'],[12.6,16.7,'Everyone in for one more round!'],[16.9,20,'After School Maron Tea · A four-player card game']
- ])captions.addCue(new VTTCue(a,b,line))
+  if (document.documentElement.lang !== 'en') return
+  const video = document.querySelector('#pv video')
+  const captions = video.addTextTrack('subtitles', 'English', 'en')
+  captions.mode = 'showing'
+  for (const [a, b, line] of [
+    [0, 1.45, 'One game after school!'],
+    [1.55, 3.45, 'Seven cards. Draw, discard, match!'],
+    [3.55, 5.95, 'One card to go… What are you waiting for?'],
+    [6, 7.95, 'Is it safe to discard this one?'],
+    [8, 9.95, 'Wait… Is that…?'],
+    [10, 12.4, 'Just the card I wanted! Maron!'],
+    [12.6, 16.7, 'Everyone in for one more round!'],
+    [16.9, 20, 'After School Maron Tea · A four-player card game'],
+  ])
+    captions.addCue(new VTTCue(a, b, line))
+})()
+;(() => {
+  const timings = [
+    [0, 9, 16, 21, 28, 41],
+    [0, 7, 23, 36, 40, 52],
+    [0, 9, 24, 38, 50, 65],
+    [0, 6, 14, 21, 34, 50],
+  ]
+  document.querySelectorAll('.flipbook').forEach((b, i) => {
+    let timer
+    b.onclick = async () => {
+      const img = b.querySelector('img')
+      await img.decode()
+      clearTimeout(timer)
+      b.classList.add('running')
+      const start = performance.now()
+      function advance() {
+        const f = (performance.now() - start) * 0.03
+        const j = timings[i].filter((k) => f >= k).length - 1
+        img.style.transform =
+          'translate(' +
+          (-100 * (j % 3)) / 3 +
+          '%,' +
+          -50 * Math.floor(j / 3) +
+          '%)'
+        if (f < timings[i][5] + 22) timer = setTimeout(advance, 30)
+        else {
+          img.style.transform = ''
+          b.classList.remove('running')
+        }
+      }
+      advance()
+    }
+  })
 })()
