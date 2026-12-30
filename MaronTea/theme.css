@@ -1341,3 +1341,59 @@ figure img {
   }
 }
 .flipbook.running span{clip-path:inset(0 16.666667%)}
+
+/* Seat the cast relative to the back edge of the café table. */
+.scene {
+  container-type: size;
+  isolation: isolate;
+  background-image: url(assets/cafe.webp), url(assets/cafe.webp);
+  background-position: center top, center 75%;
+  background-size: auto 76%, auto 360cqh;
+  background-repeat: no-repeat;
+  background-color: #632c18;
+}
+.scene .kid {
+  transition-property: bottom, width, left, right;
+}
+.scene:not(.second) :is(.k1, .k3),
+.scene.second :is(.k0, .k2) {
+  bottom: 44%;
+  width: min(50%, 47cqh);
+  mask-image: none;
+  z-index: 1;
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  clip-path: polygon(0 54%, 36% 53%, 100% 53%, 100% 100%, 0 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.scene:not(.second) :is(.k0, .k2),
+.scene.second :is(.k1, .k3) {
+  width: min(58%, 46cqh);
+  bottom: max(3%, calc(47% - 58cqw));
+  z-index: 3;
+}
+.scene .desk {
+  height: max(7%, calc(51% - 58cqw));
+  background: url(assets/cafe.webp) center 75% / auto 370cqh;
+  border-top: 3px solid #ffd98a;
+  box-shadow: 0 -5px 12px #4c180044;
+}
+@media (max-width: 800px) {
+  .scene:not(.second) .k1,
+  .scene.second .k0 {
+    left: 6%;
+  }
+  .scene:not(.second) .k0,
+  .scene.second .k1 {
+    left: 1%;
+  }
+  .scene:not(.second) .k2,
+  .scene.second .k3 {
+    left: 52%;
+  }
+}
