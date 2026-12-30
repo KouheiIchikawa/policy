@@ -743,6 +743,7 @@ export default function Cafe({ en }) {
       <footer>
         <img src={common + 'kohei-elimi-lab.png'} alt="Kohei Elimi Lab" />
         <span>© Kohei Elimi Lab</span>
+        <a style={{display:'block',margin:'18px auto',color:'#54351c'}} href="./privacy.html">{en ? 'Privacy Policy' : 'プライバシーポリシー'}</a>
         {x}
       </footer>
     </div>
