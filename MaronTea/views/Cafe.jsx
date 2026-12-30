@@ -236,26 +236,26 @@ export default function Cafe({ en }) {
     [
       'ひとりでじっくり',
       'CPUと遊ぶ',
-      'まずはCPUを相手に、好きなキャラでひと勝負。シンフォニックでは相棒と札を交換して、ふたりで勝利を狙おう。',
+      '好きなキャラクターを選んで、３人のCPUと対戦。ひとりで気軽に遊べるよ。',
       'Play solo',
       'CPU match',
-      'Pick your character and take on three CPUs. In Symphonic, swap cards with a partner to win as a team.',
+      'Pick a character and play a four-player match against three computer opponents.',
     ],
     [
       '全国のライバルと',
       'オンラインで遊ぶ',
-      '今月のニックネームを決めて対戦。ポイント、連勝、被マロンの3部門で月間ランキングに挑もう。',
+      '全国のプレイヤーと対戦しよう。毎月のランキングにも挑戦できるよ。',
       'Meet your rivals',
       'Online',
-      'Choose a monthly nickname and compete for points, consecutive wins and the longest streak without being caught by Maron.',
+      'Play against people across Japan and see how you rank each month.',
     ],
     [
       '集まったら、すぐに',
       '近くの友達と遊ぶ',
-      '同じ場所にいる友達と、顔を見合わせながら対戦。人数が足りないときは、CPUが空いた席に入るよ。',
+      '近くの友達と集まって遊ぼう。４人そろわなくても、空いた席にはCPUが入るよ。',
       'Side by side',
       'Nearby friends',
-      'Gather around the table with nearby friends. CPUs take the empty seats so every match has four players.',
+      'Play with friends nearby. Computer players fill any empty seats at the table.',
     ],
   ]
   const x = (
@@ -625,14 +625,6 @@ export default function Cafe({ en }) {
                 'One card away with two unspent discards? Look for a chance to declare Reach.',
                 '同じ捨て札でマロンが重なったら、リーチした人が優先。リーチ中はシェアの標的にもなりません。',
                 'Reach gets priority on a tied Maron claim and protects you from Share.',
-              ],
-              [
-                'シンフォニック',
-                'Symphonic',
-                '２人対２人のチーム戦。相棒の手札を見て、相手が欲しそうな１枚を渡そう。返す札は相棒が選びます。',
-                'Play two against two. Check your partner’s hand and pass a card they need. They choose what comes back.',
-                '自分だけそろっても、まだ勝負は終わらない。相棒と一緒に役を完成させよう！',
-                'One complete hand isn’t enough. Finish both hands together!',
               ],
             ].map(([j, e, a, b, c, d], i) => (
               <details key={e} open={!i}>
