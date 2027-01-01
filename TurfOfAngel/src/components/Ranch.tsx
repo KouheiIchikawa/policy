@@ -69,7 +69,7 @@ export function Ranch(props:Props){
     <div className="field-inner">
      <div className="welcome">
       <p>{ja?'競走馬育成 × レース':'Raise a horse • Race to win'}</p>
-      <h1 aria-label={t.hero.title}><span>{ja?'ターフオブ':'Turf of'}</span><span>{ja?'エンジェル':'Angel'}</span></h1>
+      <h1><img src={assetPath("/images/turf_of_angel_logo.png")} alt={t.hero.title} width="2172" height="724" fetchPriority="high"/></h1>
       <strong>{ja?'この子と、どこまでも。':'One horse. Endless possibilities.'}</strong>
       <Stores {...props}/>
      </div>

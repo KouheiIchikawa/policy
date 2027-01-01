@@ -12,9 +12,9 @@
 .welcome{width:52%;text-align:center;position:relative;z-index:1;transform:rotate(-4deg)}
 .welcome p,.welcome strong{display:inline-block;font-size:clamp(14px,1.6vw,21px);font-weight:950}
 .welcome p{padding:7px 22px;background:#ffdc49;color:#633510;border-radius:22px;box-shadow:0 3px 0 #ce8532;letter-spacing:.06em}
-.welcome h1{font-weight:1000;line-height:1.02;font-size:clamp(62px,7.7vw,108px);letter-spacing:-.08em;margin:16px 0 18px;filter:drop-shadow(0 6px 0 #14526d66);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif}
-.welcome h1 span{display:block;color:#037466;-webkit-text-stroke:.14em white;paint-order:stroke fill;text-shadow:0 .055em #c3eb9c}
-.welcome h1 span+span{color:#ec4773;text-shadow:0 .055em #ffc595}
+.welcome h1{margin:16px auto 18px;width:98%;overflow:hidden;filter:drop-shadow(0 5px 3px #46240955)}
+/* Trim transparent side margins while keeping the original PNG intact. */
+.welcome h1 img{display:block;width:133%;max-width:none;margin-left:-17.3%;height:auto}
 .welcome strong{color:#164637;text-shadow:0 2px white;background:#ffffffed;border-radius:8px;padding:3px 14px}
 .foal{width:47%;max-height:94%;object-fit:contain;filter:drop-shadow(4px 12px 5px #174c3b33)}
 .market{gap:12px;margin:26px auto 0;transform:rotate(4deg)}
@@ -81,7 +81,7 @@
  .summer header{padding:8px 5%}
  .field-inner{height:auto;display:block;padding:26px 0 80px}
  .welcome{width:100%;position:static;transform:none}
- .welcome h1{font-size:clamp(47px,13.6vw,76px);margin:11px 0 14px;transform:rotate(-4deg)}
+ .welcome h1{width:min(96%,480px);margin:14px auto 18px;transform:rotate(-4deg)}
  .welcome p{font-size:12px;padding:5px 14px}
  .welcome strong{font-size:14px}
  .foal{margin:8px auto 0;width:min(74vw,335px)}
